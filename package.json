@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node yerel-sunucu.js"
   },
   "engines": {
     "node": ">=18"
