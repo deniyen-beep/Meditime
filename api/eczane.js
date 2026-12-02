@@ -118,7 +118,9 @@ async function nobetci(il, ilce) {
 
 async function nobetciCek(anahtar, il, ilce) {
   const url = `https://api.collectapi.com/health/dutyPharmacy?il=${encodeURIComponent(il)}${ilce ? "&ilce=" + encodeURIComponent(ilce) : ""}`;
-  const j = await getJson(url, { headers: { authorization: anahtar.startsWith("apikey") ? anahtar : "apikey " + anahtar, "content-type": "application/json" } });
+  // Telefondan kopyalanan anahtarda boşluk/satır sonu ya da "apikey" öneki olabilir: temizle
+  const saf = String(anahtar).replace(/^\s*apikey\s*/i, "").replace(/\s+/g, "");
+  const j = await getJson(url, { headers: { authorization: "apikey " + saf, "content-type": "application/json" } });
   const liste = Array.isArray(j?.result) ? j.result : Array.isArray(j?.data) ? j.data : [];
   return {
     kaynak: "collectapi",
