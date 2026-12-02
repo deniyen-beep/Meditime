@@ -1,0 +1,119 @@
+// Ortak Gemini yardımcıları (tarif, şef, malzeme servisleri kullanır)
+export class Hata extends Error {
+  constructor(status, mesaj) { super(mesaj); this.status = status; }
+}
+
+export const TARIF_SEMASI = `{"ad": string, "emoji": tek bir yemek emojisi, "tur": "tatlı" ya da "tuzlu", "ogun": "Kahvaltı"|"Öğle Yemeği"|"Akşam Yemeği"|"Atıştırmalık"|"Tatlı", "sure": "20 dk" gibi, "zorluk": "Kolay"|"Orta"|"Zor", "aciklama": tek cümlelik iştah açıcı tanım, "mutfak": kısa köken etiketi (örn. "Ev usulü", "Ege usulü", "Karadeniz usulü", "Antep usulü", "Klasik Türk", "Dünya mutfağı"), "besin": {"kalori": porsiyon başı yaklaşık kcal (sayı), "protein": gram (sayı), "karbonhidrat": gram (sayı), "yag": gram (sayı)}, "malzemeler": miktarlı string listesi, "eksik_malzemeler": string listesi, "adimlar": kısa ve net adım listesi (4-7 adım)}`;
+
+const DIYETLER = {
+  "vejetaryen": "vejetaryen (et, tavuk, balık yok)",
+  "vegan": "vegan (hiçbir hayvansal ürün yok: et, süt, yumurta, bal, tereyağı yok)",
+  "glütensiz": "glütensiz (buğday unu, irmik, bulgur, arpa, normal ekmek yok)",
+  "şekersiz": "rafine şekersiz (şeker yerine meyve, bal ya da pekmez gibi doğal tatlandırıcılar)",
+  "laktozsuz": "laktozsuz (süt, peynir, yoğurt, tereyağı, krema yok)",
+  "çocuk dostu": "çocuklar için uygun (acısız, kolay yenir, sevimli)"
+};
+
+// Kullanıcı tercihlerini (kişi, diyet, süre) talimata çevirir
+export function tercihKurallari(tercih) {
+  const diyet = (Array.isArray(tercih?.diyet) ? tercih.diyet : []).filter(d => DIYETLER[d]);
+  const kisi = Math.min(12, Math.max(1, parseInt(tercih?.kisi) || 2));
+  const sure = [15, 30, 60].includes(+tercih?.sure) ? +tercih.sure : 0;
+  return [
+    `Malzeme miktarları ${kisi} kişilik olsun.`,
+    diyet.length ? `Diyet kuralları, KESİNLİKLE uy: ${diyet.map(d => DIYETLER[d]).join("; ")}. Bu kurallara uymayan malzemeleri kullanma.` : "",
+    sure ? `Her tarifin toplam hazırlama ve pişirme süresi en fazla ${sure} dakika olsun.` : ""
+  ].filter(Boolean).join("\n");
+}
+
+// Dolapta Ne Var? için Türk ev mutfağı vurgusu
+export const TURK_MUTFAGI = `Türk ev mutfağı ağırlıklı öner: annelerin, ninelerin ev usulü sıcaklığında tarifler; uygun olduğunda yöresel lezzetlere (Ege, Karadeniz, Güneydoğu, İç Anadolu…) yer ver. Ölçüleri Türk mutfağındaki gibi ver (su bardağı, yemek kaşığı, çay kaşığı, tutam). Arada bir dünya mutfağından da öneri olabilir.`;
+
+// Kullanıcının beğendiği / beğenmediği tariflerden zevk notu çıkarır
+export function zevkNotu(begen, begenme) {
+  const b = temizListe(begen, 10, 60), m = temizListe(begenme, 10, 60);
+  return [
+    b.length ? `Kullanıcının daha önce beğendiği tarifler: ${b.join(", ")}. Zevkine benzer ama AYNI OLMAYAN tarifler öner.` : "",
+    m.length ? `Kullanıcının beğenmediği tarifler: ${m.join(", ")}. Bunlara benzeyen tarifler önerme.` : ""
+  ].filter(Boolean).join("\n");
+}
+
+export const temizMetin = (m, max = 40) => String(m ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+
+export const temizListe = (liste, max = 30, uzunluk = 40) =>
+  (Array.isArray(liste) ? liste : []).map(m => String(m).trim().slice(0, uzunluk)).filter(Boolean).slice(0, max);
+
+// Ne Alsam? uygulaması bu projenin yapay zekâ servislerini kullanır (ayrı bir sitede çalışır)
+const IZINLI = /^https:\/\/ne-alsam[a-z0-9-]*\.vercel\.app$|^http:\/\/localhost(:\d+)?$/;
+// Başka siteden gelen isteğe izin verir; ön kontrol (OPTIONS) isteğiyse cevaplayıp true döndürür
+export function cors(req, res) {
+  const origin = req.headers?.origin || "";
+  if (IZINLI.test(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Max-Age", "86400");
+  }
+  if (req.method === "OPTIONS") { res.status(204).end(); return true; }
+  return false;
+}
+
+// Gemini'ye sorar; json=true ise ayrıştırılmış JSON döndürür, değilse düz metin
+export async function gemini({ parts, json = true, temperature = 0.9, maxTokens = 4096, timeout = 50000, model: istenenModel }) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) throw new Hata(500, "Sunucuda GEMINI_API_KEY ayarlanmamış.");
+  const model = istenenModel || process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
+  const bitis = Date.now() + timeout;
+  // dusunme: 0 = en az düşünme (yeni modeller), 1 = düşünme kapalı (2.5 modelleri), 2 = ayar yok
+  const sor = (dusunme) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+    signal: AbortSignal.timeout(Math.max(1000, bitis - Date.now())),
+    body: JSON.stringify({
+      contents: [{ role: "user", parts }],
+      generationConfig: {
+        ...(json ? { responseMimeType: "application/json" } : {}),
+        temperature,
+        maxOutputTokens: maxTokens,
+        ...(dusunme === 0 ? { thinkingConfig: { thinkingLevel: "minimal" } } : dusunme === 1 ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+      }
+    })
+  });
+  let r;
+  try {
+    r = await sor(0);
+    if (r.status === 400) r = await sor(1);
+    if (r.status === 400) r = await sor(2);
+    // Google geçici olarak meşgulse (500/502/503/504) kısa bir bekleyip bir kez daha dene
+    if ([500, 502, 503, 504].includes(r.status) && bitis - Date.now() > 6000) {
+      console.error("Gemini geçici hata, tekrar deneniyor:", model, r.status);
+      await new Promise(o => setTimeout(o, 1200));
+      r = await sor(0);
+      if (r.status === 400) r = await sor(1);
+      if (r.status === 400) r = await sor(2);
+    }
+  } catch (e) {
+    if (e && (e.name === "TimeoutError" || e.name === "AbortError")) { const h = new Hata(504, "Çok uzun sürdü, lütfen tekrar dene."); h.ust = 504; throw h; }
+    throw e;
+  }
+  if (r.status === 429) { const h = new Hata(429, "Çok fazla istek geldi, biraz bekleyip tekrar dene."); h.ust = 429; throw h; }
+  if (!r.ok) {
+    console.error("Gemini hatası:", model, r.status, (await r.text()).slice(0, 500));
+    const h = new Hata(502, r.status === 503 ? "Yapay zekâ şu an çok yoğun. Birkaç saniye sonra tekrar dene." : "Yapay zekâ şu an cevap veremedi. Birazdan tekrar dene.");
+    h.ust = r.status; throw h;
+  }
+  const data = await r.json();
+  const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+  if (!json) return text.trim();
+  const eslesme = text.match(/[\[{][\s\S]*[\]}]/);
+  try { return JSON.parse(eslesme ? eslesme[0] : text); }
+  catch { console.error("Gemini bozuk JSON:", model, data?.candidates?.[0]?.finishReason, text.slice(0, 200)); const h = new Hata(502, "Yapay zekânın cevabı yarım kaldı, tekrar dene."); h.ust = "json"; throw h; }
+}
+
+// Ortak hata cevabı
+export function hataCevabi(res, e) {
+  if (e instanceof Hata) return res.status(e.status).json({ hata: e.message });
+  console.error(e);
+  return res.status(500).json({ hata: "Bir şeyler ters gitti, tekrar dene." });
+}
