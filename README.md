@@ -1,6 +1,6 @@
 # MediTime · İlaçlarını Unutma
 
-İlaç hatırlatma uygulaması (telefona yüklenebilen web uygulaması). Canlı adres: https://meditime.vercel.app
+İlaç hatırlatma uygulaması (telefona yüklenebilen web uygulaması). Canlı adres: https://meditime-rose.vercel.app
 
 ## Neler yapar
 - İlaç saatinde, ilaçtan önce (60 / 30 / 15 / 10 / 5 dk) ve kaçırınca hatırlatma; uygulama kapalıyken de bildirim (Web Push)
