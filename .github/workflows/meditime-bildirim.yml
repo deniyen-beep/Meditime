@@ -12,4 +12,4 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Sunucuya tara isteği gönder
-        run: curl -fsS -m 55 "https://meditime.vercel.app/api/aile?islem=tara" || echo "Tarama şu an yapılamadı"
+        run: curl -fsS -m 55 "https://meditime-rose.vercel.app/api/aile?islem=tara" || echo "Tarama şu an yapılamadı"
