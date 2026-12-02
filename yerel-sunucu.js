@@ -1,4 +1,4 @@
-// Yerel test sunucusu: `DEPO_BELLEK=1 GEMINI_API_KEY=... npm run dev` → http://localhost:3000
+// Yerel test sunucusu (Vercel bunu kullanmaz): `DEPO_BELLEK=1 GEMINI_API_KEY=... npm run dev` → http://localhost:3000
 // (Canlıda Vercel kullanılır; bu dosya sadece bilgisayarında denemek için.)
 import http from "node:http";
 import { readFile } from "node:fs/promises";
