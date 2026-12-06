@@ -982,6 +982,27 @@ html.kolay body{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
 @keyframes kyGel{from{opacity:0}to{opacity:1}}
 html.kolay .alarm .acts .btn.gold{min-height:5rem;font-size:1.7rem;font-weight:900;background:#2E8B57;color:#fff}
 html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
+/* ============ Karekod okuyucu ============ */
+.kk{position:fixed;inset:0;z-index:95;background:#000;color:#fff;overflow:hidden}
+.kk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kk-ust{position:absolute;top:calc(.8rem + env(safe-area-inset-top));right:1rem;z-index:2}
+.kk-ust button{width:3rem;height:3rem;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center}
+.kk-cerceve{position:absolute;left:50%;top:42%;width:min(68vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:1.4rem;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+.kk-cerceve i{position:absolute;width:2.4rem;height:2.4rem;border:4px solid #F2C14E}
+.kk-cerceve i:nth-child(1){top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:1.4rem 0 0 0}
+.kk-cerceve i:nth-child(2){top:-2px;right:-2px;border-left:0;border-bottom:0;border-radius:0 1.4rem 0 0}
+.kk-cerceve i:nth-child(3){bottom:-2px;left:-2px;border-right:0;border-top:0;border-radius:0 0 0 1.4rem}
+.kk-cerceve i:nth-child(4){bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 1.4rem 0}
+.kk-cerceve::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:2px;background:rgba(242,193,78,.85);box-shadow:0 0 12px #F2C14E;animation:kkTara 2s ease-in-out infinite}
+@keyframes kkTara{0%,100%{transform:translateY(-6.5rem)}50%{transform:translateY(6.5rem)}}
+.kk-alt{position:absolute;left:0;right:0;bottom:0;padding:1.2rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.35rem;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.75) 30%)}
+.kk-alt b{font-size:1.25rem;font-weight:900}
+.kk-alt span{font-size:.95rem;font-weight:600;opacity:.9;margin-bottom:.6rem}
+.kk-alt .btn{margin-top:.2rem}
+.kk-alt .btn.soft{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.scan.ikinci{border-style:solid;border-width:1px;margin-top:.5rem;padding:.7rem 1rem}
+.scan.ikinci .si{background:var(--em-soft);color:var(--blue)}
+.scan.ikinci b{font-size:.95rem}
 </style>
 </head>
 <body>
@@ -1010,6 +1031,7 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 // ---------- Simgeler ----------
 const P = d => `<path d="${d}"/>`, C = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
 const IK = {
+  qr: P("M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18.5h2v1.5h-2zM18.5 14H20v2h-1.5z"),
   home: P("M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"),
   pill: P("m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"),
   heart: P("M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"),
@@ -1476,7 +1498,7 @@ function bugunCiz() {
     if (S.aile?.rol === "takipci") return h + aileBolumu() + `<div class="notice n-em" style="margin-top:1rem" onclick="ilacFormu()"><div class="ni">${ic("pill", 20, 2)}</div><div class="nt"><b>Kendi ilaçların</b><span>Senin de kullandığın bir ilaç varsa ekleyebilirsin</span></div><button class="pill-btn">Ekle</button></div>` + hizliIslemler();
     return h + `<div class="empty" style="margin-top:1.2rem"><div class="art">${hap("kapsul", "#F2C14E", "#FFFFFF", 64)}${hap("tablet", "#F4F1EA", null, 54)}</div><h3>İlk ilacını ekleyelim</h3>
       <p>İlacının adını ve saatini gir; saati gelince sana haber verelim.</p>
-      <div class="btns"><button class="btn" onclick="ilacFormu()">İlaç ekle</button><button class="btn soft" onclick="ilacFormu(null,true)">Kutuyu tara</button></div></div>` + hizliIslemler();
+      <div class="btns"><button class="btn" onclick="ilacFormu()">İlaç ekle</button><button class="btn soft" onclick="ilacFormu(null,'karekod')">Karekodu okut</button></div></div>` + hizliIslemler();
   }
 
   // Renkli vakit kutuları (bugün)
@@ -1508,6 +1530,9 @@ function bugunCiz() {
     const kg = kalanGun(m);
     if (m.stok != null && (m.stok <= 0 || (kg != null && kg <= (m.uyariGun || 5))))
       h += `<div class="notice n-warn"><div class="ni">${ic("box", 20, 2)}</div><div class="nt"><b>${esc(m.ad)} azalıyor</b><span>${m.stok <= 0 ? "Bitti" : `${sayiYaz(m.stok)} ${esc(m.birim)} kaldı · yaklaşık ${kg} gün`}</span></div><button class="pill-btn" onclick="stokEkle('${m.id}')">Kutu ekle</button></div>`;
+    const skt = m.skt ? gunFark(bugun(), m.skt) : null;
+    if (skt != null && skt <= 30 && skt >= -60)
+      h += `<div class="notice ${skt < 0 ? "n-warn" : "n-em"}" onclick="ilacFormu('${m.id}')"><div class="ni">${ic("cal", 20, 2)}</div><div class="nt"><b>${esc(m.ad)} ${skt < 0 ? "son kullanma tarihi geçti" : skt === 0 ? "bugün son kullanma tarihinde" : `${skt} gün sonra son kullanma tarihinde`}</b><span>${skt < 0 ? "Bu kutuyu kullanma; eczaneye danış ve yenisini al" : "Yeni kutuyu almayı unutma"} · ${tarihYaz(m.skt, true)}</span></div>${ic("chevR", 18, 2)}</div>`;
     const k = receteKalan(m);
     if (k != null && k <= 7 && k >= -30)
       h += `<div class="notice n-em"><div class="ni">${ic("note", 20, 2)}</div><div class="nt"><b>${esc(m.ad)} reçetesi ${receteYaz(k)}</b><span>Doktorundan yeni reçete almayı unutma</span></div><button class="pill-btn" onclick="randevuFormu()">Randevu</button></div>`;
@@ -1539,7 +1564,7 @@ function bugunCiz() {
   return h;
 }
 function hizliIslemler() {
-  const hz = [["İlaç Ekle", "plus", "t-mavi", "ilacFormu()"], ["Kutuyu Tara", "camera", "t-yesil", "ilacFormu(null,true)"], ["Ölçüm", "activity", "t-pembe", "olcumFormu()"], ["Randevu", "steth", "t-koyu", "randevuFormu()"],
+  const hz = [["İlaç Ekle", "plus", "t-mavi", "ilacFormu()"], ["Karekod Okut", "qr", "t-yesil", "ilacFormu(null,'karekod')"], ["Ölçüm", "activity", "t-pembe", "olcumFormu()"], ["Randevu", "steth", "t-koyu", "randevuFormu()"],
     ["Eczane", "map", "t-turuncu", "eczaneAc()"], ["Takvime Ekle", "calplus", "t-mor", "takvimeEkle()"], ["Başucu Modu", "moon", "t-kir", "basucuAc()"], ["Ailem", "users", "t-lac", "ailemAc()"], ["Kolay Görünüm", "text", "t-yesil", "kolayAc()"]];
   return `<div class="sec"><h3>Hızlı işlemler</h3></div>
     <div class="kay" style="margin:0"><div class="hiz" onscroll="kayNok2(this)">${hz.map(([a, i, c, f]) => `<button onclick="${f}"><span class="ti ${c}">${ic(i, 26, 2.2)}</span>${a}</button>`).join("")}</div>
@@ -1833,7 +1858,8 @@ function ilacFormu(id, tara) {
   F._yeni = !m;
   sheetAc(`<div class="sh-head"><h3>${m ? "İlacı düzenle" : "Yeni ilaç"}</h3><button class="closex" onclick="sheetKapat()">${ic("x", 18)}</button></div>
     <div class="preview" id="fPrev"></div>
-    <button class="scan" onclick="fotoTara()"><span class="si">${ic("camera", 20)}</span><span><b id="scanT">Kutunun fotoğrafını çek</b><span id="scanS">Adını, gücünü ve kutudaki adedi ben okuyayım</span></span></button>
+    <button class="scan" onclick="karekodAc()"><span class="si">${ic("qr", 20)}</span><span><b id="scanT">Kutudaki karekodu okut</b><span id="scanS">Adı, gücü, kutudaki adet ve son kullanma tarihi kendiliğinden gelsin</span></span></button>
+    <button class="scan ikinci" onclick="fotoTara()"><span class="si">${ic("camera", 18)}</span><span><b>Karekod yoksa: fotoğrafını çek</b><span>Kutunun üzerindeki yazıyı ben okuyayım</span></span></button>
     <div class="fg"><label>İlacın adı ve gücü</label><span class="ac">Kutunun üzerinde yazdığı gibi yaz. Gücü bilmiyorsan boş bırakabilirsin.</span>
       <input class="inp" id="fAd" maxlength="40" placeholder="İlacın adı (örn. Coraspin)" value="${esc(F.ad)}" oninput="F.ad=this.value;onizle()" autocomplete="off">
       <input class="inp" id="fGuc" maxlength="20" style="margin-top:.5rem" placeholder="Gücü (isteğe bağlı, örn. 100 mg)" value="${esc(F.guc)}" oninput="F.guc=this.value;onizle()" autocomplete="off"></div>
@@ -1855,11 +1881,14 @@ function ilacFormu(id, tara) {
     <div class="fg"><label>Elinde kaç tane var?</label><span class="ac">İstersen yaz. Her “Aldım” dediğinde azalır, bitmeye yaklaşınca seni uyarırım.</span>
       <input class="inp" id="fStok" type="number" inputmode="decimal" min="0" placeholder="Elinde kaç ${esc(F.birim)} var? (isteğe bağlı)" value="${F.stok ?? ""}" oninput="F.stok=this.value===''?null:Math.max(0,parseFloat(this.value)||0)">
       <span class="lbl2">Bitmesine kaç gün kala uyarayım?</span><div class="chips" id="fUyari"></div></div>
+    <div class="fg"><label>Son kullanma tarihi</label><span class="ac">İsteğe bağlı. Karekodu okutunca kendiliğinden gelir. Tarihe 30 gün kala hatırlatırım.</span>
+      <input type="date" class="inp" id="fSkt" value="${esc(F.skt || "")}" onchange="F.skt=this.value"></div>
     <div class="fg"><label>Not</label><span class="ac">İsteğe bağlı. Doktorunun özel bir talimatı varsa buraya yazabilirsin.</span><textarea class="inp" maxlength="200" placeholder="Örn. Kahvaltıdan yarım saat önce" oninput="F.not=this.value">${esc(F.not)}</textarea></div>
     <button class="btn gold" onclick="ilacKaydet()">${ic("check", 20, 2.4)} ${m ? "Değişiklikleri kaydet" : "İlacı kaydet"}</button>
     ${m ? `<button class="btn danger" style="margin-top:.55rem" onclick="ilacSil('${m.id}')">${ic("trash", 18)} İlacı sil</button>` : ""}`, true);
   formCiz();
-  if (tara) setTimeout(fotoTara, 350);
+  if (tara === "karekod") setTimeout(karekodAc, 350);
+  else if (tara) setTimeout(fotoTara, 350);
 }
 function formCiz() { onizle(); formSecCiz(); renkCiz(); planCiz(); saatCiz(); nasilCiz(); sureCiz(); uyariCiz(); $("fMik").textContent = sayiYaz(F.miktar); }
 function onizle() {
@@ -1970,6 +1999,152 @@ async function fotoIsle(file) {
     $("scanT").textContent = "Tekrar dene"; $("scanS").textContent = e.message === "Failed to fetch" ? "İnternet bağlantısı yok gibi görünüyor" : e.message;
   }
 }
+
+// ---------- KAREKOD (ilaç kutusundaki karekod / barkod) ----------
+// Okuma telefonda yapılır (zxing-wasm). İlaç, TİTCK ruhsatlı ürünler listesinden üretilmiş /barkod/NN.json dosyalarında aranır.
+const KK_AYAR = { formats: ["DataMatrix", "EAN13", "EAN8", "UPCA", "QRCode"], tryHarder: true, maxNumberOfSymbols: 1, textMode: "HRI" };
+let zxSoz = null, kkAkis = null, kkDongu = null, kkIslem = false;
+function zxYukle() {
+  if (zxSoz) return zxSoz;
+  zxSoz = new Promise((ok, red) => {
+    const s = document.createElement("script"); s.src = "/vendor/zxing/reader.js";
+    s.onload = () => {
+      try { ZXingWASM.prepareZXingModule({ overrides: { locateFile: (y, on) => y.endsWith(".wasm") ? "/vendor/zxing/zxing_reader.wasm" : on + y }, fireImmediately: true }).then(() => ok(ZXingWASM), red); }
+      catch (e) { red(e); }
+    };
+    s.onerror = () => red(new Error("Okuyucu yüklenemedi"));
+    document.head.appendChild(s);
+  }).catch(e => { zxSoz = null; throw e; });
+  return zxSoz;
+}
+// GS1 karekod: (01) GTIN, (17) son kullanma YYAAGG, (10) parti, (21) seri. Düz barkodda sadece GTIN vardır.
+function karekodCoz(metin) {
+  const t = String(metin || "").trim();
+  const o = {};
+  if (/^\(\d{2,4}\)/.test(t)) for (const [, ai, v] of t.matchAll(/\((\d{2,4})\)([^(]*)/g)) o[ai] = v;
+  else if (/^\d{8}$|^\d{12,14}$/.test(t)) o["01"] = t;
+  else {
+    const GS = "\x1d", sabit = { "01": 14, "11": 6, "15": 6, "17": 6 };
+    let i = 0, x = t.replace(/^\][A-Za-z]\d/, "");
+    while (i < x.length) {
+      if (x[i] === GS) { i++; continue; }
+      const ai = x.slice(i, i + 2);
+      if (sabit[ai]) { o[ai] = x.slice(i + 2, i + 2 + sabit[ai]); i += 2 + sabit[ai]; }
+      else if (ai === "10" || ai === "21") { let j = x.indexOf(GS, i + 2); if (j < 0) j = x.length; o[ai] = x.slice(i + 2, j); i = j; }
+      else break;
+    }
+  }
+  const g = String(o["01"] || "").replace(/\D/g, "");
+  if (g.length < 8) return null;
+  const r = { gtin: g.padStart(13, "0").slice(-13) };
+  const s = String(o["17"] || "");
+  if (/^\d{6}$/.test(s)) {
+    const yil = 2000 + +s.slice(0, 2), ay = +s.slice(2, 4), gun = +s.slice(4, 6);
+    if (ay >= 1 && ay <= 12) r.skt = `${yil}-${iki(ay)}-${iki(gun || new Date(yil, ay, 0).getDate())}`;
+  }
+  return r;
+}
+async function barkodBul(gtin) {
+  const b = String(gtin).replace(/\D/g, "").padStart(13, "0").slice(-13);
+  const r = await fetch(`/barkod/${b.slice(-2)}.json`);
+  if (!r.ok) throw new Error("İlaç listesi açılamadı. İnternet bağlantını kontrol et.");
+  const x = (await r.json())[b];
+  return x ? { barkod: b, ad: x[0], guc: x[1], form: x[2], adet: x[3], etken: x[4], tam: x[5] } : null;
+}
+function kkDur() {
+  clearInterval(kkDongu); kkDongu = null;
+  try { kkAkis?.getTracks().forEach(t => t.stop()); } catch {}
+  kkAkis = null;
+}
+function kkKapat() { kkDur(); $("kkEl")?.remove(); }
+function kkYaz(b, s) { if ($("kkT")) { $("kkT").textContent = b; $("kkS").textContent = s || ""; } }
+async function karekodAc() {
+  kkKapat(); kkIslem = false;
+  const d = document.createElement("div"); d.className = "kk"; d.id = "kkEl";
+  d.innerHTML = `<video id="kkVid" playsinline muted autoplay></video>
+    <div class="kk-ust"><button onclick="kkKapat()" aria-label="Kapat">${ic("x", 22, 2)}</button></div>
+    <div class="kk-cerceve"><i></i><i></i><i></i><i></i></div>
+    <div class="kk-alt"><b id="kkT">Karekodu çerçeveye getir</b><span id="kkS">İlaç kutusunun üzerindeki küçük kare kodu ya da çizgili barkodu göster</span>
+      <div id="kkBtn"><button class="btn soft" onclick="kkFoto()">${ic("camera", 20)} Kamera açılmıyorsa: fotoğraf çek</button></div></div>`;
+  document.body.appendChild(d);
+  const zx = zxYukle();
+  zx.catch(() => {});
+  if (!navigator.mediaDevices?.getUserMedia) { kkYaz("Bu telefonda canlı kamera açılamıyor", "Aşağıdan karekodun fotoğrafını çekebilirsin."); return; }
+  try {
+    kkAkis = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  } catch {
+    kkYaz("Kamera açılamadı", iPhoneMu() ? "Kamera iznini ver: iPhone Ayarlar → MediTime (ya da Safari) → Kamera. Ya da aşağıdan fotoğraf çek." : "Kamera iznini kontrol et ya da aşağıdan fotoğraf çek.");
+    return;
+  }
+  const v = $("kkVid");
+  if (!v) { kkDur(); return; }
+  v.srcObject = kkAkis; try { await v.play(); } catch {}
+  let Z;
+  try { Z = await zx; } catch { kkYaz("Okuyucu yüklenemedi", "İnternet bağlantını kontrol et ve tekrar dene."); return; }
+  const c = document.createElement("canvas"), cx = c.getContext("2d", { willReadFrequently: true });
+  let mesgul = false;
+  kkDongu = setInterval(async () => {
+    if (mesgul || kkIslem || !v.videoWidth || !$("kkEl")) return;
+    mesgul = true;
+    try {
+      // Ekrandaki çerçeveye denk gelen orta bölgeyi oku
+      const k = Math.min(v.videoWidth, v.videoHeight), x = (v.videoWidth - k) / 2, y = (v.videoHeight - k) / 2;
+      c.width = c.height = Math.min(900, Math.round(k));
+      cx.drawImage(v, x, y, k, k, 0, 0, c.width, c.height);
+      const r = await Z.readBarcodes(cx.getImageData(0, 0, c.width, c.height), KK_AYAR);
+      if (r.length && r[0].text) kkBulundu(r[0].text);
+    } catch {} finally { mesgul = false; }
+  }, 250);
+}
+function kkFoto() {
+  const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.capture = "environment";
+  i.onchange = async () => {
+    const f = i.files[0]; if (!f) return;
+    kkYaz("Fotoğrafı okuyorum…");
+    try {
+      const Z = await zxYukle();
+      const r = await Z.readBarcodes(f, { ...KK_AYAR, tryRotate: true, tryDownscale: true });
+      if (r.length && r[0].text) kkBulundu(r[0].text);
+      else kkYaz("Karekodu bulamadım", "Kodu yakından, net ve aydınlık bir yerde çekip tekrar dene.");
+    } catch { kkYaz("Okunamadı", "İnternet bağlantını kontrol et ve tekrar dene."); }
+  };
+  i.click();
+}
+async function kkBulundu(metin) {
+  if (kkIslem) return;
+  kkIslem = true; titret(40); kkDur();
+  kkYaz("Okundu ✓", "İlacı arıyorum…");
+  const k = karekodCoz(metin);
+  try {
+    if (!k) throw new Error("Bu bir ilaç karekodu değil gibi görünüyor. Kutunun üzerindeki küçük kare kodu okut.");
+    const x = await barkodBul(k.gtin);
+    kkKapat();
+    karekodDoldur(x, k);
+  } catch (e) {
+    kkYaz("Olmadı", e.message);
+    $("kkBtn").innerHTML = `<button class="btn" onclick="karekodAc()">Tekrar dene</button>`;
+  } finally { kkIslem = false; }
+}
+function karekodDoldur(x, k) {
+  if (!$("fAd")) ilacFormu();
+  if (k.skt) { F.skt = k.skt; $("fSkt").value = k.skt; }
+  if (!x) {
+    $("scanT").textContent = "Bu kutu listede yok";
+    $("scanS").textContent = k.skt ? `Son kullanma tarihini aldım (${tarihYaz(k.skt, true)}). Adını yazmak için fotoğrafını çekebilirsin.` : "Adını yazmak için alttan kutunun fotoğrafını çekebilirsin.";
+    return;
+  }
+  F.ad = x.ad; $("fAd").value = x.ad;
+  F.guc = x.guc || ""; $("fGuc").value = F.guc;
+  if (x.form) formSec(x.form);
+  if (x.adet) { F.stok = x.adet; $("fStok").value = x.adet; }
+  F.barkod = x.barkod;
+  onizle();
+  $("scanT").textContent = "Karekod okundu ✓ Bilgileri kontrol et";
+  $("scanS").textContent = [x.tam, x.etken ? "Etken madde: " + x.etken : "", k.skt ? "Son kullanma: " + tarihYaz(k.skt, true) : ""].filter(Boolean).join(" · ");
+  titret(30);
+  if (k.skt && gunFark(bugun(), k.skt) < 0) setTimeout(() => toast("Dikkat: bu kutunun son kullanma tarihi geçmiş"), 500);
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && kkAkis) kkKapat(); });
 
 // ---------- SAĞLIK ----------
 function saglikCiz() {
@@ -2773,7 +2948,7 @@ function ekleMenu() {
   sheetAc(`<div class="sh-head"><h3>Ne eklemek istersin?</h3><button class="closex" onclick="sheetKapat()">${ic("x", 18)}</button></div>
     <div class="menu">
       <button onclick="sheetKapat();ilacFormu()"><span class="mi" style="background:var(--em-soft);color:var(--em)">${ic("pill")}</span><b>İlaç</b><span>Yeni bir ilaç ve saatleri</span></button>
-      <button onclick="sheetKapat();ilacFormu(null,true)"><span class="mi" style="background:var(--gold-soft);color:var(--gold-deep)">${ic("camera")}</span><b>Kutuyu tara</b><span>Fotoğraftan otomatik doldur</span></button>
+      <button onclick="sheetKapat();ilacFormu(null,'karekod')"><span class="mi" style="background:var(--gold-soft);color:var(--gold-deep)">${ic("qr")}</span><b>Karekod okut</b><span>Kutudan otomatik doldur</span></button>
       <button onclick="sheetKapat();olcumFormu()"><span class="mi" style="background:#C2564B1f;color:#C2564B">${ic("activity")}</span><b>Ölçüm</b><span>Tansiyon, şeker, ateş…</span></button>
       <button onclick="sheetKapat();randevuFormu()"><span class="mi" style="background:#2F6FA81f;color:#2F6FA8">${ic("steth")}</span><b>Randevu</b><span>Doktor randevusu</span></button>
       <button class="wide" onclick="basucuAc()"><span class="mi">${ic("moon")}</span><span><b>Başucu modu</b><span>Gece açık bırak, saatinde sakin müzikle hatırlatsın</span></span></button>
@@ -2863,6 +3038,7 @@ function gizlilikAc() {
     <div class="card"><div class="lbl">Sunucuya gidenler</div>
       ${madde(`Kapalıyken hatırlatma ${bulut ? "· şu an açık" : "· şu an kapalı"}`, "Uygulama kapalıyken bildirim gönderebilmek için sunucuda sadece ilaç <b>saatlerin</b>, hangi günlerde alınacağı, “Aldım” kayıtların ve saat dilimin durur. <b>İlaç adları gönderilmez.</b> Ayarlar'dan kapatınca sunucudaki kayıt silinir.")}
       ${madde(`Aile grubu ${aile ? "· katıldın" : "· katılmadın"}`, "Gruba katılırsan, takip eden kişi ilaçlarını ve “Aldım” kayıtlarını görür. İlaç adları senin telefonunda <b>şifrelenir</b>; şifreyi sadece takip eden kişinin telefonu çözebilir. Sunucu ve uygulamayı yapanlar adları okuyamaz. Gruptan ayrılınca kayıtların silinir.")}
+      ${madde("Karekod okuma", "Kod telefonunda okunur ve ilaç, Türkiye İlaç ve Tıbbi Cihaz Kurumu'nun (TİTCK) resmî ruhsatlı ilaç listesinden telefonunda bulunur. Okuttuğun kutunun kodu sunucuya gönderilmez.")}
       ${madde("Kutudan tanıma, ilaç bilgisi, etkileşim kontrolü", "Sadece sen bu düğmelere basınca, kutu fotoğrafı ya da ilaç adı cevap hazırlansın diye yapay zekâ servisine (Google Gemini) gönderilir. Bizim sunucumuzda saklanmaz.")}
       ${madde("Eczaneler", "Sadece sen istersen konumun ya da seçtiğin il/ilçe yakındaki eczaneleri bulmak için harita (OpenStreetMap) ve nöbetçi eczane servisine gönderilir. Saklanmaz.")}
       ${madde("Takvime ekle", "Sen basınca ilaç listen takvim dosyası hazırlanması için sunucudan geçer, saklanmaz.")}</div>
