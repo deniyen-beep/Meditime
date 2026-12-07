@@ -11,6 +11,8 @@
 - Yakındaki ve nöbetçi eczaneler (OpenStreetMap + CollectAPI)
 - Aile grubu: annen/baban kendi telefonunda kullanır, sen takip edersin; ilaç adları uçtan uca şifreli
 - Aile akşam özeti: takip eden kişiye her akşam tek bildirim ("Annem bugün 3/3 ilacını aldı ✓"); üst üste kaçırınca daha güçlü uyarı. Ailem ekranından "Her akşam / Sadece kaçırınca / Kapalı" seçilir
+- Vücudum: boy ve kiloyla tartı göstergesi (zayıf / normal / fazla kilolu / obez); 18 yaş altında yorum yapmaz
+- Tanıtım sayfası: `/tanitim/` (paylaşım görseli `tanitim/paylas.jpg`). Ekran görüntüleri uygulamanın kendisinden alınır
 - Ölçümler (tansiyon, şeker, nabız…), randevular, doktor raporu (PDF), takvime ekleme
 - Kodla taşıma: 10 haneli kodla bilgileri başka telefona aktar (şifreli, 24 saat)
 
