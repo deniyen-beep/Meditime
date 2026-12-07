@@ -713,7 +713,16 @@ textarea.inp{border:1.5px solid var(--line)}
 .menu{border:0;gap:.6rem}
 .menu button{background:var(--card);border:0;border-radius:20px;box-shadow:var(--shadow)}
 .menu button b{font-family:Nunito;font-weight:900}
-.menu button .mi{border:0;border-radius:14px;color:#fff!important}
+.menu button .mi{border:0;border-radius:14px;color:#fff!important;width:2.8rem;height:2.8rem;flex:0 0 auto}
+.menu button:nth-child(1) .mi{background:var(--blue)!important}
+.menu button:nth-child(2) .mi{background:#D99A1E!important}
+.menu button:nth-child(3) .mi{background:#C2564B!important}
+.menu button:nth-child(4) .mi{background:#2F6FA8!important}
+.menu button:nth-child(5) .mi{background:#5B4B9A!important}
+.menu button:nth-child(6) .mi{background:#2E8B57!important}
+.menu .wide{gap:.9rem}
+.menu .wide>span:last-child{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.menu .wide>span:last-child b{font-size:1.1rem;color:var(--ink)}
 .toast{border-radius:16px;font-weight:700}
 .celebrate .md{font-family:Nunito;font-weight:900;color:#fff;background:linear-gradient(160deg,#5B8DEF,#3A49A4);box-shadow:none}
 .celebrate h3{font-family:Nunito;font-weight:900}
@@ -935,16 +944,35 @@ body{background:var(--bg)}
 .rehber{background:var(--bg)}
 .rehber .ph{background:var(--blue)}
 .rehber .ph h1{color:#fff}
+/* Vücudum: tartı göstergesi */
+.vk{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:1.1rem 1rem 1rem;text-align:center;position:relative;cursor:pointer}
+.vk-gosterge{width:100%;max-width:19rem;display:block;margin:0 auto;color:var(--ink)}
+.vk-cizgi text{font-size:8px;font-weight:800;fill:var(--muted);font-family:Nunito,sans-serif}
+.vk-ibre{transform-origin:100px 100px;transform:rotate(var(--a));animation:vkIbre 1.1s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes vkIbre{from{transform:rotate(0deg)}to{transform:rotate(var(--a))}}
+@media (prefers-reduced-motion:reduce){.vk-ibre{animation:none}}
+.vk-ekran{display:inline-flex;align-items:baseline;gap:.3rem;margin-top:.5rem;padding:.35rem 1.1rem;border-radius:.8rem;background:#1B2550;color:#9FF2C5;font-variant-numeric:tabular-nums}
+.vk-ekran b{font-size:2.1rem;font-weight:900;letter-spacing:.04em}
+.vk-ekran span{font-weight:800}
+.vk-sonuc{margin-top:.7rem}
+.vk-etiket{display:inline-block;padding:.35rem .95rem;border-radius:99px;font-weight:900;font-size:1rem}
+.vk-sonuc p{margin:.5rem 0 .2rem;color:var(--ink2);font-size:.92rem;line-height:1.4}
+.vk-sonuc p b{font-size:inherit;font-weight:900;color:var(--ink)}
+.vk.cocuk .vk-gosterge path{opacity:.22}.vk.cocuk .vk-ibre,.vk.cocuk .vk-gosterge circle{display:none}
+.vk-sonuc small{color:var(--muted);font-size:.78rem;font-weight:700}
+.vk-sira{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .8rem;margin-top:.7rem;font-size:.75rem;font-weight:800;color:var(--ink2)}
+.vk-sira i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.3rem;vertical-align:middle}
 /* ============ Kolay görünüm (büyükler için) ============ */
-html.kolay{font-size:19px}
+html.kolay{font-size:17px}
 html.kolay .tabbar{display:none}
 html.kolay body{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
 .ky-ust{display:flex;align-items:center;gap:.8rem;padding:calc(1rem + env(safe-area-inset-top)) 0 .2rem}
 .ky-saat{flex:1;min-width:0}
-.ky-saat b{display:block;font-size:3.2rem;font-weight:900;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.ky-saat b{display:block;font-size:2.6rem;font-weight:900;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .ky-saat span{font-size:1.15rem;font-weight:800;color:var(--ink2)}
+.ky-normal{height:3.4rem;padding:0 .8rem;border-radius:1.1rem;background:var(--card);box-shadow:var(--shadow);color:var(--ink2);font-weight:800;font-size:.78rem;line-height:1.15;flex:0 0 auto}
 .ky-ayar{width:3.4rem;height:3.4rem;border-radius:1.1rem;background:var(--card);display:grid;place-items:center;box-shadow:var(--shadow);color:var(--ink);flex:0 0 auto}
-.ky-selam{font-family:var(--baslik);font-size:1.9rem;font-weight:700;margin:.8rem 0 1rem;color:var(--ink);line-height:1.15;overflow-wrap:anywhere}
+.ky-selam{font-family:var(--baslik);font-size:1.5rem;font-weight:700;margin:.8rem 0 1rem;color:var(--ink);line-height:1.15;overflow-wrap:anywhere}
 .ky-kart{background:var(--card);border-radius:1.6rem;padding:1.4rem 1.2rem;box-shadow:var(--shadow);text-align:center;border:3px solid var(--line)}
 .ky-kart.simdi{border-color:var(--blue)}
 .ky-kart.gec{border-color:#C0392B}
@@ -954,10 +982,10 @@ html.kolay body{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
 .ky-kart.gec .ky-ne{background:#FBE4E4;color:#A52A1E}
 .ky-kart.tamam .ky-ne{background:#E4F3EA;color:#21683F}
 .ky-hap{display:grid;place-items:center;margin:1rem auto .6rem}
-.ky-ad{font-size:2rem;font-weight:900;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
+.ky-ad{font-size:1.7rem;font-weight:900;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
 .ky-ad small{font-size:1.3rem;font-weight:800;color:var(--ink2)}
 .ky-doz{font-size:1.3rem;font-weight:800;color:var(--ink2);margin-top:.3rem}
-.ky-aldim{display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%;min-height:5.2rem;margin-top:1.3rem;border-radius:1.4rem;background:#2E8B57;color:#fff;font-size:1.8rem;font-weight:900;letter-spacing:.04em;box-shadow:0 14px 26px -14px rgba(46,139,87,.9)}
+.ky-aldim{display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%;min-height:4.6rem;margin-top:1.2rem;border-radius:1.4rem;background:#2E8B57;color:#fff;font-size:1.55rem;font-weight:900;letter-spacing:.04em;box-shadow:0 14px 26px -14px rgba(46,139,87,.9)}
 .ky-aldim:active{transform:scale(.98)}
 .ky-ikinci{display:flex;gap:.6rem;margin-top:.7rem}
 .ky-ikinci button{flex:1;min-width:0;min-height:3.6rem;border-radius:1.1rem;background:var(--em-soft);color:var(--blue);font-weight:900;font-size:1.02rem;white-space:nowrap;padding:0 .5rem;display:flex;align-items:center;justify-content:center;gap:.45rem}
@@ -1565,7 +1593,7 @@ function bugunCiz() {
 }
 function hizliIslemler() {
   const hz = [["İlaç Ekle", "plus", "t-mavi", "ilacFormu()"], ["Karekod Okut", "qr", "t-yesil", "ilacFormu(null,'karekod')"], ["Ölçüm", "activity", "t-pembe", "olcumFormu()"], ["Randevu", "steth", "t-koyu", "randevuFormu()"],
-    ["Eczane", "map", "t-turuncu", "eczaneAc()"], ["Takvime Ekle", "calplus", "t-mor", "takvimeEkle()"], ["Başucu Modu", "moon", "t-kir", "basucuAc()"], ["Ailem", "users", "t-lac", "ailemAc()"], ["Kolay Görünüm", "text", "t-yesil", "kolayAc()"]];
+    ["Eczane", "map", "t-turuncu", "eczaneAc()"], ["Takvime Ekle", "calplus", "t-mor", "takvimeEkle()"], ["Başucu Modu", "moon", "t-kir", "basucuAc()"], ["Ailem", "users", "t-lac", "ailemAc()"]];
   return `<div class="sec"><h3>Hızlı işlemler</h3></div>
     <div class="kay" style="margin:0"><div class="hiz" onscroll="kayNok2(this)">${hz.map(([a, i, c, f]) => `<button onclick="${f}"><span class="ti ${c}">${ic(i, 26, 2.2)}</span>${a}</button>`).join("")}</div>
     <div class="noktalar"><i class="on"></i><i></i></div></div>`;
@@ -1585,6 +1613,7 @@ function kolayCiz() {
   const p = prof(), t = bugun(), d0 = new Date();
   const ad = gorunenAd(p) !== "Ben" ? gorunenAd(p) : "";
   let h = `<div class="ky-ust"><div class="ky-saat"><b>${iki(d0.getHours())}:${iki(d0.getMinutes())}</b><span>${GUN_U[d0.getDay()]}, ${d0.getDate()} ${AY[d0.getMonth()]}</span></div>
+    <button class="ky-normal" onclick="kolayKapat()">Normal<br>görünüm</button>
     <button class="ky-ayar" onclick="ayarlarAc()" aria-label="Ayarlar">${ic("sliders", 24, 2)}</button></div>
     <div class="ky-selam">${selam()}${ad ? `, ${esc(ad)}` : ""}</div>`;
   const ds = dozlar(p.id, t, false);
@@ -1600,7 +1629,7 @@ function kolayCiz() {
       const ne = fk > 60 ? `Sıradaki ilaç · saat ${sira.saat}` : fk > 0 ? `${sureYaz(fk)} sonra · saat ${sira.saat}` : fk > -30 ? `Şimdi alma zamanı · ${sira.saat}` : `${sureYaz(-fk)} gecikti · ${sira.saat}`;
       const arg = `'${sira.pid}','${sira.key}','${sira.gun}'`;
       h += `<div class="ky-kart ${cls}"><span class="ky-ne">${ne}</span>
-        <div class="ky-hap">${hap(m.form, m.renk1, m.renk2, 110)}</div>
+        <div class="ky-hap">${hap(m.form, m.renk1, m.renk2, 90)}</div>
         <div class="ky-ad">${esc(m.ad)}${m.guc ? ` <small>${esc(m.guc)}</small>` : ""}</div>
         <div class="ky-doz">${esc(miktarYaz(m))}${m.nasil && m.nasil !== NASIL[0] ? " · " + esc(m.nasil.toLocaleLowerCase("tr")) : ""}</div>
         ${fk <= 60 ? `<button class="ky-aldim" onclick="kolayAldim(${arg})">${ic("check", 34, 3)} ALDIM</button>` : ""}
@@ -2151,6 +2180,7 @@ function saglikCiz() {
   const p = prof();
   let h = ustBolum("Sağlık", "Ölçümler, randevular ve eczaneler");
   h += `<div class="notice n-em" style="margin-top:.4rem" onclick="eczaneAc()"><div class="ni">${ic("map", 18)}</div><div class="nt"><b>Eczaneler</b><span>Yakınındaki ve bugünün nöbetçi eczanelerini gör</span></div><button class="pill-btn">Bul</button></div>`;
+  h += vucutKart(p);
   h += `<div class="sec"><div class="si">${ic("activity", 18)}</div><h3>Ölçümlerim</h3><button class="sc" style="color:var(--em)" onclick="olcumFormu()">+ Ekle</button></div><div class="grid2">`;
   for (const [k, o] of Object.entries(OLCUM)) {
     const l = p.olcumler.filter(x => x.tur === k).sort((a, b) => a.t - b.t);
@@ -2163,7 +2193,7 @@ function saglikCiz() {
       <span class="tn" style="font-weight:600">${son ? zamanOnce(son.t) : "Henüz ölçüm yok"}</span>
       <svg class="spark" style="color:var(--ink)" viewBox="0 0 120 28" preserveAspectRatio="none">${spark(l.slice(-12).map(x => x.d1), "currentColor")}</svg></button>`;
   }
-  h += `</div><div class="foot" style="margin-top:.7rem">Renkli etiketler genel referans aralıklarına göredir. Değerlerinin senin için ne anlama geldiğini doktoruna sor.</div>`;
+  h += `</div><div class="foot" style="margin-top:.7rem">Tansiyon, şeker gibi ölçümlerini kaydet; nasıl değiştiğini burada gör, Rapor sekmesinden doktoruna göster. Renkli etiketler genel referans aralıklarına göredir. Değerlerinin senin için ne anlama geldiğini doktoruna sor.</div>`;
 
   const simdi = new Date();
   const gelen = p.randevular.filter(r => new Date(r.t) >= new Date(simdi - 36e5)).sort((a, b) => a.t.localeCompare(b.t));
@@ -2173,6 +2203,63 @@ function saglikCiz() {
   h += gelen.map(r => randevuKart(r)).join("");
   if (gecmis.length) h += `<div class="lbl" style="margin:1rem 0 .5rem">Geçmiş</div>` + gecmis.map(r => randevuKart(r, true)).join("");
   return h;
+}
+// ---------- VÜCUDUM (boy, kilo, vücut kitle indeksi) ----------
+const VKI = [[0, 18.5, "Zayıf", "#3E8CC9"], [18.5, 25, "Normal", "#2E8B57"], [25, 30, "Fazla kilolu", "#E0A030"], [30, 99, "Obez", "#C0392B"]];
+const VKI_MIN = 15, VKI_MAX = 40;
+function vkiAci(v) { return Math.max(0, Math.min(180, (Math.max(VKI_MIN, Math.min(VKI_MAX, v)) - VKI_MIN) / (VKI_MAX - VKI_MIN) * 180)); }
+function yayYolu(a1, a2, r) {
+  const n = a => [100 - r * Math.cos(a * Math.PI / 180), 100 - r * Math.sin(a * Math.PI / 180)];
+  const [x1, y1] = n(a1), [x2, y2] = n(a2);
+  return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+function vucutKart(p) {
+  const v = p.vucut || {}, son = p.olcumler.filter(x => x.tur === "kilo").sort((a, b) => b.t - a.t)[0];
+  const kilo = son?.d1, boy = v.boy;
+  let h = `<div class="sec"><div class="si">${ic("weight", 18)}</div><h3>Vücudum</h3><button class="sc" style="color:var(--em)" onclick="vucutFormu()">${boy ? "Tartıya çık" : "+ Ekle"}</button></div>`;
+  if (!boy || !kilo) return h + `<div class="notice n-em" onclick="vucutFormu()"><div class="ni">${ic("weight")}</div><div class="nt"><b>Boyunu ve kilonu gir</b><span>Tartıya çıkmış gibi gör: zayıf, normal, fazla kilolu ya da obez</span></div>${ic("chevR", 18)}</div>`;
+  const m = boy / 100, vki = kilo / (m * m), yas = v.dogum ? new Date().getFullYear() - v.dogum : null, cocuk = yas != null && yas < 18;
+  const sinif = VKI.find(([a, b]) => vki >= a && vki < b), aci = vkiAci(vki);
+  const alt = Math.round(18.5 * m * m), ust = Math.round(24.9 * m * m);
+  const yaylar = VKI.map(([a, b, , renk]) => `<path d="${yayYolu(vkiAci(a), vkiAci(b), 78)}" stroke="${renk}" stroke-width="18" fill="none"/>`).join("");
+  const etiket = (deger, yazi) => { const a = vkiAci(deger) * Math.PI / 180; return `<text x="${(100 - 100 * Math.cos(a)).toFixed(1)}" y="${(100 - 100 * Math.sin(a) + 3).toFixed(1)}" text-anchor="middle">${yazi}</text>`; };
+  const bilgi = [v.cinsiyet, yas != null ? yas + " yaş" : "", boy + " cm"].filter(Boolean).join(" · ");
+  h += `<div class="vk${cocuk ? " cocuk" : ""}" onclick="vucutFormu()">
+    <svg class="vk-gosterge" viewBox="-8 0 216 112" aria-hidden="true">${yaylar}
+      <g class="vk-cizgi">${etiket(18.5, "18,5")}${etiket(25, "25")}${etiket(30, "30")}</g>
+      <g class="vk-ibre" style="--a:${aci.toFixed(1)}deg"><path d="M100 96 L26 100 L100 104 Z" fill="currentColor"/></g>
+      <circle cx="100" cy="100" r="9" fill="currentColor"/></svg>
+    <div class="vk-ekran"><b>${sayiYaz(kilo)}</b><span>kg</span></div>
+    <div class="vk-sonuc">${cocuk
+      ? `<span class="vk-etiket" style="background:var(--em-soft);color:var(--blue)">Vücut kitle indeksi ${sayiYaz(Math.round(vki * 10) / 10)}</span><p>18 yaşından küçükler için bu ölçek yaşa ve cinsiyete göre değişir. Doğru yorumu doktorun ya da okul hemşiren yapar.</p>`
+      : `<span class="vk-etiket" style="background:${sinif[3]}22;color:${sinif[3]}">${sinif[2]}</span><p>Vücut kitle indeksi <b>${sayiYaz(Math.round(vki * 10) / 10)}</b> · ${boy} cm boy için normal kilo aralığı <b>${alt}–${ust} kg</b></p>`}
+      <small>${esc(bilgi)} · ${zamanOnce(son.t).toLocaleLowerCase("tr")} tartıldı</small></div>
+    <div class="vk-sira">${VKI.map(([, , ad, renk]) => `<span><i style="background:${renk}"></i>${ad}</span>`).join("")}</div></div>`;
+  return h;
+}
+function vucutFormu() {
+  const p = prof(), v = p.vucut || {}, son = p.olcumler.filter(x => x.tur === "kilo").sort((a, b) => b.t - a.t)[0];
+  sheetAc(`<div class="sh-head"><h3>Tartıya çık</h3><button class="closex" onclick="sheetKapat()">${ic("x", 18)}</button></div>
+    <div class="btns"><div class="fg" style="margin-top:0"><label>Boy (cm)</label><input class="inp" id="vBoy" type="number" inputmode="numeric" placeholder="170" value="${v.boy || ""}"></div>
+      <div class="fg" style="margin-top:0"><label>Kilo (kg)</label><input class="inp" id="vKilo" type="text" inputmode="decimal" placeholder="70" value="${son ? sayiYaz(son.d1) : ""}"></div></div>
+    <div class="fg"><label>Cinsiyet</label><div class="chips" id="vCins">${["Kadın", "Erkek"].map(c => `<button class="${v.cinsiyet === c ? "on" : ""}" onclick="vucutCins(this,'${c}')">${c}</button>`).join("")}</div></div>
+    <div class="fg"><label>Doğum yılı</label><span class="ac">İsteğe bağlı. 18 yaş altında sonuç farklı yorumlanır.</span><input class="inp" id="vDogum" type="number" inputmode="numeric" placeholder="1965" value="${v.dogum || ""}"></div>
+    <button class="btn gold" onclick="vucutKaydet()">${ic("check", 20, 2.4)} Kaydet</button>
+    <p class="hint">Bilgiler sadece bu telefonda durur. Vücut kitle indeksi genel bir ölçüdür; kas, yaş ve hamilelik gibi durumları hesaba katmaz.</p>`);
+  VF = v.cinsiyet || "";
+}
+let VF = "";
+function vucutCins(el, c) { VF = VF === c ? "" : c; for (const b of $("vCins").children) b.classList.toggle("on", b.textContent === VF); }
+function vucutKaydet() {
+  const sayi = id => parseFloat(String($(id)?.value || "").replace(",", "."));
+  const boy = Math.round(sayi("vBoy")), kilo = Math.round(sayi("vKilo") * 10) / 10, dogum = Math.round(sayi("vDogum")), yil = new Date().getFullYear();
+  if (!(boy >= 50 && boy <= 250)) { toast("Boyunu santimetre olarak yaz (örn. 170)"); return; }
+  if (!(kilo >= 2 && kilo <= 400)) { toast("Kilonu yaz (örn. 70)"); return; }
+  const p = prof();
+  p.vucut = { boy, cinsiyet: VF || undefined, dogum: dogum >= yil - 120 && dogum <= yil ? dogum : undefined };
+  const son = p.olcumler.filter(x => x.tur === "kilo").sort((a, b) => b.t - a.t)[0];
+  if (!son || son.d1 !== kilo || Date.now() - son.t > 6 * 36e5) p.olcumler.push({ id: yeniId(), tur: "kilo", d1: kilo, t: Date.now(), not: "" });
+  kaydet(); sheetKapat(true); ciz(); titret(20);
 }
 function olcumDeger(o) { return o.tur === "tansiyon" ? `${o.d1}/${o.d2}` : sayiYaz(o.d1); }
 function olcumYorum(o) {
@@ -2778,6 +2865,11 @@ function aileIcCiz() {
     <button class="btn danger" style="margin-top:1rem" onclick="aileAyril()">Gruptan ayrıl</button>`;
   el.innerHTML = h;
 }
+function tanitimPaylas() {
+  const url = location.origin + "/tanitim/", metin = "İlaç saatini hatırlatan, kaçırırsan ailene haber veren ücretsiz uygulama: MediTime";
+  if (navigator.share) navigator.share({ title: "MediTime", text: metin, url }).catch(() => {});
+  else open("https://wa.me/?text=" + encodeURIComponent(metin + "\n" + url), "_blank", "noopener");
+}
 function aksamSec(v) {
   if (!S.aile) return;
   S.aile.aksam = v; kaydet(); aileIcCiz(); aileSenk();
@@ -3022,6 +3114,7 @@ function ayarlarAc() {
       <div class="seg" style="margin:.2rem 0 .4rem">${[["acik", "Gündüz"], ["koyu", "Gece"], ["oto", "Otomatik"]].map(([k, a]) => `<button class="${S.ayar.tema === k ? "on" : ""}" onclick="S.ayar.tema='${k}';kaydet();ciz();this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${a}</button>`).join("")}</div>
       ${satir("contrast", "Kolay görünüm", "Büyükler için: kocaman yazılar, tek ekran, büyük ALDIM düğmesi", `<button class="sw ${S.ayar.kolay ? "on" : ""}" onclick="event.stopPropagation();S.ayar.kolay?kolayKapat():kolayAc()"></button>`)}
       ${satir("text", "Büyük yazı", "Daha kolay okunur", `<button class="sw ${S.ayar.buyuk ? "on" : ""}" onclick="S.ayar.buyuk=!S.ayar.buyuk;kaydet();ciz();this.classList.toggle('on')"></button>`)}</div>
+    <div class="card">${satir("share", "Arkadaşına öner", "MediTime'ı tanıtan sayfayı WhatsApp'tan ya da mesajla gönder", ic("chevR", 18), "tanitimPaylas()")}</div>
     <div class="card"><div class="lbl">Yedek</div>
       <p class="muted" style="font-weight:500;font-size:.9rem;margin-bottom:.8rem">İlaçların ve kayıtların bu telefonda durur. Telefon değiştirirken yedeği indir, yeni telefonda yükle.</p>
       <div class="btns"><button class="btn soft" onclick="yedekIndir()">${ic("down", 18)} İndir</button><button class="btn soft" onclick="$('yedekInp').click()">${ic("up", 18)} Yükle</button></div>

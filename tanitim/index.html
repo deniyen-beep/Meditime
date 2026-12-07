@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MediTime · İlaç hatırlatıcı ve aile takibi</title>
+<meta name="description" content="İlacının saatinde sesli hatırlatma, karekodla ilaç ekleme, ailen için kaçırma bildirimi ve akşam özeti. Ücretsiz, reklamsız, indirmeden çalışır.">
+<meta name="theme-color" content="#1B2550">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MediTime · İlacını unutma, ailenin içi rahat etsin">
+<meta property="og:description" content="Saatinde sesli hatırlatma, karekodla ekleme, ailene kaçırma bildirimi. Ücretsiz ve reklamsız.">
+<meta property="og:image" content="https://meditime-rose.vercel.app/tanitim/paylas.jpg">
+<meta property="og:url" content="https://meditime-rose.vercel.app/tanitim/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lac:#1B2550; --lac2:#2B3A85; --mavi:#3346A8; --sari:#F6C24A; --turuncu:#F2733A; --yesil:#2E8B57; --kirmizi:#C0392B;
+  --zemin:#F1F2F8; --kart:#FFFFFF; --yazi:#141A33; --yazi2:#4A5070; --soluk:#8A8FA6; --cizgi:#E3E5EF;
+  --golge:0 1px 2px rgba(20,26,51,.04),0 18px 40px -24px rgba(20,26,51,.35);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Nunito,system-ui,-apple-system,sans-serif;font-weight:700;color:var(--yazi);background:var(--zemin);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.ic{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sar{width:100%;max-width:68rem;margin:0 auto;padding:0 1rem}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(1.9rem,5.5vw,2.8rem)}
+.ust-yazi{display:inline-block;font-size:.8rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--mavi);margin-bottom:.7rem}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.4rem;padding:0 1.6rem;border-radius:1.1rem;font-weight:900;font-size:1.08rem;text-decoration:none;transition:transform .15s}
+.dugme:active{transform:scale(.97)}
+.dugme.sari{background:var(--sari);color:var(--lac);box-shadow:0 14px 28px -14px rgba(246,194,74,.9)}
+.dugme.cizgi{border:2px solid rgba(255,255,255,.35);color:#fff}
+.dugme.lac{background:var(--lac);color:#fff}
+
+/* Üst bar */
+.bar{position:sticky;top:0;z-index:10;background:rgba(27,37,80,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.bar .sar{display:flex;align-items:center;gap:.7rem;min-height:3.8rem;padding-top:env(safe-area-inset-top)}
+.bar img{width:2.2rem;height:2.2rem;border-radius:.6rem}
+.bar b{color:#fff;font-size:1.15rem;font-weight:900;flex:1}
+.bar a.dugme{min-height:2.5rem;padding:0 1rem;font-size:.95rem}
+
+/* Giriş */
+.giris{background:radial-gradient(120% 90% at 80% 0%,#3346A8 0%,var(--lac) 55%,#121a3d 100%);color:#fff;padding:3rem 0 0;overflow:hidden}
+.giris .sar{display:grid;gap:2.5rem;align-items:center}
+.giris h1{font-size:clamp(2.4rem,8vw,4rem)}
+.giris h1 em{font-style:normal;color:var(--sari)}
+.giris p.alt{margin-top:1rem;font-size:1.15rem;color:#C9CFEA;max-width:32rem}
+.giris .dugmeler{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.rozetler{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-top:1.4rem;color:#AEB6DC;font-size:.92rem}
+.rozetler span::before{content:"✓ ";color:var(--sari);font-weight:900}
+.telefon-alan{position:relative;display:flex;justify-content:center}
+.telefon{width:min(17.5rem,72vw);border-radius:2.6rem;padding:.55rem;background:#0B1030;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 2px rgba(255,255,255,.08)}
+.telefon img{border-radius:2.1rem;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top;width:100%;background:#F1F2F8}
+.giris .telefon{margin-bottom:-4rem;transform:rotate(-3deg)}
+.bildirim{position:absolute;display:flex;gap:.6rem;align-items:flex-start;width:min(17rem,74vw);padding:.75rem .85rem;border-radius:1.2rem;background:rgba(255,255,255,.94);color:var(--yazi);box-shadow:0 20px 40px -18px rgba(0,0,0,.5);font-size:.82rem;line-height:1.3;backdrop-filter:blur(8px)}
+.bildirim img{width:2rem;height:2rem;border-radius:.5rem;flex:0 0 auto}
+.bildirim b{display:block;font-size:.88rem;font-weight:900}
+.bildirim small{display:block;color:var(--soluk);font-size:.72rem;font-weight:800;margin-bottom:.1rem}
+.giris .bildirim{top:2.2rem;right:max(0px,calc(50% - 13rem));animation:dus .7s .5s both cubic-bezier(.2,1.4,.5,1)}
+@keyframes dus{from{opacity:0;transform:translateY(-1.5rem) scale(.95)}to{opacity:1;transform:none}}
+@media (min-width:860px){.giris .sar{grid-template-columns:1.1fr .9fr}.giris{padding-top:4.5rem}}
+
+/* Bölümler */
+section{padding:5.5rem 0 3.5rem}
+.baslik{max-width:40rem;margin-bottom:2.2rem}
+.baslik p{margin-top:.8rem;color:var(--yazi2);font-size:1.08rem}
+.ozellikler{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.oz{background:var(--kart);border-radius:1.5rem;padding:1.3rem;box-shadow:var(--golge)}
+.oz .k{width:3rem;height:3rem;border-radius:1rem;display:grid;place-items:center;color:#fff;margin-bottom:.9rem}
+.oz h3{font-size:1.15rem;font-weight:900;margin-bottom:.3rem}
+.oz p{color:var(--yazi2);font-size:.95rem;font-weight:600}
+
+/* Aile */
+.aile{background:var(--kart)}
+.aile .sar{display:grid;gap:2.5rem;align-items:center}
+@media (min-width:860px){.aile .sar{grid-template-columns:1fr 1fr}}
+.yigin{display:flex;flex-direction:column;gap:.7rem;max-width:24rem;margin:0 auto;width:100%}
+.yigin .bildirim{position:static;width:100%;background:var(--zemin);box-shadow:var(--golge)}
+.yigin .bildirim.guclu{background:#FDECEA}
+.yigin .bildirim.guclu b{color:var(--kirmizi)}
+.maddeler{list-style:none;display:grid;gap:.9rem;margin-top:1.4rem}
+.maddeler li{display:flex;gap:.8rem;align-items:flex-start;color:var(--yazi2);font-weight:600}
+.maddeler li b{color:var(--yazi);font-weight:900}
+.maddeler .n{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.9rem}
+
+/* Ekranlar */
+.ekranlar{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));justify-items:center}
+.ekran{text-align:center;max-width:19rem}
+.ekran .telefon{margin:0 auto 1rem;width:min(16rem,70vw)}
+.ekran h3{font-size:1.15rem;font-weight:900}
+.ekran p{color:var(--yazi2);font-weight:600;font-size:.95rem;margin-top:.2rem}
+
+/* Yükleme */
+.yukle{background:var(--lac);color:#fff}
+.yukle .baslik p{color:#C9CFEA}
+.yukle .ust-yazi{color:var(--sari)}
+.adimlar{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.adim-kart{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:1.5rem;padding:1.4rem}
+.adim-kart h3{font-size:1.2rem;font-weight:900;margin-bottom:.8rem}
+.adim-kart ol{list-style:none;display:grid;gap:.7rem;counter-reset:a}
+.adim-kart li{display:flex;gap:.7rem;align-items:flex-start;color:#DDE1F3;font-weight:700;counter-increment:a}
+.adim-kart li::before{content:counter(a);flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--sari);color:var(--lac);display:grid;place-items:center;font-weight:900;font-size:.85rem}
+.adim-kart li b{color:#fff}
+
+/* Gizlilik ve SSS */
+.gizlilik{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.sss{max-width:46rem;display:grid;gap:.6rem}
+.sss details{background:var(--kart);border-radius:1.2rem;box-shadow:var(--golge);padding:1rem 1.2rem}
+.sss summary{cursor:pointer;font-weight:900;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.sss summary::after{content:"+";color:var(--mavi);font-size:1.3rem;line-height:1}
+.sss details[open] summary::after{content:"−"}
+.sss p{margin-top:.6rem;color:var(--yazi2);font-weight:600}
+
+.son{text-align:center;padding:4.5rem 0}
+.son h2{margin-bottom:.8rem}
+.son p{color:var(--yazi2);margin-bottom:1.5rem;font-size:1.08rem}
+footer{padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));color:var(--soluk);font-size:.85rem;text-align:center;border-top:1px solid var(--cizgi)}
+footer a{color:var(--yazi2)}
+
+.gorun{opacity:0;transform:translateY(1.2rem);transition:opacity .6s,transform .6s}
+.gorun.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.gorun{opacity:1;transform:none;transition:none}.giris .bildirim{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zil" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-kod" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18.5h2v1.5h-2zM18.5 14H20v2h-1.5z"/></symbol>
+  <symbol id="i-aile" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-goz" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+  <symbol id="i-tarti" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.93-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/></symbol>
+  <symbol id="i-harita" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-rapor" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 4 5-5"/></symbol>
+  <symbol id="i-ay" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+  <symbol id="i-kilit" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-kalkan" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></symbol>
+</svg>
+
+<header class="bar"><div class="sar"><img src="/icon-192.png" alt=""><b>MediTime</b><a class="dugme sari" href="/">Uygulamayı aç</a></div></header>
+
+<div class="giris">
+  <div class="sar">
+    <div>
+      <h1>İlacını unutma.<br><em>Ailenin içi</em> rahat etsin.</h1>
+      <p class="alt">MediTime ilacının saatinde çalar, kutudaki karekoddan ilacı kendisi tanır. Annen ya da baban bir dozu kaçırırsa sana haber verir.</p>
+      <div class="dugmeler"><a class="dugme sari" href="/">Ücretsiz başla</a><a class="dugme cizgi" href="#yukle">Telefona nasıl yüklenir?</a></div>
+      <div class="rozetler"><span>Ücretsiz</span><span>Reklam yok</span><span>Üyelik gerekmez</span><span>Türkçe</span></div>
+    </div>
+    <div class="telefon-alan">
+      <div class="telefon"><img src="bugun.webp" alt="MediTime bugün ekranı: sabah, öğle ve gece dozları, haftalık ilaç kutusu ve sıradaki ilaç" width="585" height="1266"></div>
+      <div class="bildirim"><img src="/icon-192.png" alt=""><div><small>MEDİTİME · şimdi</small><b>D3 Vitamini zamanı</b>Saat 14:00 · 1 tablet</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="ozellikler">
+  <div class="sar">
+    <div class="baslik gorun"><span class="ust-yazi">Neler yapıyor?</span><h2>Bütün ilaçların tek yerde</h2><p>Kurması bir dakika. Gerisini MediTime hatırlar.</p></div>
+    <div class="ozellikler">
+      <div class="oz gorun"><div class="k" style="background:var(--mavi)"><svg class="ic"><use href="#i-zil"/></svg></div><h3>Saatinde hatırlatma</h3><p>Saat gelince çalar. “Aldım” deyince kaydeder, unutursan 15 dakika sonra bir daha sorar.</p></div>
+      <div class="oz gorun"><div class="k" style="background:#D99A1E"><svg class="ic"><use href="#i-kod"/></svg></div><h3>Karekodla ekle</h3><p>Kutudaki karekodu okut; adı, dozu, kutudaki adet ve son kullanma tarihi kendiliğinden gelsin. Türkiye'deki 23.000'den fazla ilaç tanınır.</p></div>
+      <div class="oz gorun"><div class="k" style="background:var(--kirmizi)"><svg class="ic"><use href="#i-aile"/></svg></div><h3>Aile takibi</h3><p>Annen bir dozu kaçırırsa telefonuna bildirim gelir. Her akşam da “bugün 3/3 aldı ✓” özeti.</p></div>
+      <div class="oz gorun"><div class="k" style="background:var(--yesil)"><svg class="ic"><use href="#i-goz"/></svg></div><h3>Kolay görünüm</h3><p>Büyükler için büyük yazı, tek ekran, kocaman “ALDIM” düğmesi. İlacı sesli de okur.</p></div>
+      <div class="oz gorun"><div class="k" style="background:#2F6FA8"><svg class="ic"><use href="#i-tarti"/></svg></div><h3>Ölçümler ve vücudum</h3><p>Tansiyon, şeker, ateş, kilo. Boyunu girince tartıdaki gibi zayıf, normal, fazla kilolu ya da obez olduğunu gösterir.</p></div>
+      <div class="oz gorun"><div class="k" style="background:var(--turuncu)"><svg class="ic"><use href="#i-harita"/></svg></div><h3>Nöbetçi eczane</h3><p>Gece ilacın bitti mi? Yakınındaki eczaneleri ve bugünün nöbetçilerini gör; tek dokunuşla ara ya da yol tarifi al.</p></div>
+      <div class="oz gorun"><div class="k" style="background:#5B4B9A"><svg class="ic"><use href="#i-ay"/></svg></div><h3>Başucu modu</h3><p>Gece telefonu açık bırak; ilacın saati gelince sakin bir müzikle hatırlatır.</p></div>
+      <div class="oz gorun"><div class="k" style="background:var(--lac)"><svg class="ic"><use href="#i-rapor"/></svg></div><h3>Doktor raporu</h3><p>Hangi ilacı ne kadar düzenli aldığını ve ölçümlerini tek sayfada doktoruna göster.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="aile" id="aile">
+  <div class="sar">
+    <div class="gorun">
+      <span class="ust-yazi">Aile için</span>
+      <h2>Annen ilacını aldı mı? Aramadan bil.</h2>
+      <ul class="maddeler">
+        <li><span class="n">1</span><span><b>Aile grubunu kur,</b> davet kodunu WhatsApp'tan gönder.</span></li>
+        <li><span class="n">2</span><span><b>Annen kendi telefonunda katılsın.</b> İlaçlarını o ekler, hatırlatmalar ona gelir.</span></li>
+        <li><span class="n">3</span><span><b>Bir dozu kaçırırsa sana haber gelir.</b> Her akşam da günün özeti.</span></li>
+      </ul>
+    </div>
+    <div class="yigin gorun" aria-label="Örnek aile bildirimleri">
+      <div class="bildirim"><img src="/icon-192.png" alt=""><div><small>MEDİTİME · 22:10</small><b>Annem bugün 3/3 ilacını aldı ✓</b>Bugünkü bütün dozlar alındı. İyi geceler!</div></div>
+      <div class="bildirim"><img src="/icon-192.png" alt=""><div><small>MEDİTİME · 21:30</small><b>Babam ilacını almadı</b>Saat 21:00 dozu 30 dakikadır bekliyor. Bir arayıp sormak ister misin?</div></div>
+      <div class="bildirim guclu"><img src="/icon-192.png" alt=""><div><small>MEDİTİME · 22:30</small><b>⚠ Babam 2 gündür ilaç kaçırıyor</b>1/3 alındı · Alınmayan: 14:00, 21:00</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ekranlar">
+  <div class="sar">
+    <div class="baslik gorun"><span class="ust-yazi">Ekranlar</span><h2>Herkes için yapıldı</h2><p>Gençler için hızlı, büyükler için kolay.</p></div>
+    <div class="ekranlar">
+      <div class="ekran gorun"><div class="telefon"><img src="kolay.webp" alt="Kolay görünüm: büyük saat, sıradaki ilaç ve büyük ALDIM düğmesi" width="585" height="1266"></div><h3>Kolay görünüm</h3><p>Tek dokunuşla “Aldım”. Yazılar büyük, kafa karıştıran hiçbir şey yok.</p></div>
+      <div class="ekran gorun"><div class="telefon"><img src="vucut.webp" alt="Vücudum: tartı göstergesi, kilo ve vücut kitle indeksi" width="585" height="1266"></div><h3>Vücudum</h3><p>Tartıya çıkmış gibi. Boyuna göre sağlıklı kilo aralığını gösterir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="yukle" id="yukle">
+  <div class="sar">
+    <div class="baslik gorun"><span class="ust-yazi">Kurulum</span><h2>Telefona nasıl yüklenir?</h2><p>Mağazadan indirmeye gerek yok. Ana ekrana ekleyince uygulama gibi açılır ve bildirim gönderir.</p></div>
+    <div class="adimlar">
+      <div class="adim-kart gorun"><h3>iPhone</h3><ol><li><span><b>Safari</b> ile <b>meditime-rose.vercel.app</b> adresini aç</span></li><li><span>Alttaki <b>Paylaş</b> düğmesine dokun (yukarı ok olan kare)</span></li><li><span><b>Ana Ekrana Ekle</b> → <b>Ekle</b></span></li><li><span>Ana ekrandaki MediTime simgesinden aç, bildirimlere <b>İzin ver</b></span></li></ol></div>
+      <div class="adim-kart gorun"><h3>Android</h3><ol><li><span><b>Chrome</b> ile <b>meditime-rose.vercel.app</b> adresini aç</span></li><li><span>Sağ üstteki <b>⋮</b> menüsüne dokun</span></li><li><span><b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b></span></li><li><span>Simgeden aç, bildirimlere <b>İzin ver</b></span></li></ol></div>
+    </div>
+    <p class="gorun" style="margin-top:1.6rem;text-align:center"><a class="dugme sari" href="/">Şimdi başla</a></p>
+  </div>
+</section>
+
+<section id="gizlilik">
+  <div class="sar">
+    <div class="baslik gorun"><span class="ust-yazi">Gizlilik</span><h2>Sağlık bilgin sende kalır</h2></div>
+    <div class="gizlilik">
+      <div class="oz gorun"><div class="k" style="background:var(--lac)"><svg class="ic"><use href="#i-telefon"/></svg></div><h3>Telefonunda durur</h3><p>İlaçların, ölçümlerin ve kayıtların bu telefonda saklanır. Hesap açman gerekmez.</p></div>
+      <div class="oz gorun"><div class="k" style="background:var(--yesil)"><svg class="ic"><use href="#i-kilit"/></svg></div><h3>Uçtan uca şifreli</h3><p>Aile grubunda ilaç adları telefonda şifrelenir. Sunucu, uygulamayı yapanlar dahil, adları okuyamaz.</p></div>
+      <div class="oz gorun"><div class="k" style="background:var(--kirmizi)"><svg class="ic"><use href="#i-kalkan"/></svg></div><h3>Reklam ve takip yok</h3><p>Bilgilerin satılmaz, reklam için kullanılmaz. Gruptan ayrılınca sunucudaki bilgiler silinir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sss" style="padding-top:2rem">
+  <div class="sar">
+    <div class="baslik gorun"><span class="ust-yazi">Sık sorulanlar</span><h2>Merak edilenler</h2></div>
+    <div class="sss">
+      <details class="gorun"><summary>Ücretli mi?</summary><p>Hayır. MediTime ücretsizdir, reklam göstermez ve üyelik istemez.</p></details>
+      <details class="gorun"><summary>Uygulama kapalıyken de hatırlatır mı?</summary><p>Evet. Ana ekrana ekleyip bildirimlere izin verince, uygulama kapalıyken de saatinde bildirim gelir.</p></details>
+      <details class="gorun"><summary>Annem teknolojiden anlamıyor, kullanabilir mi?</summary><p>Kolay görünümü aç: ekranda sadece saat, sıradaki ilaç ve büyük bir “ALDIM” düğmesi kalır. İlaçlarını sen ekleyebilirsin.</p></details>
+      <details class="gorun"><summary>Telefonumu değiştirirsem ne olur?</summary><p>Ayarlar'dan yedeğini indir, yeni telefonda geri yükle. Bütün ilaçların ve kayıtların gelir.</p></details>
+      <details class="gorun"><summary>Doktorun yerine geçer mi?</summary><p>Hayır. MediTime bir hatırlatma ve takip aracıdır. İlacın, dozun ve ölçümlerin hakkında her zaman doktoruna ya da eczacına danış.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="son">
+  <div class="sar gorun">
+    <h2>Bugün başla, bir dozu bile kaçırma</h2>
+    <p>Ücretsiz. Kurulumu bir dakika.</p>
+    <a class="dugme lac" href="/">MediTime'ı aç</a>
+  </div>
+</div>
+
+<footer><div class="sar">MediTime · İlaç hatırlatıcı · Tıbbi tavsiye yerine geçmez<br><a href="/">Uygulamaya git</a></div></footer>
+
+<script>
+// Kaydırdıkça bölümler yumuşakça görünsün
+const gozcu = "IntersectionObserver" in window ? new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); gozcu.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
+document.querySelectorAll(".gorun").forEach(el => gozcu ? gozcu.observe(el) : el.classList.add("on"));
+</script>
+</body>
+</html>
