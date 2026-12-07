@@ -10,6 +10,7 @@
 - Kutudan tanıma, ilaç bilgisi ve ilaç etkileşimi kontrolü (Google Gemini)
 - Yakındaki ve nöbetçi eczaneler (OpenStreetMap + CollectAPI)
 - Aile grubu: annen/baban kendi telefonunda kullanır, sen takip edersin; ilaç adları uçtan uca şifreli
+- Aile akşam özeti: takip eden kişiye her akşam tek bildirim ("Annem bugün 3/3 ilacını aldı ✓"); üst üste kaçırınca daha güçlü uyarı. Ailem ekranından "Her akşam / Sadece kaçırınca / Kapalı" seçilir
 - Ölçümler (tansiyon, şeker, nabız…), randevular, doktor raporu (PDF), takvime ekleme
 - Kodla taşıma: 10 haneli kodla bilgileri başka telefona aktar (şifreli, 24 saat)
 

@@ -1,6 +1,6 @@
 // MediTime (İlaç Saatim) — service worker
 // Uygulamanın telefona yüklenebilmesi, internet yokken açılması ve bildirim düğmelerinin çalışması için.
-const CACHE = "ilac-v22";
+const CACHE = "ilac-v23";
 const SHELL = ["/", "/manifest.json", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/logo.png", "/huzur.mp3"];
 
 self.addEventListener("install", e => {
