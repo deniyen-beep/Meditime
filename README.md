@@ -12,6 +12,7 @@
 - Aile grubu: annen/baban kendi telefonunda kullanır, sen takip edersin; ilaç adları uçtan uca şifreli
 - Aile akşam özeti: takip eden kişiye her akşam tek bildirim ("Annem bugün 3/3 ilacını aldı ✓"); üst üste kaçırınca daha güçlü uyarı. Ailem ekranından "Her akşam / Sadece kaçırınca / Kapalı" seçilir
 - Vücudum: boy ve kiloyla tartı göstergesi (zayıf / normal / fazla kilolu / obez); 18 yaş altında yorum yapmaz
+- İngilizce: Ayarlar → Dil · Language. Yeni kurulumda telefonun dili esas alınır, mevcut kullanıcılar Türkçe devam eder
 - Tanıtım sayfası: `/tanitim/` (paylaşım görseli `tanitim/paylas.jpg`). Ekran görüntüleri uygulamanın kendisinden alınır
 - Ölçümler (tansiyon, şeker, nabız…), randevular, doktor raporu (PDF), takvime ekleme
 - Kodla taşıma: 10 haneli kodla bilgileri başka telefona aktar (şifreli, 24 saat)
@@ -41,3 +42,11 @@ Karekod okuyucu: zxing-wasm (MIT) ve zxing-cpp (Apache-2.0), bkz. `vendor/zxing/
 Huzur müziği MIDI olarak yazılıp FluidSynth ve FluidR3_GM SoundFont (MIT lisansı, Frank Wen) ile seslendirildi.
 
 MediTime bir hatırlatma aracıdır, tıbbi tavsiye vermez.
+
+## İngilizce çeviriyi güncellemek
+
+Uygulama Türkçe yazılır. İngilizce seçilince `dil/en.js` ekrandaki yazıları sözlükten çevirir.
+
+1. Yeni bir yazı eklediysen `dil/en.tsv` dosyasına `Türkçe<TAB>English` satırı ekle. Sayı, saat, ad gibi değişen yerler için `{}` yaz (örn. `{} gün sonra bitiyor<TAB>ends in {} days`).
+2. `python3 araclar/dil-uret.py dil/en.tsv` çalıştır; `dil/en.js` yeniden üretilir (motor: `araclar/dil-motor.js`).
+3. Çevrilmeyen yazılar Türkçe görünür, uygulama bozulmaz.

@@ -1,6 +1,6 @@
 // MediTime (İlaç Saatim) — service worker
 // Uygulamanın telefona yüklenebilmesi, internet yokken açılması ve bildirim düğmelerinin çalışması için.
-const CACHE = "ilac-v24";
+const CACHE = "ilac-v25";
 const SHELL = ["/", "/manifest.json", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/logo.png", "/huzur.mp3"];
 
 self.addEventListener("install", e => {
@@ -42,14 +42,19 @@ async function bildirimGoster(v) {
   if (String(v.tag || "").startsWith("aile-")) veri.ac = "aile";
   let baslik = v.baslik || "MediTime", govde = v.govde || "";
   const ad = v.ilac ? await ilacAdi(v.uid, v.ilac) : "";
-  if (ad) {
+  if (ad && v.dil === "en") {
+    if (v.tip === "zaman") { baslik = `${ad} time`; govde = `At ${v.saat}`; }
+    else if (v.tip === "once") { baslik = `In ${v.dk} min: ${ad}`; govde = `At ${v.saat}`; }
+    else if (v.tip === "bekliyor") { baslik = `${ad} dose is waiting`; govde = `You haven't taken the ${v.saat} dose yet`; }
+    else if (v.tip === "aile") { govde = `At ${v.saat} · ${ad} dose has been waiting ${v.dk} minutes. Want to give them a call?`; }
+  } else if (ad) {
     if (v.tip === "zaman") { baslik = `${ad} zamanı`; govde = `Saat ${v.saat}`; }
     else if (v.tip === "once") { baslik = `${v.dk} dk sonra: ${ad}`; govde = `Saat ${v.saat}`; }
     else if (v.tip === "bekliyor") { baslik = `${ad} dozu bekliyor`; govde = `Saat ${v.saat} dozunu henüz almadın`; }
     else if (v.tip === "aile") { govde = `Saat ${v.saat} · ${ad} dozu ${v.dk} dakikadır bekliyor. Bir arayıp sormak ister misin?`; }
   }
   const o = { body: govde, icon: "/icon-192.png", badge: "/icon-192.png", tag: v.tag || "meditime", renotify: true, requireInteraction: !!v.israr, vibrate: [300, 150, 300], data: veri };
-  if (veri.dozlar) o.actions = [{ action: "aldim", title: "✓ Aldım" }, { action: "ertele", title: "10 dk ertele" }];
+  if (veri.dozlar) o.actions = v.dil === "en" ? [{ action: "aldim", title: "✓ Taken" }, { action: "ertele", title: "Snooze 10 min" }] : [{ action: "aldim", title: "✓ Aldım" }, { action: "ertele", title: "10 dk ertele" }];
   await self.registration.showNotification(baslik, o);
   // Uygulama zaten ekrandaysa kendi hatırlatma ekranını gösteriyor; aynı bildirimi iki kez göstermeyelim
   if (["zaman", "once", "bekliyor"].includes(v.tip)) {

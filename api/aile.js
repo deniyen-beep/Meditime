@@ -76,6 +76,7 @@ function durumOzeti(u) {
 
 // ---- Akşam özeti: takip eden kişiye günde bir bildirim ----
 const AKSAM = ["her", "kacinca", "kapali"];
+const M = (alici, tr, en) => (alici?.dil === "en" ? en : tr);  // bildirimi alacak kişinin diline göre
 const gunKaydir = (gun, n) => new Date(Date.parse(gun + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 // Bir günün sonucu. simdiDk verilirse, saati henüz gelmemiş (ya da gecikme süresi dolmamış) dozlar kaçırılmış sayılmaz.
 function gunSonucu(u, gun, simdiDk) {
@@ -96,12 +97,17 @@ function ozetSaati(u, z) {
   if (!ds.length) return null;
   return Math.min(23 * 60 + 30, Math.max(21 * 60 + 30, dkS(ds[ds.length - 1].saat) + (u.gecikme || 30) + 30));
 }
-function aksamMesaji(u, z) {
-  const bugunR = gunSonucu(u, z.gun, z.dk), ad = u.ad || "Ailen";
+function aksamMesaji(u, z, en) {
+  const bugunR = gunSonucu(u, z.gun, z.dk), ad = u.ad || (en ? "Your family" : "Ailen");
   if (!bugunR.toplam) return null;
   // Bugün hiç kayıt yok ve telefon uzun süredir bağlanmadıysa: "almadı" demek yerine bilgi gelmediğini söyle
   const sessiz = !bugunR.alinan && !bugunR.atlanan && (!u.guncel || Date.now() - u.guncel > 20 * 3600e3);
+  if (sessiz && en) return { sorun: true, baslik: `${ad}: no update today`, govde: `There were ${bugunR.toplam} doses today but nothing came from their phone. It may be off or the app wasn't opened. Want to give them a call?` };
   if (sessiz) return { sorun: true, baslik: `${ad}: bugün bilgi gelmedi`, govde: `Bugün ${bugunR.toplam} dozu vardı ama telefonundan haber gelmedi. Telefonu kapalı ya da uygulamayı açmamış olabilir. Bir arayıp sormak ister misin?` };
+  if (!bugunR.kacan.length && en) {
+    const ek = bugunR.bekleyen ? ` · ${bugunR.bekleyen} dose(s) not due yet` : bugunR.atlanan ? ` · skipped ${bugunR.atlanan}` : "";
+    return { sorun: false, baslik: `${ad} took ${bugunR.alinan}/${bugunR.toplam} medicines today ✓`, govde: (!bugunR.atlanan && bugunR.alinan === bugunR.toplam ? "All of today's doses were taken. Good night!" : "No missed doses today.") + ek };
+  }
   if (!bugunR.kacan.length) {
     const ek = bugunR.bekleyen ? ` · ${bugunR.bekleyen} dozun saati henüz dolmadı` : bugunR.atlanan ? ` · ${bugunR.atlanan} dozu atladı` : "";
     return { sorun: false, baslik: `${ad} bugün ${bugunR.alinan}/${bugunR.toplam} ilacını aldı ✓`, govde: (bugunR.alinan + bugunR.atlanan === bugunR.toplam && !bugunR.atlanan ? "Bugünkü bütün dozlar alındı. İyi geceler!" : "Bugün kaçırılan doz yok.") + ek };
@@ -117,6 +123,11 @@ function aksamMesaji(u, z) {
     if (!r.kacan.length) break;
     seri++;
   }
+  if (en) {
+    const g = `${bugunR.alinan}/${bugunR.toplam} taken · Missed: ${bugunR.kacan.join(", ")}. Want to give them a call?`;
+    if (seri >= 2) return { sorun: true, guclu: true, baslik: `⚠ ${ad} has missed doses ${seri} days in a row`, govde: g };
+    return { sorun: true, baslik: `${ad} missed ${bugunR.kacan.length} dose(s) today`, govde: g };
+  }
   const govde = `${bugunR.alinan}/${bugunR.toplam} alındı · Alınmayan: ${bugunR.kacan.join(", ")}. Bir arayıp sormak ister misin?`;
   if (seri >= 2) return { sorun: true, guclu: true, baslik: `⚠ ${ad} ${seri} gündür ilaç kaçırıyor`, govde };
   return { sorun: true, baslik: `${ad} bugün ${bugunR.kacan.length} dozu almadı`, govde };
@@ -125,7 +136,7 @@ function aksamMesaji(u, z) {
 async function pushGonder(uid, u, yuk) {
   if (!u?.push) return false;
   try {
-    await webpush.sendNotification(u.push, JSON.stringify(yuk), { TTL: 3600, urgency: "high" });
+    await webpush.sendNotification(u.push, JSON.stringify({ ...yuk, dil: u.dil === "en" ? "en" : "tr" }), { TTL: 3600, urgency: "high" });
     return true;
   } catch (e) {
     if (e.statusCode === 404 || e.statusCode === 410) { delete u.push; await yaz("uye:" + uid, u); }
@@ -152,44 +163,44 @@ async function tara(site) {
         const fark = dkS(d.saat) + 1440 - z.dk, kim = `${yarin.gun}:${uid}:${d.key}`, o = once.find(n => fark > 0 && fark <= n);
         if (o == null || !(await birKez(`h:${kim}:o${o}`, 86400))) continue;
         for (const n of once.filter(n => n > o)) await birKez(`h:${kim}:o${n}`, 86400);
-        if (await pushGonder(uid, u, { tip: "once", dk: fark, saat: d.saat, uid, ilac: d.m.id, baslik: `${fark} dk sonra ilaç zamanı`, govde: `Saat ${d.saat}`, tag: `once-${yarin.gun}-${d.saat}` })) gonderilen++;
+        if (await pushGonder(uid, u, { tip: "once", dk: fark, saat: d.saat, uid, ilac: d.m.id, baslik: M(u, `${fark} dk sonra ilaç zamanı`, `Medicine time in ${fark} min`), govde: M(u, `Saat ${d.saat}`, `At ${d.saat}`), tag: `once-${yarin.gun}-${d.saat}` })) gonderilen++;
       }
       for (const d of bugunkuDozlar(u.ozet, z)) {
         if (alindiMi(u, z.gun, d.key)) continue;
         const fark = dkS(d.saat) - z.dk, kim = `${z.gun}:${uid}:${d.key}`;
-        const govde = `Saat ${d.saat} · ayrıntılar için dokun`, bilgi = { saat: d.saat, uid, ilac: d.m.id };
+        const govde = M(u, `Saat ${d.saat} · ayrıntılar için dokun`, `At ${d.saat} · tap for details`), bilgi = { saat: d.saat, uid, ilac: d.m.id };
         const veri = { dozlar: [[u.ozet.pid, d.key]], gun: z.gun, uzak: { uid, token: u.token } };
         // 1) İlaçtan önce (en yakın süre için bir kez)
         const o = once.find(n => fark > 0 && fark <= n);
         if (o != null && await birKez(`h:${kim}:o${o}`, 86400)) {
           for (const n of once.filter(n => n > o)) await birKez(`h:${kim}:o${n}`, 86400);
-          if (await pushGonder(uid, u, { ...bilgi, tip: "once", dk: fark, baslik: `${fark} dk sonra ilaç zamanı`, govde: `Saat ${d.saat}`, tag: `once-${z.gun}-${d.saat}` })) gonderilen++;
+          if (await pushGonder(uid, u, { ...bilgi, tip: "once", dk: fark, baslik: M(u, `${fark} dk sonra ilaç zamanı`, `Medicine time in ${fark} min`), govde: M(u, `Saat ${d.saat}`, `At ${d.saat}`), tag: `once-${z.gun}-${d.saat}` })) gonderilen++;
         }
         // 2) Saatinde ve 15 dk sonra bir kez daha
         if (fark <= 0 && fark > -15 && await birKez(`h:${kim}:z`, 86400)) {
-          if (await pushGonder(uid, u, { ...bilgi, tip: "zaman", baslik: "İlaç zamanı", govde, tag: `ilac-${z.gun}-${d.key}`, israr: true, veri })) gonderilen++;
+          if (await pushGonder(uid, u, { ...bilgi, tip: "zaman", baslik: M(u, "İlaç zamanı", "Medicine time"), govde, tag: `ilac-${z.gun}-${d.key}`, israr: true, veri })) gonderilen++;
         } else if (fark <= -15 && fark > -60 && await birKez(`h:${kim}:z2`, 86400)) {
           await birKez(`h:${kim}:z`, 86400);
-          if (await pushGonder(uid, u, { ...bilgi, tip: "bekliyor", baslik: "İlaç dozu bekliyor", govde, tag: `ilac-${z.gun}-${d.key}`, israr: true, veri })) gonderilen++;
+          if (await pushGonder(uid, u, { ...bilgi, tip: "bekliyor", baslik: M(u, "İlaç dozu bekliyor", "A dose is waiting"), govde, tag: `ilac-${z.gun}-${d.key}`, israr: true, veri })) gonderilen++;
         }
         // 3) Gecikince takip eden kişiye haber
         const gec = u.gecikme || 30;
         if (-fark >= gec && -fark < gec + 240) for (const [tid, t] of Object.entries(uyeler)) {
           if (tid === uid || t.rol !== "takipci" || !t.push) continue;
           if (!(await birKez(`t:${tid}:${kim}`, 86400))) continue;
-          if (await pushGonder(tid, t, { ...bilgi, tip: "aile", uyeAd: u.ad, dk: -fark, baslik: `${u.ad} ilacını almadı`, govde: `Saat ${d.saat} dozu ${-fark} dakikadır bekliyor. Bir arayıp sormak ister misin?`, tag: `aile-${kim}`, israr: true })) gonderilen++;
+          if (await pushGonder(tid, t, { ...bilgi, tip: "aile", uyeAd: u.ad, dk: -fark, baslik: M(t, `${u.ad} ilacını almadı`, `${u.ad} hasn't taken a dose`), govde: M(t, `Saat ${d.saat} dozu ${-fark} dakikadır bekliyor. Bir arayıp sormak ister misin?`, `The ${d.saat} dose has been waiting ${-fark} minutes. Want to give them a call?`), tag: `aile-${kim}`, israr: true })) gonderilen++;
         }
       }
       // 4) Akşam özeti (sadece takip edilen kişiler için, her takip edene günde bir kez)
       if (u.rol === "takip") {
         const saat = ozetSaati(u, z);
         if (saat != null && z.dk >= saat && z.dk < 24 * 60) {
-          let mesaj;
+          let mesaj;  // takip edenin diline göre
           for (const [tid, t] of Object.entries(uyeler)) {
             if (tid === uid || t.rol !== "takipci" || !t.push) continue;
             const tercih = AKSAM.includes(t.aksam) ? t.aksam : "her";
             if (tercih === "kapali") continue;
-            if (mesaj === undefined) mesaj = aksamMesaji(u, z);
+            mesaj = aksamMesaji(u, z, t.dil === "en");
             if (!mesaj || (tercih === "kacinca" && !mesaj.sorun)) continue;
             if (!(await birKez(`oz:${tid}:${uid}:${z.gun}`, 2 * 86400))) continue;
             if (await pushGonder(tid, t, { tip: "ozet", uid, uyeAd: u.ad, baslik: mesaj.baslik, govde: mesaj.govde, tag: `aile-ozet-${uid}-${z.gun}`, israr: !!mesaj.guclu })) gonderilen++;
@@ -305,6 +316,7 @@ export default async function handler(req, res) {
         await yaz("uye:" + uid, u);
       }
       if (AKSAM.includes(b.aksam) && u.aksam !== b.aksam) { u.aksam = b.aksam; await yaz("uye:" + uid, u); }
+      if ((b.dil === "tr" || b.dil === "en") && u.dil !== b.dil) { u.dil = b.dil; await yaz("uye:" + uid, u); }
       const aile = await oku("aile:" + u.aid);
       let uyeler = [];
       if (aile && u.rol === "takipci") {
