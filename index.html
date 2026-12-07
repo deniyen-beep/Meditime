@@ -13,6 +13,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="manifest" href="/manifest.json">
+<script>
+// Dil: Ayarlar'da seçilen, yoksa telefonun dili (Türkçe değilse İngilizce)
+// Uygulamayı zaten kullananlar Türkçe devam eder; yeni kurulumda telefonun dili esas alınır.
+window.DIL = (() => { try { const v = JSON.parse(localStorage.getItem("is2") || "null"); const d = v?.ayar?.dil; if (d === "tr" || d === "en") return d; if (v) return "tr"; } catch {} return /^tr\b/i.test(navigator.language || "tr") ? "tr" : "en"; })();
+document.documentElement.lang = DIL;
+if (DIL === "en") document.write('<script src="/dil/en.js"><\/script>');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -849,7 +856,8 @@ body{background:var(--bg)}
 .hk-bas span{display:block;font-weight:800;color:var(--blue);font-size:.85rem}
 .hk-bas button{width:2rem;height:2rem;border-radius:.7rem;display:grid;place-items:center;color:var(--muted);background:var(--bg)}
 :root[data-tema="koyu"] .hk-bas span{color:var(--em)}
-.hk-iz{display:grid;grid-template-columns:3.1rem repeat(7,1fr);gap:.32rem;align-items:center}
+.hk-iz{display:grid;grid-template-columns:3.4rem repeat(7,1fr);gap:.32rem;align-items:center}
+html[lang="en"] .hk-iz{grid-template-columns:4rem repeat(7,1fr)}
 .hk-g{font-size:.74rem;font-weight:800;color:var(--muted);text-align:center;padding:.15rem 0}
 .hk-g.bu{color:var(--blue);font-weight:900} :root[data-tema="koyu"] .hk-g.bu{color:var(--em)}
 .hk-g.sec{background:var(--em-soft);border-radius:.5rem}
@@ -1242,6 +1250,16 @@ const GUN_U = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma",
 const GUN_H = ["P", "P", "S", "Ç", "P", "C", "C"];
 const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const AY_K = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+const EN = window.DIL === "en";
+const cevir = s => (window.cevir ? window.cevir(s) : s);
+if (EN) {
+  GUN_K.splice(0, 7, "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat");
+  GUN_U.splice(0, 7, "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday");
+  GUN_H.splice(0, 7, "S", "M", "T", "W", "T", "F", "S");
+  AY.splice(0, 12, "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
+  AY_K.splice(0, 12, "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec");
+}
+const BIRIM_EN = { tablet: "tablet", "kapsül": "capsule", ml: "ml", damla: "drops", "ünite": "units", puf: "puffs", uygulama: "application", "saşe": "sachet" };
 const BOLUMLER = [
   { k: "sabah", ad: "Sabah", ic: "sunrise", a: 240, b: 660 }, { k: "ogle", ad: "Öğle", ic: "sun", a: 660, b: 960 },
   { k: "aksam", ad: "Akşam", ic: "sunset", a: 960, b: 1260 }, { k: "gece", ad: "Gece", ic: "moon", a: 1260, b: 1680 }
@@ -1280,13 +1298,14 @@ const simdiDk = () => { const d = new Date(); return d.getHours() * 60 + d.getMi
 const saatYaz = n => `${iki(Math.floor(n / 60) % 24)}:${iki(n % 60)}`;
 const tarihYaz = (s, yil) => { const d = gd(s); return `${d.getDate()} ${AY[d.getMonth()]}${yil ? " " + d.getFullYear() : ""}`; };
 const yeniId = () => Math.random().toString(36).slice(2, 9);
-const sayiYaz = n => (Math.round(n * 100) / 100).toLocaleString("tr-TR");
+const sayiYaz = n => (Math.round(n * 100) / 100).toLocaleString(EN ? "en-US" : "tr-TR");
 const basHarf = s => (String(s || "?").trim()[0] || "?").toLocaleUpperCase("tr");
 function sureYaz(dakika) {
   const a = Math.abs(dakika), h = Math.floor(a / 60), m = a % 60;
+  if (EN) return h ? `${h} h${m ? " " + m + " min" : ""}` : `${m} min`;
   return h ? `${h} sa${m ? " " + m + " dk" : ""}` : `${m} dk`;
 }
-function selam() { const h = new Date().getHours(); return h < 5 ? "İyi geceler" : h < 12 ? "Günaydın" : h < 18 ? "İyi günler" : h < 22 ? "İyi akşamlar" : "İyi geceler"; }
+function selam() { const h = new Date().getHours(); return cevir(h < 5 ? "İyi geceler" : h < 12 ? "Günaydın" : h < 18 ? "İyi günler" : h < 22 ? "İyi akşamlar" : "İyi geceler"); }
 function titret(p) { try { navigator.vibrate && navigator.vibrate(p); } catch {} }
 
 // ---------- Veri ----------
@@ -1318,6 +1337,7 @@ function yukleVeri() {
   return s;
 }
 let S = yukleVeri();
+if (!S.ayar.dil) S.ayar.dil = window.DIL || "tr";  // seçilen dil kayıtla birlikte saklansın
 function kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch { toast("Telefonda yer kalmadı, kaydedilemedi"); } if (typeof aileSenkSonra === "function") aileSenkSonra(); }
 const gorunenAd = p => p.ad === "Ben" && S.ayar.isim ? S.ayar.isim : p.ad;
 const prof = (pid = S.aktif) => S.profiller.find(p => p.id === pid) || S.profiller[0];
@@ -1362,8 +1382,9 @@ function durum(d) {
   return f >= 30 ? "late" : f >= 0 ? "now" : "wait";
 }
 const ETIKET = { ok: ["Alındı", "t-ok"], skip: ["Atlandı", "t-skip"], late: ["Gecikti", "t-late"], now: ["Saati geldi", "t-now"], wait: ["Bekliyor", "t-wait"], missed: ["Kaçırıldı", "t-missed"] };
-const miktarYaz = m => `${sayiYaz(m.miktar || 1)} ${m.birim || ""}`.trim();
-function planYaz(m) {
+const miktarYaz = m => `${sayiYaz(m.miktar || 1)} ${(EN && BIRIM_EN[m.birim]) || m.birim || ""}`.trim();
+function planYaz(m) { return cevir(planYazTr(m)); }
+function planYazTr(m) {
   if (m.plan === "gerekirse") return "Gerektiğinde";
   const kez = m.saatler.length === 1 ? "Günde 1 kez" : `Günde ${m.saatler.length} kez`;
   if (m.plan === "gunler") return `${(m.gunler || []).slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(g => GUN_K[g]).join(", ")} · ${m.saatler.length} kez`;
@@ -1670,15 +1691,15 @@ function kolayAldim(pid, key, gun) {
   d.addEventListener("click", e => { if (e.target === d) d.remove(); });
   document.body.appendChild(d);
   setTimeout(() => d.remove(), 7000);
-  konus("Kaydedildi. Kendine iyi bak.");
+  konus(EN ? "Saved. Take care." : "Kaydedildi. Kendine iyi bak.");
 }
 function kolayOku(pid, key, gun) {
   const x = dozBul(pid, key, gun); if (!x) return;
   const m = x.m, fk = dk(x.saat) - simdiDk();
-  const ilac = [birimOku(m.ad + (m.guc ? " " + m.guc : "")), miktarOku(m), m.nasil && m.nasil !== NASIL[0] ? m.nasil.toLocaleLowerCase("tr") : ""].filter(Boolean).join(", ");
-  konus(fk <= 0 ? `Şimdi ilacını alma zamanı. ${ilac}.` : `Sıradaki ilacın: ${ilac}. Saat ${x.saat}.`, true);
+  const ilac = [birimOku(m.ad + (m.guc ? " " + m.guc : "")), miktarOku(m), m.nasil && m.nasil !== NASIL[0] ? cevir(m.nasil).toLocaleLowerCase(EN ? "en" : "tr") : ""].filter(Boolean).join(", ");
+  konus(EN ? (fk <= 0 ? `It's time to take your medicine now. ${ilac}.` : `Your next medicine: ${ilac}. At ${x.saat}.`) : fk <= 0 ? `Şimdi ilacını alma zamanı. ${ilac}.` : `Sıradaki ilacın: ${ilac}. Saat ${x.saat}.`, true);
   if (!konusVar()) toast("Bu telefon sesli okumayı desteklemiyor");
-  else if (!trSes()) setTimeout(() => toast("Telefonunda Türkçe ses bulunamadı"), 600);
+  else if (!trSes() && !EN) setTimeout(() => toast("Telefonunda Türkçe ses bulunamadı"), 600);
 }
 function dozKart(d) {
   const s = durum(d), [et] = ETIKET[s], m = d.m;
@@ -2226,14 +2247,14 @@ function vucutKart(p) {
   const bilgi = [v.cinsiyet, yas != null ? yas + " yaş" : "", boy + " cm"].filter(Boolean).join(" · ");
   h += `<div class="vk${cocuk ? " cocuk" : ""}" onclick="vucutFormu()">
     <svg class="vk-gosterge" viewBox="-8 0 216 112" aria-hidden="true">${yaylar}
-      <g class="vk-cizgi">${etiket(18.5, "18,5")}${etiket(25, "25")}${etiket(30, "30")}</g>
+      <g class="vk-cizgi">${etiket(18.5, sayiYaz(18.5))}${etiket(25, "25")}${etiket(30, "30")}</g>
       <g class="vk-ibre" style="--a:${aci.toFixed(1)}deg"><path d="M100 96 L26 100 L100 104 Z" fill="currentColor"/></g>
       <circle cx="100" cy="100" r="9" fill="currentColor"/></svg>
     <div class="vk-ekran"><b>${sayiYaz(kilo)}</b><span>kg</span></div>
     <div class="vk-sonuc">${cocuk
       ? `<span class="vk-etiket" style="background:var(--em-soft);color:var(--blue)">Vücut kitle indeksi ${sayiYaz(Math.round(vki * 10) / 10)}</span><p>18 yaşından küçükler için bu ölçek yaşa ve cinsiyete göre değişir. Doğru yorumu doktorun ya da okul hemşiren yapar.</p>`
       : `<span class="vk-etiket" style="background:${sinif[3]}22;color:${sinif[3]}">${sinif[2]}</span><p>Vücut kitle indeksi <b>${sayiYaz(Math.round(vki * 10) / 10)}</b> · ${boy} cm boy için normal kilo aralığı <b>${alt}–${ust} kg</b></p>`}
-      <small>${esc(bilgi)} · ${zamanOnce(son.t).toLocaleLowerCase("tr")} tartıldı</small></div>
+      <small>${esc(bilgi)}<span> · ${zamanOnce(son.t).toLocaleLowerCase("tr")} tartıldı</span></small></div>
     <div class="vk-sira">${VKI.map(([, , ad, renk]) => `<span><i style="background:${renk}"></i>${ad}</span>`).join("")}</div></div>`;
   return h;
 }
@@ -2242,14 +2263,14 @@ function vucutFormu() {
   sheetAc(`<div class="sh-head"><h3>Tartıya çık</h3><button class="closex" onclick="sheetKapat()">${ic("x", 18)}</button></div>
     <div class="btns"><div class="fg" style="margin-top:0"><label>Boy (cm)</label><input class="inp" id="vBoy" type="number" inputmode="numeric" placeholder="170" value="${v.boy || ""}"></div>
       <div class="fg" style="margin-top:0"><label>Kilo (kg)</label><input class="inp" id="vKilo" type="text" inputmode="decimal" placeholder="70" value="${son ? sayiYaz(son.d1) : ""}"></div></div>
-    <div class="fg"><label>Cinsiyet</label><div class="chips" id="vCins">${["Kadın", "Erkek"].map(c => `<button class="${v.cinsiyet === c ? "on" : ""}" onclick="vucutCins(this,'${c}')">${c}</button>`).join("")}</div></div>
+    <div class="fg"><label>Cinsiyet</label><div class="chips" id="vCins">${["Kadın", "Erkek"].map(c => `<button class="${v.cinsiyet === c ? "on" : ""}" data-c="${c}" onclick="vucutCins(this,'${c}')">${c}</button>`).join("")}</div></div>
     <div class="fg"><label>Doğum yılı</label><span class="ac">İsteğe bağlı. 18 yaş altında sonuç farklı yorumlanır.</span><input class="inp" id="vDogum" type="number" inputmode="numeric" placeholder="1965" value="${v.dogum || ""}"></div>
     <button class="btn gold" onclick="vucutKaydet()">${ic("check", 20, 2.4)} Kaydet</button>
     <p class="hint">Bilgiler sadece bu telefonda durur. Vücut kitle indeksi genel bir ölçüdür; kas, yaş ve hamilelik gibi durumları hesaba katmaz.</p>`);
   VF = v.cinsiyet || "";
 }
 let VF = "";
-function vucutCins(el, c) { VF = VF === c ? "" : c; for (const b of $("vCins").children) b.classList.toggle("on", b.textContent === VF); }
+function vucutCins(el, c) { VF = VF === c ? "" : c; for (const b of $("vCins").children) b.classList.toggle("on", b.dataset.c === VF); }
 function vucutKaydet() {
   const sayi = id => parseFloat(String($(id)?.value || "").replace(",", "."));
   const boy = Math.round(sayi("vBoy")), kilo = Math.round(sayi("vKilo") * 10) / 10, dogum = Math.round(sayi("vDogum")), yil = new Date().getFullYear();
@@ -2275,9 +2296,9 @@ function olcumYorum(o) {
 }
 function zamanOnce(t) {
   const f = Math.round((Date.now() - t) / 60000);
-  if (f < 1) return "Az önce";
-  if (f < 60) return `${f} dk önce`;
-  if (f < 1440) return `${Math.floor(f / 60)} saat önce`;
+  if (f < 1) return EN ? "Just now" : "Az önce";
+  if (f < 60) return EN ? `${f} min ago` : `${f} dk önce`;
+  if (f < 1440) return EN ? `${Math.floor(f / 60)} h ago` : `${Math.floor(f / 60)} saat önce`;
   const d = new Date(t); return `${d.getDate()} ${AY_K[d.getMonth()]}`;
 }
 function spark(v, renk) {
@@ -2311,7 +2332,7 @@ function olcumDetay(k) {
     ${ort != null ? `<div class="stats"><div class="stat"><b>${esc(olcumDeger(l[l.length - 1]))}</b><span>son ölçüm</span></div><div class="stat"><b>${sayiYaz(Math.round(ort * 10) / 10)}</b><span>son 7 ort.</span></div><div class="stat"><b>${l.length}</b><span>kayıt</span></div></div>` : ""}
     <button class="btn gold" onclick="sheetKapat();olcumFormu('${k}')">${ic("plus", 20)} Yeni ölçüm</button>
     <div class="card mlist" style="margin-top:.8rem">${l.length ? l.slice().reverse().slice(0, 40).map(x => { const y = olcumYorum(x), d = new Date(x.t);
-      return `<div class="kv"><span>${d.getDate()} ${AY_K[d.getMonth()]} · ${d.toTimeString().slice(0, 5)}${x.baglam ? " · " + esc(x.baglam) : ""}${x.not ? `<br><small>${esc(x.not)}</small>` : ""}</span>
+      return `<div class="kv"><span>${d.getDate()} ${AY_K[d.getMonth()]} · ${d.toTimeString().slice(0, 5)}${x.baglam ? " · " + esc(EN ? { "Aç": "Fasting", "Tok": "After meal", "Rastgele": "Random" }[x.baglam] || x.baglam : x.baglam) : ""}${x.not ? `<br><small>${esc(x.not)}</small>` : ""}</span>
         <b>${esc(olcumDeger(x))} <small>${o.birim}</small> ${y ? `<span class="tag ${y[1]}">${y[0]}</span>` : ""} <button onclick="olcumSil('${x.id}','${k}')" style="color:var(--muted);vertical-align:middle" aria-label="Sil">${ic("trash", 16)}</button></b></div>`; }).join("") : `<div class="muted" style="font-weight:600">Henüz ölçüm yok</div>`}</div>`);
 }
 function olcumSil(id, k) { if (!confirm("Bu ölçüm silinsin mi?")) return; const p = prof(); p.olcumler = p.olcumler.filter(x => x.id !== id); kaydet(); sheetKapat(true); olcumDetay(k); ciz(); }
@@ -2334,7 +2355,7 @@ function olcumAlan() {
     ? `<div class="btns"><div><span class="lbl2" style="margin-top:0">Büyük</span><input class="inp" id="oD1" type="number" inputmode="numeric" placeholder="${ph[0]}"></div><div><span class="lbl2" style="margin-top:0">Küçük</span><input class="inp" id="oD2" type="number" inputmode="numeric" placeholder="${ph[1]}"></div></div>
        <span class="lbl2">Nabız (isteğe bağlı)</span><input class="inp" id="oNb" type="number" inputmode="numeric" placeholder="72">`
     : `<input class="inp" id="oD1" type="text" inputmode="decimal" placeholder="${ph[0]}" style="font-size:1.5rem;font-family:var(--serif)">` +
-      (o.baglam ? `<span class="lbl2">Ne zaman?</span><div class="chips">${o.baglam.map(b => `<button class="${OF.baglam === b ? "on" : ""}" onclick="OF.baglam='${b}';olcumAlan()">${b}</button>`).join("")}</div>` : "");
+      (o.baglam ? `<span class="lbl2">Ne zaman?</span><div class="chips">${o.baglam.map(b => `<button class="${OF.baglam === b ? "on" : ""}" onclick="OF.baglam='${b}';olcumAlan()">${EN ? { "Aç": "Fasting", "Tok": "After meal", "Rastgele": "Random" }[b] || b : b}</button>`).join("")}</div>` : "");
   setTimeout(() => $("oD1") && $("oD1").focus(), 300);
 }
 function olcumKaydet() {
@@ -2392,7 +2413,7 @@ function raporCiz() {
     <div class="sub">${u30.top ? `${u30.top} dozun ${u30.ok} tanesi alındı` : "Henüz saati gelmiş doz yok"}</div></div>
     <div class="ring-big"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2550"/><stop offset="1" stop-color="#B08A57"/></linearGradient></defs>
       <circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="url(#rg2)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${CC}" stroke-dashoffset="${CC * (1 - o)}"/></svg>
-      <div class="c"><b>${uyumNot(u30.oran)}</b><small>Not</small></div></div></div>
+      <div class="c"><b>${uyumNot(u30.oran)}</b><small>${EN ? "Grade" : "Not"}</small></div></div></div>
     <div class="hero-foot"><span><b>${sr}</b>Gün seri</span><span><b>${es}</b>En iyi seri</span><span><b>%${u7.oran == null ? "—" : Math.round(u7.oran * 100)}</b>Son 7 gün</span></div></div>`;
 
   // Isı haritası (son 5 hafta)
@@ -2794,7 +2815,7 @@ async function aileSenk() {
   if (!S.aile || S.tasindi || aileCalisiyor || !navigator.onLine) return;
   aileCalisiyor = true;
   try {
-    const j = await aileApi({ islem: "senk", uid: S.aile.uid, token: S.aile.token, ozet: await aileOzet(), aksam: S.aile.rol === "takipci" ? (S.aile.aksam || "her") : undefined });
+    const j = await aileApi({ islem: "senk", uid: S.aile.uid, token: S.aile.token, ozet: await aileOzet(), dil: window.DIL, aksam: S.aile.rol === "takipci" ? (S.aile.aksam || "her") : undefined });
     // Bildirimdeki "Aldım" ile sunucuya düşen kayıtları uygulamaya işle
     const pid = S.profiller[0].id;
     for (const [gun, gv] of Object.entries(j.uzak || {})) for (const key of Object.keys(gv)) if (!(S.profiller[0].kayit[gun] || {})[key]) al(pid, key, gun, true);
@@ -2865,8 +2886,13 @@ function aileIcCiz() {
     <button class="btn danger" style="margin-top:1rem" onclick="aileAyril()">Gruptan ayrıl</button>`;
   el.innerHTML = h;
 }
+function dilSec(d) {
+  if (d === window.DIL) return;
+  S.ayar.dil = d; kaydet(); aileSenk?.();
+  setTimeout(() => location.reload(), 300);
+}
 function tanitimPaylas() {
-  const url = location.origin + "/tanitim/", metin = "İlaç saatini hatırlatan, kaçırırsan ailene haber veren ücretsiz uygulama: MediTime";
+  const url = location.origin + "/tanitim/", metin = cevir("İlaç saatini hatırlatan, kaçırırsan ailene haber veren ücretsiz uygulama: MediTime");
   if (navigator.share) navigator.share({ title: "MediTime", text: metin, url }).catch(() => {});
   else open("https://wa.me/?text=" + encodeURIComponent(metin + "\n" + url), "_blank", "noopener");
 }
@@ -3077,7 +3103,7 @@ function profilDuzenle() {
   const p = prof();
   const ad = prompt("Yeni ad (silmek için SİL yaz):", p.ad);
   if (ad == null) return;
-  if (ad.trim().toLocaleUpperCase("tr") === "SİL") {
+  if (ad.trim().toLocaleUpperCase("tr") === "SİL" || ad.trim().toUpperCase() === "DELETE") {
     if (S.profiller.length < 2) return;
     if (!confirm(`${p.ad} ve bütün bilgileri silinsin mi? Bu geri alınamaz.`)) return;
     S.profiller = S.profiller.filter(x => x.id !== p.id); S.aktif = S.profiller[0].id;
@@ -3110,6 +3136,8 @@ function ayarlarAc() {
     <div class="card"><div class="lbl">Uygulama kapalıyken</div>
       <p class="muted" style="font-weight:500;font-size:.9rem;margin-bottom:.8rem">Telefonun kendi takvimi, uygulama kapalıyken bile ilaç saatlerini ve randevularını hatırlatır. İlaçlarını değiştirdikten sonra bir kez daha bas, açılan ekranda <b>“Tümünü ekle”</b> de.</p>
       <button class="btn" onclick="takvimeEkle()">${ic("calplus", 20)} Takvimime ekle</button></div>
+    <div class="card"><div class="lbl">Dil · Language</div>
+      <div class="seg" style="margin:.2rem 0 .4rem">${[["tr", "Türkçe"], ["en", "English"]].map(([k, a]) => `<button class="${(window.DIL || "tr") === k ? "on" : ""}" onclick="dilSec('${k}')">${a}</button>`).join("")}</div></div>
     <div class="card"><div class="lbl">Görünüm</div>
       <div class="seg" style="margin:.2rem 0 .4rem">${[["acik", "Gündüz"], ["koyu", "Gece"], ["oto", "Otomatik"]].map(([k, a]) => `<button class="${S.ayar.tema === k ? "on" : ""}" onclick="S.ayar.tema='${k}';kaydet();ciz();this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${a}</button>`).join("")}</div>
       ${satir("contrast", "Kolay görünüm", "Büyükler için: kocaman yazılar, tek ekran, büyük ALDIM düğmesi", `<button class="sw ${S.ayar.kolay ? "on" : ""}" onclick="event.stopPropagation();S.ayar.kolay?kolayKapat():kolayAc()"></button>`)}
@@ -3199,12 +3227,14 @@ let sesCtx;
 // ---------- Sesli okuma (telefonun Türkçe sesiyle) ----------
 const konusVar = () => "speechSynthesis" in window;
 let konusHazir = false;
-function trSes() { try { return speechSynthesis.getVoices().find(v => /^tr/i.test(v.lang)) || null; } catch { return null; } }
+function trSes() { try { return speechSynthesis.getVoices().find(v => (EN ? /^en/i : /^tr/i).test(v.lang)) || null; } catch { return null; } }
 const BIRIM_OKU = { ml: "mililitre", mg: "miligram", mcg: "mikrogram", g: "gram", iu: "ünite" };
 function birimOku(t) {
+  if (EN) return String(t || "");
   return String(t || "").replace(/(\d)[.,](\d)/g, "$1 virgül $2").replace(/(\d)\s*(mcg|mg|ml|iu|g)\b/gi, (m, n, b) => `${n} ${BIRIM_OKU[b.toLowerCase()]}`).replace(/%\s*(\d)/g, "yüzde $1");
 }
 function miktarOku(m) {
+  if (EN) return miktarYaz(m);
   const x = m.miktar || 1, t = Math.floor(x), yarim = x - t >= 0.5;
   const sayi = yarim ? (t ? `${t} buçuk` : "yarım") : String(t);
   return `${sayi} ${BIRIM_OKU[String(m.birim || "").toLowerCase()] || m.birim || ""}`.trim();
@@ -3212,7 +3242,8 @@ function miktarOku(m) {
 function alarmMetni(liste) {
   const ben = gorunenAd(prof(S.profiller[0].id)), ad = ben !== "Ben" ? ben : "";
   const parca = liste.map(x => [S.profiller.length > 1 && x.pid !== S.profiller[0].id ? gorunenAd(prof(x.pid)) + " için" : "",
-    birimOku(x.m.ad + (x.m.guc ? " " + x.m.guc : "")), miktarOku(x.m), x.m.nasil && x.m.nasil !== NASIL[0] ? x.m.nasil.toLocaleLowerCase("tr") : ""].filter(Boolean).join(", "));
+    birimOku(x.m.ad + (x.m.guc ? " " + x.m.guc : "")), miktarOku(x.m), x.m.nasil && x.m.nasil !== NASIL[0] ? cevir(x.m.nasil).toLocaleLowerCase(EN ? "en" : "tr") : ""].filter(Boolean).join(", "));
+  if (EN) return `${ad ? ad + ", " : ""}${liste.length === 1 ? "it's medicine time" : "it's time for " + liste.length + " medicines"}. ${parca.map(cevir).join(". ")}.`;
   return `${ad ? ad + ", " : ""}${liste.length === 1 ? "ilaç zamanı" : liste.length + " ilacın zamanı geldi"}. ${parca.join(". ")}.`;
 }
 function konus(metin, zorla) {
@@ -3220,7 +3251,7 @@ function konus(metin, zorla) {
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(metin);
-    u.lang = "tr-TR"; const v = trSes(); if (v) u.voice = v;
+    u.lang = EN ? "en-US" : "tr-TR"; const v = trSes(); if (v) u.voice = v;
     u.rate = S.ayar.konusHiz === "yavas" ? 0.78 : 0.95; u.volume = 1;
     speechSynthesis.speak(u);
   } catch {}
@@ -3228,7 +3259,7 @@ function konus(metin, zorla) {
 function konusDene() {
   const m = prof().ilaclar[0] || { ad: "Coraspin", guc: "100 mg", miktar: 1, birim: "tablet", nasil: "Tok karnına" };
   konus(alarmMetni([{ pid: S.aktif, m }]), true);
-  if (konusVar() && !trSes()) setTimeout(() => toast("Telefonunda Türkçe ses bulunamadı; okuma farklı bir dilde olabilir"), 600);
+  if (konusVar() && !trSes() && !EN) setTimeout(() => toast("Telefonunda Türkçe ses bulunamadı; okuma farklı bir dilde olabilir"), 600);
 }
 function sesHazir() {
   // iPhone sesli okumaya ancak bir dokunuştan sonra izin verir: ilk dokunuşta sessizce hazırla
@@ -3291,9 +3322,10 @@ function zil(zorla) {
 }
 function bildirimIzni() { sheetKapat(true); izinEkrani(); }
 async function bildirimGonder(baslik, govde, tag, veri) {
+  baslik = cevir(baslik); govde = cevir(govde);
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   const o = { body: govde, icon: "/icon-192.png", badge: "/icon-192.png", tag, renotify: true, requireInteraction: true, vibrate: [300, 150, 300, 150, 300], data: veri || {} };
-  if (veri && veri.dozlar) o.actions = [{ action: "aldim", title: "✓ Aldım" }, { action: "ertele", title: "10 dk ertele" }];
+  if (veri && veri.dozlar) o.actions = [{ action: "aldim", title: EN ? "✓ Taken" : "✓ Aldım" }, { action: "ertele", title: EN ? "Snooze 10 min" : "10 dk ertele" }];
   try {
     const reg = await navigator.serviceWorker?.getRegistration("/");
     if (reg) return await reg.showNotification(baslik, o);
@@ -3333,7 +3365,7 @@ function alarmAtla() { const g = bugun(); aktifAlarm.forEach(x => !x.deneme && a
 function alarmErtele() { const g = bugun(); aktifAlarm.forEach(x => { if (!x.deneme) S.ertele[g + "|" + x.pid + "|" + x.key] = Date.now() + 10 * 60000; }); kaydet(); alarmKapat(); toast("10 dakika sonra tekrar hatırlatacağım"); }
 function denemeAlarm() {
   sheetKapat(true);
-  const m = prof().ilaclar[0] || { ad: "Örnek ilaç", guc: "500 mg", miktar: 1, birim: "tablet", nasil: "Tok karnına", form: "kapsul", renk1: "#F29B4B", renk2: "#F4F1EA" };
+  const m = prof().ilaclar[0] || { ad: cevir("Örnek ilaç"), guc: "500 mg", miktar: 1, birim: "tablet", nasil: "Tok karnına", form: "kapsul", renk1: "#F29B4B", renk2: "#F4F1EA" };
   const saat = saatYaz(simdiDk());
   alarmGoster([{ pid: S.aktif, m, saat, key: "deneme", deneme: true }]);
   bildirimGonder(`${m.ad} zamanı`, `${saat} · ${miktarYaz(m)} (deneme)`, "ilac-deneme");
