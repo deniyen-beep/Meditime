@@ -31,7 +31,7 @@ def main(yol):
             tam[tr] = en
             continue
         harf = re.sub(r"\{\}|[^A-Za-zÇĞİÖŞÜçğıöşü]", "", tr)
-        if len(harf) < 2:
+        if len(harf) < 3:  # "{} sa{}" gibi kısa kalıplar başka kelimeleri bozar
             continue
         parcalar = tr.split("{}")
         re_ = "^" + "(.+?)".join(re.escape(p) for p in parcalar) + "$"
