@@ -6,13 +6,15 @@
 // POST { islem: "katil", kod, ad, onay }       → davet koduyla gruba katılma
 // POST { islem: "tek" }                       → aile grubu olmadan, sadece kendi hatırlatmaları için kayıt (uygulama kapalıyken bildirim)
 // POST { islem: "push", uid, token, abonelik } → bu telefonun bildirim aboneliğini kaydet
-// POST { islem: "senk", uid, token, ozet }     → bu telefonun ilaç özetini gönder; aile durumunu al
+// POST { islem: "senk", uid, token, ozet, aksam } → bu telefonun ilaç özetini gönder; aile durumunu al
+//                                                  (aksam: takip eden kişinin akşam özeti tercihi "her" | "kacinca" | "kapali")
 // POST { islem: "aldim", uid, token, gun, anahtarlar } → bildirimdeki "Aldım" düğmesi
 // POST { islem: "ayril", uid, token }          → gruptan ayrıl, bu telefonun verilerini sil
 // POST { islem: "tasiKoy", id, veri }         → yeni adrese taşınma: şifreli yedeği 24 saat sakla (sunucu kodu ve içeriği bilmez)
 // POST { islem: "tasiAl", id }                → şifreli yedeği geri ver
 // GET  ?islem=anahtar                          → bildirim için genel anahtar
-// GET  ?islem=tara                             → (her 5 dakikada bir zamanlayıcı çağırır) saati gelen ve kaçırılan dozlar için bildirim gönderir
+// GET  ?islem=tara                             → (her 5 dakikada bir zamanlayıcı çağırır) saati gelen ve kaçırılan dozlar için bildirim,
+//                                                 akşamları da takip eden kişiye günlük özet gönderir
 import crypto from "node:crypto";
 import webpush from "web-push";
 import { oku, yaz, sil, birKez, kumeEkle, kumeCikar, kume, depoHazir } from "./_depo.js";
@@ -72,6 +74,54 @@ function durumOzeti(u) {
   return { ad: u.ad, rol: u.rol, liste, gizli, acik: u.acik || null, guncel: u.guncel || null, push: !!u.push };
 }
 
+// ---- Akşam özeti: takip eden kişiye günde bir bildirim ----
+const AKSAM = ["her", "kacinca", "kapali"];
+const gunKaydir = (gun, n) => new Date(Date.parse(gun + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+// Bir günün sonucu. simdiDk verilirse, saati henüz gelmemiş (ya da gecikme süresi dolmamış) dozlar kaçırılmış sayılmaz.
+function gunSonucu(u, gun, simdiDk) {
+  const hg = new Date(gun + "T12:00:00Z").getUTCDay(), gec = u.gecikme || 30;
+  const r = { toplam: 0, alinan: 0, atlanan: 0, kacan: [], bekleyen: 0 };
+  for (const d of bugunkuDozlar(u.ozet, { gun, hg })) {
+    r.toplam++;
+    const k = alindiMi(u, gun, d.key);
+    if (k) k.d === "skip" ? r.atlanan++ : r.alinan++;
+    else if (simdiDk != null && simdiDk - dkS(d.saat) < gec) r.bekleyen++;
+    else r.kacan.push(d.saat);
+  }
+  return r;
+}
+// Özet saati: günün son dozu + gecikme + 30 dk; en erken 21:30, en geç 23:30 (üyenin saatine göre)
+function ozetSaati(u, z) {
+  const ds = bugunkuDozlar(u.ozet, z);
+  if (!ds.length) return null;
+  return Math.min(23 * 60 + 30, Math.max(21 * 60 + 30, dkS(ds[ds.length - 1].saat) + (u.gecikme || 30) + 30));
+}
+function aksamMesaji(u, z) {
+  const bugunR = gunSonucu(u, z.gun, z.dk), ad = u.ad || "Ailen";
+  if (!bugunR.toplam) return null;
+  // Bugün hiç kayıt yok ve telefon uzun süredir bağlanmadıysa: "almadı" demek yerine bilgi gelmediğini söyle
+  const sessiz = !bugunR.alinan && !bugunR.atlanan && (!u.guncel || Date.now() - u.guncel > 20 * 3600e3);
+  if (sessiz) return { sorun: true, baslik: `${ad}: bugün bilgi gelmedi`, govde: `Bugün ${bugunR.toplam} dozu vardı ama telefonundan haber gelmedi. Telefonu kapalı ya da uygulamayı açmamış olabilir. Bir arayıp sormak ister misin?` };
+  if (!bugunR.kacan.length) {
+    const ek = bugunR.bekleyen ? ` · ${bugunR.bekleyen} dozun saati henüz dolmadı` : bugunR.atlanan ? ` · ${bugunR.atlanan} dozu atladı` : "";
+    return { sorun: false, baslik: `${ad} bugün ${bugunR.alinan}/${bugunR.toplam} ilacını aldı ✓`, govde: (bugunR.alinan + bugunR.atlanan === bugunR.toplam && !bugunR.atlanan ? "Bugünkü bütün dozlar alındı. İyi geceler!" : "Bugün kaçırılan doz yok.") + ek };
+  }
+  // Üst üste kaç gün doz kaçırdı? (Gruba katılmadan önceki günler sayılmaz)
+  let seri = 1;
+  const ilkGun = u.ilk ? new Date(u.ilk + (u.ozet.tz ?? 180) * 60000).toISOString().slice(0, 10) : null;
+  for (let i = 1; i < 7; i++) {
+    const g = gunKaydir(z.gun, -i);
+    if (ilkGun && g < ilkGun) break;
+    const r = gunSonucu(u, g);
+    if (!r.toplam) continue;
+    if (!r.kacan.length) break;
+    seri++;
+  }
+  const govde = `${bugunR.alinan}/${bugunR.toplam} alındı · Alınmayan: ${bugunR.kacan.join(", ")}. Bir arayıp sormak ister misin?`;
+  if (seri >= 2) return { sorun: true, guclu: true, baslik: `⚠ ${ad} ${seri} gündür ilaç kaçırıyor`, govde };
+  return { sorun: true, baslik: `${ad} bugün ${bugunR.kacan.length} dozu almadı`, govde };
+}
+
 async function pushGonder(uid, u, yuk) {
   if (!u?.push) return false;
   try {
@@ -128,6 +178,22 @@ async function tara(site) {
           if (tid === uid || t.rol !== "takipci" || !t.push) continue;
           if (!(await birKez(`t:${tid}:${kim}`, 86400))) continue;
           if (await pushGonder(tid, t, { ...bilgi, tip: "aile", uyeAd: u.ad, dk: -fark, baslik: `${u.ad} ilacını almadı`, govde: `Saat ${d.saat} dozu ${-fark} dakikadır bekliyor. Bir arayıp sormak ister misin?`, tag: `aile-${kim}`, israr: true })) gonderilen++;
+        }
+      }
+      // 4) Akşam özeti (sadece takip edilen kişiler için, her takip edene günde bir kez)
+      if (u.rol === "takip") {
+        const saat = ozetSaati(u, z);
+        if (saat != null && z.dk >= saat && z.dk < 24 * 60) {
+          let mesaj;
+          for (const [tid, t] of Object.entries(uyeler)) {
+            if (tid === uid || t.rol !== "takipci" || !t.push) continue;
+            const tercih = AKSAM.includes(t.aksam) ? t.aksam : "her";
+            if (tercih === "kapali") continue;
+            if (mesaj === undefined) mesaj = aksamMesaji(u, z);
+            if (!mesaj || (tercih === "kacinca" && !mesaj.sorun)) continue;
+            if (!(await birKez(`oz:${tid}:${uid}:${z.gun}`, 2 * 86400))) continue;
+            if (await pushGonder(tid, t, { tip: "ozet", uid, uyeAd: u.ad, baslik: mesaj.baslik, govde: mesaj.govde, tag: `aile-ozet-${uid}-${z.gun}`, israr: !!mesaj.guclu })) gonderilen++;
+          }
         }
       }
     }
@@ -233,10 +299,12 @@ export default async function handler(req, res) {
           u.ozet.kayit[gun] = {};
           for (const [k, v] of Object.entries(gv || {}).slice(0, 80)) if (v && (v.d === "ok" || v.d === "skip")) u.ozet.kayit[gun][temiz(k, 40)] = { d: v.d, t: Number(v.t) || 0 };
         }
+        if (!u.ilk) u.ilk = Date.now();
         if (o.gecikme) u.gecikme = Math.max(10, Math.min(180, Number(o.gecikme) || 30));
         u.guncel = Date.now();
         await yaz("uye:" + uid, u);
       }
+      if (AKSAM.includes(b.aksam) && u.aksam !== b.aksam) { u.aksam = b.aksam; await yaz("uye:" + uid, u); }
       const aile = await oku("aile:" + u.aid);
       let uyeler = [];
       if (aile && u.rol === "takipci") {

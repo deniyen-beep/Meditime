@@ -2707,7 +2707,7 @@ async function aileSenk() {
   if (!S.aile || S.tasindi || aileCalisiyor || !navigator.onLine) return;
   aileCalisiyor = true;
   try {
-    const j = await aileApi({ islem: "senk", uid: S.aile.uid, token: S.aile.token, ozet: await aileOzet() });
+    const j = await aileApi({ islem: "senk", uid: S.aile.uid, token: S.aile.token, ozet: await aileOzet(), aksam: S.aile.rol === "takipci" ? (S.aile.aksam || "her") : undefined });
     // Bildirimdeki "Aldım" ile sunucuya düşen kayıtları uygulamaya işle
     const pid = S.profiller[0].id;
     for (const [gun, gv] of Object.entries(j.uzak || {})) for (const key of Object.keys(gv)) if (!(S.profiller[0].kayit[gun] || {})[key]) al(pid, key, gun, true);
@@ -2768,12 +2768,20 @@ function aileIcCiz() {
     h += `<p class="hint" style="margin:.2rem 0 0">🔒 İlaç adlarını çözen anahtar sadece bu telefonda. Telefonu değiştirir ya da uygulamayı silersen grubu yeniden kurman gerekir.</p>`;
     h += `<div class="sec"><h3>Takip ettiklerim</h3><button class="sc" onclick="aileSenk()">Yenile</button></div>`;
     h += (son.uyeler || []).length ? son.uyeler.map(aileUyeKart).join("") : `<div class="empty"><h3>Henüz kimse katılmadı</h3><p>Davet kodunu gönderdiğin kişiler katılınca burada görünür.</p></div>`;
+    const ak = S.aile.aksam || "her";
+    h += `<div class="card" style="margin-top:1rem"><div class="set" style="border:0"><span class="sic">${ic("moon", 20)}</span><span class="st"><b>Akşam özeti</b><small>Her akşam tek bildirim: “Annem bugün 3/3 ilacını aldı ✓”. Üst üste kaçırırsa daha güçlü uyarı gelir.</small></span></div>
+      <div class="seg" style="margin:.2rem .9rem .9rem">${[["her", "Her akşam"], ["kacinca", "Sadece kaçırınca"], ["kapali", "Kapalı"]].map(([v, t]) => `<button class="${ak === v ? "on" : ""}" onclick="aksamSec('${v}')">${t}</button>`).join("")}</div></div>`;
   } else {
     h += `<div class="notice n-em" style="margin-top:0"><div class="ni">${ic("users", 20, 2)}</div><div class="nt"><b>Ailen seni takip ediyor</b><span>“Aldım” dediğin dozlar aile grubunda görünür. Bir dozu kaçırırsan takip eden kişiye haber gider.</span></div></div>`;
   }
   h += `<div class="card" style="margin-top:1rem"><div class="set"><span class="sic">${ic("bell", 20)}</span><span class="st"><b>Uygulama kapalıyken bildirim</b><small>${S.aile.push ? "Açık · bu telefona sunucudan bildirim gelir" : "Kapalı · bildirim izni gerekli"}</small></span>${S.aile.push ? "" : `<button class="pill-btn" onclick="izinIste().then(()=>pushAbone()).then(aileIcCiz)">Aç</button>`}</div></div>
     <button class="btn danger" style="margin-top:1rem" onclick="aileAyril()">Gruptan ayrıl</button>`;
   el.innerHTML = h;
+}
+function aksamSec(v) {
+  if (!S.aile) return;
+  S.aile.aksam = v; kaydet(); aileIcCiz(); aileSenk();
+  toast(v === "kapali" ? "Akşam özeti kapatıldı" : v === "her" ? "Her akşam özet gelecek" : "Sadece kaçırınca haber gelecek");
 }
 function aileUyeKart(x) {
   const liste = x.liste || [], ok = liste.filter(d => d.durum === "alindi").length, kac = liste.filter(d => d.durum === "kacirildi");
