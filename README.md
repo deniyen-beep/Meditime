@@ -13,6 +13,7 @@
 - Aile akşam özeti: takip eden kişiye her akşam tek bildirim ("Annem bugün 3/3 ilacını aldı ✓"); üst üste kaçırınca daha güçlü uyarı. Ailem ekranından "Her akşam / Sadece kaçırınca / Kapalı" seçilir
 - Vücudum: boy ve kiloyla tartı göstergesi (zayıf / normal / fazla kilolu / obez); 18 yaş altında yorum yapmaz
 - İngilizce: Ayarlar → Dil · Language. Yeni kurulumda telefonun dili esas alınır, mevcut kullanıcılar Türkçe devam eder
+- Seyahat modu: saat dilimi değişince sorar; ilaçlar buranın saatine ya da ev saatine göre çalar, eve dönünce kendiliğinden normale döner (Ayarlar → Seyahat modu)
 - Tanıtım sayfası: `/tanitim/` (paylaşım görseli `tanitim/paylas.jpg`). Ekran görüntüleri uygulamanın kendisinden alınır
 - Ölçümler (tansiyon, şeker, nabız…), randevular, doktor raporu (PDF), takvime ekleme
 - Kodla taşıma: 10 haneli kodla bilgileri başka telefona aktar (şifreli, 24 saat)

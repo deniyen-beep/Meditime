@@ -976,3 +976,28 @@ uyum	adherence
 Fasting	Fasting
 Rastgele	Random
 {} kişi	{} people
+Saat dilimin değişti ✈️	Your time zone changed ✈️
+Ev · {}	Home · {}
+Burası · {}	Here · {}
+İlaçların ne zaman çalsın?	When should your medicines ring?
+Buranın saatine göre	By local time
+{} ilacın burada saat {}'da çalar. Çoğu ilaç için uygundur.	Your {} medicine rings at {} here. Fine for most medicines.
+Ev saatime göre	By home time
+{} ilacın {}'da saat {} olunca çalar; burada {}. İnsülin, doğum kontrol hapı gibi saati önemli ilaçlar için.	Your {0} medicine rings when it's {2} in {1}; that's {3} here. For time-critical medicines like insulin or birth control pills.
+Buraya taşındım, ev artık {}	I moved here; home is now {}
+Saati önemli bir ilacın varsa, uzun yolculukta saatleri nasıl kaydıracağını doktoruna ya da eczacına sor.	If a medicine's timing matters, ask your doctor or pharmacist how to shift it on long trips.
+Seyahat modu	Travel mode
+Şu an evdesin: {}	You're home: {}
+Başka bir saat dilimine gidince sana soracağım: ilaçların buranın saatine göre mi, ev saatine göre mi çalsın?	When you travel to another time zone, I'll ask whether your medicines should ring by local time or home time.
+Telefonun saati yeni yere göre kendiliğinden değişir. MediTime bunu fark eder ve sana sorar.	Your phone's clock changes by itself in a new place. MediTime notices and asks you.
+Ev: {} · şu an evdesin	Home: {} · you're home now
+İlaçlar ev saatine göre ({})	Medicines follow home time ({})
+İlaçlar buranın saatine göre ({})	Medicines follow local time ({})
+Eve hoş geldin: ilaç saatleri yine buranın saatine göre	Welcome home: medicine times follow local time again
+Ev saat dilimi güncellendi	Home time zone updated
+İlaçlar ev saatine göre çalacak	Medicines will ring by home time
+İlaçlar buranın saatine göre çalacak	Medicines will ring by local time
+Ev saatine göre · {} {}	By home time · {} {}
+Buranın saatine göre · {}	By local time · {}
+Burası evden {}. Listedeki saatler {} saatidir.	Local time is {} home. Times in the list are {} time.
+Evden {} farklısın. İlaçların buradaki saatle çalar.	Local time is {} home. Your medicines ring by local time.

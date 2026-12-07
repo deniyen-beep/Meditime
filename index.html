@@ -952,6 +952,11 @@ html[lang="en"] .hk-iz{grid-template-columns:4rem repeat(7,1fr)}
 .rehber{background:var(--bg)}
 .rehber .ph{background:var(--blue)}
 .rehber .ph h1{color:#fff}
+.sy-saatler{display:flex;align-items:center;gap:.6rem;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:1rem;margin-bottom:.6rem}
+.sy-saatler div{flex:1;min-width:0;text-align:center}
+.sy-saatler small{display:block;color:var(--muted);font-weight:800;font-size:.78rem;overflow-wrap:anywhere}
+.sy-saatler b{display:block;font-size:1.9rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sy-saatler>span{flex:0 0 auto;font-weight:900;font-size:.8rem;color:var(--blue);background:var(--em-soft);border-radius:99px;padding:.3rem .6rem;text-align:center;max-width:6.5rem}
 /* Vücudum: tartı göstergesi */
 .vk{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:1.1rem 1rem 1rem;text-align:center;position:relative;cursor:pointer}
 .vk-gosterge{width:100%;max-width:19rem;display:block;margin:0 auto;color:var(--ink)}
@@ -1076,6 +1081,7 @@ const IK = {
   chevR: P("m9 18 6-6-6-6"), chevL: P("m15 18-6-6 6-6"),
   bell: P("M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"),
   clock: C(12, 12, 9) + P("M12 7v5l3 2"),
+  plane: P("M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"),
   cal: '<rect x="3" y="4" width="18" height="18" rx="3"/>' + P("M16 2v4M8 2v4M3 10h18"),
   calplus: '<rect x="3" y="4" width="18" height="18" rx="3"/>' + P("M16 2v4M8 2v4M3 10h18M12 14v5M9.5 16.5h5"),
   camera: P("M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z") + C(12, 13, 3.5),
@@ -1292,9 +1298,25 @@ const gk = d => `${d.getFullYear()}-${iki(d.getMonth() + 1)}-${iki(d.getDate())}
 const gd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); };
 const gunEkle = (s, n) => { const d = gd(s); d.setDate(d.getDate() + n); return gk(d); };
 const gunFark = (a, b) => Math.round((gd(b) - gd(a)) / 864e5);
-const bugun = () => gk(new Date());
+// ---------- Seyahat modu: saat dilimi ----------
+// Ev saatine göre modunda ilaç planı ev şehrinin saatiyle işler (ör. İstanbul 09:00 = Londra 06:00).
+const yerelBolge = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } };
+function bolgeKayma(bolge, t = Date.now()) {  // bölgenin UTC'den farkı (dakika), yaz saati dahil
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: bolge, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(t)).map(x => [x.type, x.value]));
+    return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(t / 60000) * 60000) / 60000);
+  } catch { return null; }
+}
+function saatKayma() {
+  let s; try { s = S.seyahat; } catch { return 0; }  // S henüz yüklenmediyse
+  if (!s || s.mod !== "ev" || !s.ev) return 0;
+  const e = bolgeKayma(s.ev);
+  return e == null ? 0 : e + new Date().getTimezoneOffset();
+}
+const simdiT = () => new Date(Date.now() + saatKayma() * 60000);
+const bugun = () => gk(simdiT());
 const dk = s => { const [h, m] = String(s).split(":").map(Number); return h * 60 + m; };
-const simdiDk = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const simdiDk = () => { const d = simdiT(); return d.getHours() * 60 + d.getMinutes(); };
 const saatYaz = n => `${iki(Math.floor(n / 60) % 24)}:${iki(n % 60)}`;
 const tarihYaz = (s, yil) => { const d = gd(s); return `${d.getDate()} ${AY[d.getMonth()]}${yil ? " " + d.getFullYear() : ""}`; };
 const yeniId = () => Math.random().toString(36).slice(2, 9);
@@ -1536,9 +1558,10 @@ function haftalikKutu(p) {
 
 // ---------- BUGÜN ----------
 function bugunCiz() {
-  const p = prof(), t = bugun(), g = ui.gun, d0 = new Date();
+  const p = prof(), t = bugun(), g = ui.gun, d0 = simdiT();
   const ad = gorunenAd(p) !== "Ben" ? gorunenAd(p) : "";
   let h = ustBolum(`${selam()}${ad ? `, ${esc(ad)}` : ""}`, `${GUN_U[d0.getDay()]}, ${d0.getDate()} ${AY[d0.getMonth()]}`, true);
+  h += seyahatBandi();
   if (ESKI_ADRES && YENI_ADRES) h += S.tasindi
     ? `<div class="notice n-em" onclick="tasiKodGoster('${esc(S.tasiKod || "")}')"><div class="ni">${ic("check", 20, 2)}</div><div class="nt"><b>Bilgilerin yeni MediTime'a hazır</b><span>Yeni MediTime'ı kullan; bu uygulama artık bildirim göndermez. Kodu tekrar görmek için dokun.</span></div></div>`
     : `<div class="notice n-em" onclick="tasiBaslat()"><div class="ni">${ic("share", 20, 2)}</div><div class="nt"><b>MediTime yeni adresine taşındı</b><span>Bilgilerini tek dokunuşla yeni MediTime'a aktar. İlaçların, kayıtların ve ailen gelir.</span></div><button class="pill-btn">Taşı</button></div>`;
@@ -2782,7 +2805,7 @@ async function aileOzet() {
   const ilaclar = [];
   for (const m of p.ilaclar.filter(m => m.plan !== "gerekirse"))
     ilaclar.push({ id: m.id, plan: m.plan, gunler: m.gunler, aralik: m.aralik, saatler: m.saatler, baslangic: m.baslangic, bitis: m.bitis, durdu: m.durdu, gizli: key ? await sifrele(key, gizliBilgi(m)) : undefined });
-  return { pid: p.id, ad: gorunenAd(p) === "Ben" ? (S.ayar.isim || "Ben") : gorunenAd(p), tz: -new Date().getTimezoneOffset(), once: onceListe(), ilaclar, kayit };
+  return { pid: p.id, ad: gorunenAd(p) === "Ben" ? (S.ayar.isim || "Ben") : gorunenAd(p), tz: -new Date().getTimezoneOffset() + saatKayma(), once: onceListe(), ilaclar, kayit };
 }
 // Takip eden kişinin telefonunda: üyelerin şifreli ilaç bilgilerini çöz ve listeye ekle
 async function aileCoz(uyeler) {
@@ -2890,6 +2913,81 @@ function dilSec(d) {
   if (d === window.DIL) return;
   S.ayar.dil = d; kaydet(); aileSenk?.();
   setTimeout(() => location.reload(), 300);
+}
+// ---------- Seyahat modu ----------
+function sehirAdi(bolge) {
+  if (!bolge) return "";
+  if (bolge === "Europe/Istanbul" || bolge === "Asia/Istanbul") return EN ? "Istanbul" : "İstanbul";
+  return bolge.split("/").pop().replace(/_/g, " ");
+}
+function bolgeSaati(bolge) {
+  const k = bolgeKayma(bolge); if (k == null) return "";
+  const d = new Date(Date.now() + k * 60000);
+  return `${iki(d.getUTCHours())}:${iki(d.getUTCMinutes())}`;
+}
+function seyahatFark() {  // burası ile ev arasındaki fark (dakika, + ileri)
+  const s = S.seyahat || {}, b = yerelBolge();
+  if (!s.ev || !b || b === s.ev) return 0;
+  return (bolgeKayma(b) ?? 0) - (bolgeKayma(s.ev) ?? 0);
+}
+function farkYaz(f) {
+  const a = Math.abs(f), h = Math.floor(a / 60), m = a % 60;
+  if (EN) return `${h ? h + " h" : ""}${h && m ? " " : ""}${m ? m + " min" : ""} ${f > 0 ? "ahead" : "behind"}`;
+  const sure = `${h ? h + " saat" : ""}${h && m ? " " : ""}${m ? m + " dk" : ""}`;
+  return f > 0 ? `${sure} ileri` : `${sure} geri`;
+}
+function seyahatOzet() {
+  const s = S.seyahat || {}, f = seyahatFark();
+  if (!f) return `Ev: ${sehirAdi(s.ev || yerelBolge())} · şu an evdesin`;
+  return s.mod === "ev" ? `İlaçlar ev saatine göre (${sehirAdi(s.ev)})` : `İlaçlar buranın saatine göre (${sehirAdi(yerelBolge())})`;
+}
+function seyahatKontrol() {
+  const b = yerelBolge(); if (!b) return;
+  const s = (S.seyahat ||= {});
+  if (!s.ev) { s.ev = b; kaydet(); return; }
+  if (b === s.ev || !seyahatFark()) {
+    if (s.mod === "ev" || s.soruldu) {
+      const evModu = s.mod === "ev";
+      s.mod = "yerel"; s.soruldu = ""; kaydet();
+      if (b === s.ev && evModu) { toast("Eve hoş geldin: ilaç saatleri yine buranın saatine göre"); ciz(); aileSenkSonra(); }
+    }
+    return;
+  }
+  if (s.soruldu === b || yigin.length || $("alarmEl") || !S.ayar.hosgeldin) return;
+  s.soruldu = b; kaydet();
+  seyahatSor();
+}
+function seyahatSor(ayardan) {
+  const s = (S.seyahat ||= {}), b = yerelBolge(), f = seyahatFark();
+  if (!f) {
+    sheetAc(`<div class="sh-head"><h3>Seyahat modu</h3><button class="closex" onclick="sheetKapat()">${ic("x", 18)}</button></div>
+      <div class="notice n-em" style="margin-top:0"><div class="ni">${ic("plane", 20, 2)}</div><div class="nt"><b>Şu an evdesin: ${esc(sehirAdi(s.ev || b))}</b><span>Başka bir saat dilimine gidince sana soracağım: ilaçların buranın saatine göre mi, ev saatine göre mi çalsın?</span></div></div>
+      <p class="hint">Telefonun saati yeni yere göre kendiliğinden değişir. MediTime bunu fark eder ve sana sorar.</p>`);
+    return;
+  }
+  const ornek = (prof().ilaclar.find(m => m.saatler?.length && m.plan !== "gerekirse")?.saatler[0]) || "09:00";
+  const yerelKarsilik = saatYaz(((dk(ornek) + f) % 1440 + 1440) % 1440);
+  const evAd = esc(sehirAdi(s.ev)), buAd = esc(sehirAdi(b));
+  sheetAc(`<div class="sh-head"><h3>Saat dilimin değişti ✈️</h3><button class="closex" onclick="sheetKapat()">${ic("x", 18)}</button></div>
+    <div class="sy-saatler"><div><small>${EN ? "Home" : "Ev"} · ${evAd}</small><b>${bolgeSaati(s.ev)}</b></div><span>${farkYaz(f)}</span><div><small>Burası · ${buAd}</small><b>${bolgeSaati(b)}</b></div></div>
+    <p class="hint" style="margin:.2rem 0 .8rem">İlaçların ne zaman çalsın?</p>
+    <button class="opt ${s.mod !== "ev" ? "on" : ""}" style="margin-bottom:.6rem" onclick="seyahatSec('yerel')"><i></i><span><b>Buranın saatine göre</b><span>${ornek} ilacın burada saat ${ornek}'da çalar. Çoğu ilaç için uygundur.</span></span></button>
+    <button class="opt ${s.mod === "ev" ? "on" : ""}" onclick="seyahatSec('ev')"><i></i><span><b>Ev saatime göre</b><span>${ornek} ilacın ${evAd}'da saat ${ornek} olunca çalar; burada ${yerelKarsilik}. İnsülin, doğum kontrol hapı gibi saati önemli ilaçlar için.</span></span></button>
+    <button class="btn line" style="margin-top:.9rem" onclick="seyahatSec('tasindim')">Buraya taşındım, ev artık ${buAd}</button>
+    <p class="hint">Saati önemli bir ilacın varsa, uzun yolculukta saatleri nasıl kaydıracağını doktoruna ya da eczacına sor.</p>`);
+}
+function seyahatSec(mod) {
+  const s = (S.seyahat ||= {});
+  if (mod === "tasindim") { s.ev = yerelBolge(); s.mod = "yerel"; s.soruldu = ""; toast("Ev saat dilimi güncellendi"); }
+  else { s.mod = mod; toast(mod === "ev" ? "İlaçlar ev saatine göre çalacak" : "İlaçlar buranın saatine göre çalacak"); }
+  if (ui.gun !== bugun()) ui.gun = bugun();
+  kaydet(); sheetKapat(true); ciz(); aileSenkSonra();
+}
+function seyahatBandi() {
+  const s = S.seyahat || {}, f = seyahatFark();
+  if (!f) return "";
+  const ev = s.mod === "ev";
+  return `<div class="notice n-em sy-bant" onclick="seyahatSor(true)"><div class="ni">${ic("plane", 20, 2)}</div><div class="nt"><b>${ev ? `Ev saatine göre · ${esc(sehirAdi(s.ev))} ${bolgeSaati(s.ev)}` : `Buranın saatine göre · ${esc(sehirAdi(yerelBolge()))}`}</b><span>${ev ? `Burası evden ${farkYaz(f)}. Listedeki saatler ${esc(sehirAdi(s.ev))} saatidir.` : `Evden ${farkYaz(f)} farklısın. İlaçların buradaki saatle çalar.`}</span></div><button class="pill-btn">Değiştir</button></div>`;
 }
 function tanitimPaylas() {
   const url = location.origin + "/tanitim/", metin = cevir("İlaç saatini hatırlatan, kaçırırsan ailene haber veren ücretsiz uygulama: MediTime");
@@ -3120,6 +3218,7 @@ function ayarlarAc() {
       ${satir("users", "Ailem", aileVar() ? (S.aile.rol === "takipci" ? `Grup kuruldu · kod ${esc(S.aile.kod || "")}` : "Aile grubuna katıldın") : "Aileni takip et ya da aile grubuna katıl", ic("chevR", 18), "sheetKapat(true);ailemAc()")}
       ${satir("phone", "WhatsApp ile haber", prof().aile?.tel ? `${esc(prof().aile.ad)} · ${prof().aile.gecikme} dk gecikince` : "Doz gecikince WhatsApp mesajı hazırla", ic("chevR", 18), "sheetKapat(true);aileFormu()")}
       ${satir("users", "Aile", `${S.profiller.length} kişi`, ic("chevR", 18), "sheetKapat(true);profilMenu()")}</div>
+    <div class="card">${satir("plane", "Seyahat modu", seyahatOzet(), ic("chevR", 18), "sheetKapat(true);seyahatSor(true)")}</div>
     <div class="card"><div class="lbl">Hatırlatma</div>
       ${satir("bell", "Bildirimler", n === "granted" ? "Açık" : n === "denied" ? "Kapalı — telefonun ayarlarından açabilirsin" : n === "yok" ? "iPhone'da önce ana ekrana ekle" : "Henüz izin verilmedi", n === "granted" ? "" : `<button class="pill-btn" onclick="izinEkrani()">${n === "default" ? "İzin ver" : "Nasıl?"}</button>`)}
       ${n === "granted" && "PushManager" in window ? satir("bell", "Uygulama kapalıyken hatırlat", S.ayar.bulut === false ? "Kapalı" : S.aile?.push ? "Açık · telefon kilitliyken de bildirim gelir" : "Açılıyor…", aileVar() ? "" : `<button class="sw ${S.ayar.bulut === false ? "" : "on"}" onclick="event.stopPropagation();bulutTog(this)"></button>`) : ""}
@@ -3373,6 +3472,7 @@ function denemeAlarm() {
 
 // Her 20 saniyede bir: saati gelen dozlar ve yaklaşan randevular
 function kontrol() {
+  seyahatKontrol();
   const g = bugun(), sd = simdiDk(), simdi = Date.now();
   for (const k of Object.keys(S.haber)) if (!k.startsWith(g) && !k.startsWith("r|")) delete S.haber[k];
   for (const k of Object.keys(S.ertele)) if (!k.startsWith(g)) delete S.ertele[k];
