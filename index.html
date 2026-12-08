@@ -735,6 +735,12 @@ textarea.inp{border:1.5px solid var(--line)}
 .celebrate h3{font-family:Nunito;font-weight:900}
 .celebrate .eb{color:var(--blue);letter-spacing:0;text-transform:none;font-weight:800}
 
+.a2-ust{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+.fhead .a2-ust{padding-top:0}
+.a2-btn.a2-kisi-b{background:linear-gradient(145deg,#3B7BF0,#2560DC);color:#fff;font-size:1.05rem}
+.a2-btn.a2-kisi-b small{position:absolute;right:-3px;bottom:-3px;width:1.15rem;height:1.15rem;border-radius:50%;background:#F4C542;color:#3A2E00;font-size:.62rem;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+:root[data-tema="koyu"] .a2-btn:not(.a2-kisi-b){background:rgba(40,46,84,.85);color:#EEF0FA}
+:root[data-tema="koyu"] .fhead .a2-logo{color:#EEF0FA}
 /* Alt menü: beyaz, ortada yuvarlak logo düğmesi */
 .tabbar{background:var(--nav);border-top:0;border-radius:26px 26px 0 0;box-shadow:0 -6px 24px -10px rgba(40,50,110,.25);padding:.5rem max(.4rem,calc(50% - 290px)) calc(.55rem + env(safe-area-inset-bottom));grid-template-columns:1fr 1fr 5.4rem 1fr 1fr}
 .tabbar .tb{color:#A5ABD9;font-weight:700;font-size:.78rem;letter-spacing:0;text-transform:none;gap:.3rem}
@@ -1628,10 +1634,7 @@ function ciz() {
 function ustBolum(baslik, alt, uzun) {
   const p = prof(), izin = izinDurumu() === "granted";
   return `<div class="fhead ${uzun ? "" : "kisa"}">
-    <div class="fh-ust"><div class="fh-logo"><img src="/icon-192.png" alt="">MediTime</div>
-      <button class="fh-btn" onclick="ayarlarAc()" aria-label="Ayarlar">${ic("sliders", 20, 2)}</button>
-      <button class="fh-btn" onclick="${izin ? "izinTest()" : "izinEkrani()"}" aria-label="Bildirimler">${ic("bell", 20, 2)}${izin ? "" : `<span class="nok"></span>`}</button>
-      <button class="fh-av" onclick="profilMenu()" aria-label="Kişi değiştir">${esc(basHarf(gorunenAd(p)))}${S.profiller.length > 1 ? `<small>${S.profiller.length}</small>` : ""}</button></div>
+    ${ustSatir(p)}
     <div class="fh-alt"><p>${alt}</p><h1>${baslik}</h1></div></div>`;
 }
 const VAKIT = { sabah: ["v-sabah", "#E0A800"], ogle: ["v-ogle", "#F26A3D"], aksam: ["v-aksam", "#7B61E8"], gece: ["v-gece", "#3A4AA6"] };
@@ -1681,13 +1684,21 @@ const A2IK = {
   kalp: `<svg viewBox="0 0 28 28"><path d="M14 24s-9.5-5.6-9.5-12.2A5.3 5.3 0 0 1 14 8.6a5.3 5.3 0 0 1 9.5 3.2C23.5 18.4 14 24 14 24z" fill="#F0525B"/><path d="M8.2 11.4a2.6 2.6 0 0 1 2.2-2.2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".75"/></svg>`,
   qr: `<svg class="qr" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><g fill="none" stroke-width="2.6"><rect x="7" y="7" width="10" height="10" rx="2.5" stroke="#1E9E63"/><rect x="23" y="7" width="10" height="10" rx="2.5" stroke="#2BB673"/><rect x="7" y="23" width="10" height="10" rx="2.5" stroke="#2BB673"/></g><g fill="#1E9E63"><rect x="10.5" y="10.5" width="3" height="3" rx=".8"/><rect x="26.5" y="10.5" width="3" height="3" rx=".8"/><rect x="10.5" y="26.5" width="3" height="3" rx=".8"/><rect x="23" y="23" width="4" height="4" rx="1"/><rect x="29" y="23" width="4" height="4" rx="1" fill="#62CF98"/><rect x="23" y="29" width="4" height="4" rx="1" fill="#62CF98"/><rect x="29" y="29" width="4" height="4" rx="1"/></g></svg>`
 };
+// Her ekranda aynı üst satır: logo, zil (uyarılar), aile, kişi
+function ustSatir(p, ul) {
+  ul = ul || uyarilar(p);
+  return `<div class="a2-ust"><div class="a2-logo"><img src="/icon-192.png" alt="">MediTime</div>
+      <button class="a2-btn" onclick="zilAc()" aria-label="Bildirimler">${ic("bell", 21, 1.9)}${ul.length ? `<span class="nok"></span>` : ""}</button>
+      <button class="a2-btn" onclick="ailemAc()" aria-label="Aile">${ic("users", 21, 1.9)}</button>
+      <button class="a2-btn a2-kisi-b" onclick="profilMenu()" aria-label="Kişi değiştir">${esc(basHarf(gorunenAd(p)))}${S.profiller.length > 1 ? `<small>${S.profiller.length}</small>` : ""}</button></div>`;
+}
+function zilAc() {
+  if (uyarilar(prof()).length) { ui.tab = "bugun"; anaGor("uyari"); return; }
+  izinDurumu() === "granted" ? izinTest() : izinEkrani();
+}
 function anaUst(p, ul) {
   const ad = gorunenAd(p) !== "Ben" ? gorunenAd(p) : "";
-  const zil = ul.length ? "anaGor('uyari')" : izinDurumu() === "granted" ? "izinTest()" : "izinEkrani()";
-  return `<div class="a2-ust"><div class="a2-logo"><img src="/icon-192.png" alt="">MediTime</div>
-      <button class="a2-btn" onclick="${zil}" aria-label="Bildirimler">${ic("bell", 21, 1.9)}${ul.length ? `<span class="nok"></span>` : ""}</button>
-      <button class="a2-btn" onclick="ailemAc()" aria-label="Aile">${ic("users", 21, 1.9)}</button>
-      ${S.profiller.length > 1 ? `<button class="a2-btn" onclick="profilMenu()" aria-label="Kişi değiştir">${esc(basHarf(gorunenAd(p)))}</button>` : ""}</div>
+  return ustSatir(p, ul) + `
     <div class="a2-selam"><h1>${selam()}${ad ? `, ${esc(ad)}` : ""}!</h1><p>Sağlığın için buradayız ❤️</p></div>`;
 }
 // Sıradaki ilaç ve Aldım düğmesi
