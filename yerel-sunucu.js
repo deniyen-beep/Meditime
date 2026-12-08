@@ -9,7 +9,7 @@ import eczane from "./api/eczane.js";
 import aile from "./api/aile.js";
 
 const PORT = process.env.PORT || 3000;
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".mp3": "audio/mpeg" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".mp3": "audio/mpeg", ".webp": "image/webp" };
 const API = { takvim, ilac, eczane, aile };
 
 http.createServer(async (req, res) => {
