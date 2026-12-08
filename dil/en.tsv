@@ -1020,3 +1020,26 @@ Yedek al	Back up
 Grup kuruldu	Group created
 Ne zaman silinir?	When is it deleted?
 Sunucudaki kayıtların gruptan ayrılınca ya da “Kapalıyken hatırlatma”yı kapatınca hemen silinir. 120 gün hiç kullanılmayan kayıtlar da kendiliğinden silinir.	Your records on the server are deleted right away when you leave the group or turn off “Reminders while closed”. Records unused for 120 days are also deleted automatically.
+# Yeni ana ekran
+Sağlığın için buradayız ❤️	Here for your health ❤️
+Sıradaki ilacın	Your next medicine
+Şimdi alman gereken ilaç	Medicine to take now
+Gecikmiş ilacın	Overdue medicine
+Bugün ilaç yok	No medicines today
+Bugünkü ilaç	Today's doses
+Kilon	Weight
+Bugünkü uyum	Today's adherence
+İlaç eklemek için karekod okut	Scan the barcode to add a medicine
+Aile Takibi	Family
+Aileni ekle	Add your family
+İlacını kaçıran olursa sana haber gelsin.	Get notified if someone misses a dose.
+Ailen seni takip ediyor	Your family is following you
+İlacını kaçırırsan onlara haber gider.	If you miss a dose, they get notified.
+{} aile üyesi	{} family members
+Bugünün özeti	Today's summary
+Bugün {}/{} ilaç alındı.	{}/{} medicines taken today.
+Bugün ilaç yok.	No medicines today.
+{} {} dozu almadı	{0} missed {1} dose(s)
+Detayları gör →	See details →
+Ana Sayfa	Home
+Raporlar	Reports

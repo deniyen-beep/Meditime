@@ -1044,6 +1044,68 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 .scan.ikinci{border-style:solid;border-width:1px;margin-top:.5rem;padding:.7rem 1rem}
 .scan.ikinci .si{background:var(--em-soft);color:var(--blue)}
 .scan.ikinci b{font-size:.95rem}
+
+/* ============ Yeni ana ekran (manzaralı üst bölüm) ============ */
+.ana-ust{position:relative;margin:0 -1rem;padding:calc(.9rem + env(safe-area-inset-top)) 1rem 4.6rem;overflow:hidden;color:#1E2033}
+.ana-ust svg.mz{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.ana-ust::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(255,255,255,.78),rgba(255,255,255,.35) 45%,transparent 70%)}
+.ana-ust.az{padding-bottom:1.6rem}
+.ana-ust::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;z-index:0;background:linear-gradient(180deg,transparent,var(--bg))}
+.ana-ust>*{position:relative;z-index:1}
+.ana-ust.koyu-gok{color:#fff}
+.ana-ust.koyu-gok::before{background:linear-gradient(90deg,rgba(10,14,40,.55),rgba(10,14,40,.2) 50%,transparent 75%)}
+.ana-ust .fh-logo{color:inherit;font-size:1.45rem}
+.ana-ust .fh-btn{background:rgba(255,255,255,.88);color:#1E2033;box-shadow:0 2px 10px rgba(30,40,90,.12)}
+.ana-ust h1{font-weight:900;font-size:clamp(1.7rem,7.4vw,2.15rem);line-height:1.1;margin-top:.15rem;letter-spacing:-.01em;max-width:80%;overflow-wrap:anywhere}
+.ana-ust p{font-weight:700;font-size:1.02rem;margin-top:.35rem;opacity:.85;max-width:72%}
+.ana-ust .tarih{margin-top:1.3rem;font-size:.95rem;font-weight:800;opacity:.75}
+.sira-k{position:relative;z-index:2;margin:-3.4rem 0 1rem;display:flex;align-items:center;gap:.85rem;padding:1rem .95rem;border-radius:24px;
+  background:rgba(255,255,255,.94);border:1.5px solid #CFDAF6;box-shadow:0 14px 32px -16px rgba(40,60,140,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-tema="koyu"] .sira-k{background:var(--card);border-color:var(--line)}
+.sira-k .sk-p{width:3.6rem;height:3.6rem;border-radius:50%;background:#E8EEFC;display:grid;place-items:center;flex:0 0 auto}
+:root[data-tema="koyu"] .sira-k .sk-p{background:var(--em-soft)}
+.sira-k .sk-t{flex:1;min-width:0}
+.sira-k .sk-t small{display:block;font-size:.88rem;font-weight:700;color:var(--ink2)}
+.sira-k .sk-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.3rem;font-weight:900;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+.sira-k .sk-t b em{font-style:normal;font-size:.95rem;font-weight:800;color:var(--ink2)}
+.sira-k .sk-t>span{display:flex;align-items:flex-start;gap:.35rem;font-size:.92rem;font-weight:800;color:var(--ink);margin-top:.2rem;line-height:1.3}
+.sira-k .sk-t>span .i{flex:0 0 auto;margin-top:.1rem}
+.sira-k .sk-t>span.gec{color:var(--bad)}
+.sira-k .sk-b{display:flex;align-items:center;gap:.35rem;background:#2F5BD3;color:#fff;font-weight:900;font-size:1.05rem;padding:.8rem .9rem;border-radius:16px;box-shadow:0 8px 18px -8px rgba(47,91,211,.7);flex:0 0 auto}
+.sira-k.tamam .sk-p{background:var(--ok-soft);color:var(--ok)}
+.sira-k.tamam .sk-t small{color:var(--ok)}
+.ozet4{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin:0 0 1rem}
+.ozet4 button{background:var(--card);border-radius:18px;padding:.75rem .55rem .7rem;text-align:left;box-shadow:var(--shadow);border:1px solid var(--line2);min-width:0}
+.ozet4 .oi{width:2.2rem;height:2.2rem;border-radius:.75rem;display:grid;place-items:center;margin-bottom:.55rem}
+.ozet4 b{display:block;font-size:1.25rem;font-weight:900;color:var(--ink);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ozet4 b small{font-size:.72rem;font-weight:800;margin-left:.1rem}
+.ozet4 span{display:block;font-size:.78rem;font-weight:700;color:var(--ink2);line-height:1.2;margin-top:.15rem}
+.kk-serit{display:flex;align-items:center;gap:.85rem;width:100%;text-align:left;padding:.85rem 1rem;border-radius:18px;margin:0 0 1rem;background:#E6F6EE;border:1px solid #C3E8D4;color:#1E3B30}
+:root[data-tema="koyu"] .kk-serit{background:#14302A;border-color:#1F4A3E;color:#CFEBDD}
+.kk-serit .ki{width:2.9rem;height:2.9rem;border-radius:.9rem;background:#fff;color:#2E8B57;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 2px 6px rgba(30,80,60,.12)}
+:root[data-tema="koyu"] .kk-serit .ki{background:#1D3F36;color:#7FD3A8}
+.kk-serit b{flex:1;font-size:1.02rem;font-weight:800;line-height:1.3}
+.aile-k{background:var(--card);border-radius:22px;padding:1rem;margin:0 0 1rem;box-shadow:var(--shadow);border:1px solid var(--line2)}
+.aile-k .ak-bas{display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem;color:var(--blue)}
+.aile-k .ak-bas b{flex:1;font-size:1.08rem;color:var(--ink)}
+.aile-k .ak-bas button{display:flex;align-items:center;gap:.15rem;font-size:.85rem;font-weight:800;color:var(--muted)}
+.aile-k .ak-ic{display:flex;gap:.6rem;align-items:stretch}
+.aile-k .ak-kisi{display:flex;gap:.45rem;flex:0 1 auto;min-width:0}
+.aile-k .ak-kisi button{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0;flex:0 1 3.1rem}
+.aile-k .ak-av{width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.2rem;position:relative;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line)}
+.aile-k .ak-av i{position:absolute;right:-.15rem;bottom:-.15rem;width:1.25rem;height:1.25rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.7rem;font-style:normal;font-weight:900;box-shadow:0 0 0 2px var(--card)}
+.aile-k .ak-kisi button>span:last-child{font-size:.8rem;font-weight:800;color:var(--ink);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aile-k .ak-oz{flex:1 1 0;min-width:8.5rem;background:#FFF3E4;border-radius:16px;padding:.7rem .75rem;text-align:left;color:#4A3A22}
+:root[data-tema="koyu"] .aile-k .ak-oz{background:#2E261B;color:#F1DFC4}
+.aile-k .ak-oz b{display:flex;align-items:center;gap:.35rem;font-size:.92rem}
+.aile-k .ak-oz span{display:block;font-size:.84rem;font-weight:700;margin-top:.25rem;line-height:1.3}
+.aile-k .ak-oz em{display:block;font-style:normal;font-size:.8rem;font-weight:800;color:#2F5BD3;margin-top:.35rem}
+.aile-k .ak-bos{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left}
+.aile-k .ak-bos .ni{width:2.9rem;height:2.9rem;border-radius:.9rem;background:var(--em-soft);color:var(--blue);display:grid;place-items:center;flex:0 0 auto}
+.aile-k .ak-bos div{flex:1;min-width:0}
+.aile-k .ak-bos b{display:block;font-size:1rem;color:var(--ink)}
+.aile-k .ak-bos span{display:block;font-size:.88rem;font-weight:700;color:var(--ink2)}
+@media (max-width:370px){.ozet4{grid-template-columns:repeat(2,1fr)}.aile-k .ak-ic{flex-direction:column}.ana-ust h1{max-width:100%}}
 </style>
 </head>
 <body>
@@ -1559,44 +1621,120 @@ function haftalikKutu(p) {
   return h + `</div><div class="hk-alt"><span><i style="background:#2F3C8C"></i>Alındı</span><span><i style="background:#FFF4D6;box-shadow:inset 0 0 0 1.5px #D9A43B"></i>Şimdi</span><span><i style="background:#FBE4E4;box-shadow:inset 0 0 0 1.5px #F2B8B8"></i>Kaçırıldı</span></div></div>`;
 }
 
+
+// ---------- Yeni ana ekran parçaları ----------
+// Günün saatine göre çizilmiş manzara (fotoğraf değil: hızlı açılır, yazı okunur)
+function manzara() {
+  const h = simdiT().getHours();
+  const v = h >= 5 && h < 11 ? "sabah" : h >= 11 && h < 17 ? "gun" : h >= 17 && h < 21 ? "aksam" : "gece";
+  const R = {
+    sabah: { g1: "#C9DCF6", g2: "#FDE3C2", gun: "#FFD27A", gx: 300, gy: 118, t1: "#A9BEE0", t2: "#7F98C8", s1: "#C7D8F0", s2: "#E9F0FA" },
+    gun:   { g1: "#A9D0F5", g2: "#EAF5FD", gun: "#FFE9A8", gx: 320, gy: 52, t1: "#9DBBDF", t2: "#6F93C4", s1: "#BFD8F2", s2: "#E3EFFB" },
+    aksam: { g1: "#5F6FC9", g2: "#F7B58C", gun: "#FFB067", gx: 290, gy: 128, t1: "#5464AE", t2: "#3A4787", s1: "#8D98D6", s2: "#C9B3D6" },
+    gece:  { g1: "#141B45", g2: "#34408A", gun: "#F4F1DE", gx: 300, gy: 96, t1: "#1D2557", t2: "#121839", s1: "#28336F", s2: "#1A2252" }
+  }[v];
+  const yildiz = v === "gece" ? [[40, 30], [90, 60], [150, 22], [210, 48], [250, 18], [360, 30], [130, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#fff" opacity=".8"/>`).join("") : "";
+  return { koyu: v === "aksam" || v === "gece", svg: `<svg class="mz" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="mzG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${R.g1}"/><stop offset=".72" stop-color="${R.g2}"/></linearGradient>
+      <radialGradient id="mzS"><stop offset="0" stop-color="${R.gun}" stop-opacity=".9"/><stop offset="1" stop-color="${R.gun}" stop-opacity="0"/></radialGradient>
+      <linearGradient id="mzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${R.s1}"/><stop offset="1" stop-color="${R.s2}"/></linearGradient></defs>
+    <rect width="400" height="240" fill="url(#mzG)"/>${yildiz}
+    <circle cx="${R.gx}" cy="${R.gy}" r="70" fill="url(#mzS)"/><circle cx="${R.gx}" cy="${R.gy}" r="${v === "gece" ? 16 : 24}" fill="${R.gun}"/>
+    <path d="M0 150L40 128L70 140L120 108L160 132L200 118L245 92L290 124L330 104L370 120L400 110V172H0Z" fill="${R.t1}" opacity=".6"/>
+    <path d="M150 172C190 150 230 140 270 132C310 124 350 128 400 120V174H150Z" fill="${R.t2}" opacity=".95"/>
+    <path d="M0 172C30 162 60 160 100 166C120 169 135 171 150 172Z" fill="${R.t2}" opacity=".7"/>
+    <rect y="171" width="400" height="70" fill="url(#mzD)"/>
+    <path d="M150 172C200 182 260 186 330 180C360 178 385 176 400 175V172Z" fill="${R.t2}" opacity=".25"/>
+  </svg>` };
+}
+function anaUst(p) {
+  const d0 = simdiT(), ad = gorunenAd(p) !== "Ben" ? gorunenAd(p) : "", izin = izinDurumu() === "granted", m = manzara();
+  return `<div class="ana-ust ${m.koyu ? "koyu-gok" : ""}">${m.svg}
+    <div class="fh-ust"><div class="fh-logo"><img src="/icon-192.png" alt="">MediTime</div>
+      <button class="fh-btn" onclick="ayarlarAc()" aria-label="Ayarlar">${ic("sliders", 20, 2)}</button>
+      <button class="fh-btn" onclick="${izin ? "izinTest()" : "izinEkrani()"}" aria-label="Bildirimler">${ic("bell", 20, 2)}${izin ? "" : `<span class="nok"></span>`}</button>
+      <button class="fh-av" onclick="profilMenu()" aria-label="Kişi değiştir">${esc(basHarf(gorunenAd(p)))}${S.profiller.length > 1 ? `<small>${S.profiller.length}</small>` : ""}</button></div>
+    <div class="tarih">${GUN_U[d0.getDay()]}, ${d0.getDate()} ${AY[d0.getMonth()]}</div>
+    <h1>${selam()}${ad ? `, ${esc(ad)}` : ""}!</h1>
+    <p>Sağlığın için buradayız ❤️</p>
+  </div>`;
+}
+// Sıradaki ilaç: büyük kart ve Aldım düğmesi
+function siraKart(bds) {
+  const sira = bds.find(d => ["now", "late", "wait"].includes(durum(d)));
+  if (sira) {
+    const fk = dk(sira.saat) - simdiDk();
+    const et = fk > 0 ? "Sıradaki ilacın" : fk > -30 ? "Şimdi alman gereken ilaç" : "Gecikmiş ilacın";
+    const ne = fk > 0 ? `${sureYaz(fk)} sonra · ${sira.saat}` : fk > -30 ? `Şimdi · ${sira.saat}` : `${sureYaz(-fk)} gecikti · ${sira.saat}`;
+    return `<div class="sira-k" onclick="dozAc('${sira.pid}','${sira.key}','${sira.gun}')"><div class="sk-p">${hap(sira.m.form, sira.m.renk1, sira.m.renk2, 40)}</div>
+      <div class="sk-t"><small>${et}</small><b>${esc(sira.m.ad)}${sira.m.guc ? ` <em>${esc(sira.m.guc)}</em>` : ""}</b><span class="${fk <= -30 ? "gec" : ""}">${ic("clock", 17, 2.4)}<span>${ne}</span></span></div>
+      ${fk <= 60 ? `<button class="sk-b" onclick="event.stopPropagation();al('${sira.pid}','${sira.key}','${sira.gun}');ciz()">${ic("check", 18, 3)}Aldım</button>` : ""}</div>`;
+  }
+  if (bds.length) return `<div class="sira-k tamam"><div class="sk-p">${ic("check", 30, 2.8)}</div><div class="sk-t"><small>Bugün tamam</small><b>${bds.length} dozun hepsi alındı</b></div></div>`;
+  return `<div class="sira-k tamam"><div class="sk-p">${ic("check", 30, 2.8)}</div><div class="sk-t"><small>Bugün</small><b>Bugün ilaç yok</b></div></div>`;
+}
+// Dört küçük kutu: bugünkü ilaç, tansiyon, kilo, bugünkü uyum
+function ozetKutular(p, bds) {
+  const son = k => p.olcumler.filter(x => x.tur === k).sort((a, b) => b.t - a.t)[0];
+  const ta = son("tansiyon"), ki = son("kilo");
+  const gelen = bds.filter(d => durum(d) !== "wait"), ok = gelen.filter(d => durum(d) === "ok").length;
+  const uyum = gelen.length ? Math.round(ok / gelen.length * 100) : null;
+  const kutu = (i, renk, zemin, deger, et, f) => `<button onclick="${f}"><div class="oi" style="background:${zemin};color:${renk}">${ic(i, 19, 2.3)}</div><b>${deger}</b><span>${et}</span></button>`;
+  return `<div class="ozet4">
+    ${kutu("cal", "#2F5BD3", "#E6EDFC", `${bds.length}`, "Bugünkü ilaç", "document.querySelector('.grup')?.scrollIntoView({behavior:'smooth',block:'start'})")}
+    ${kutu("drop", "#D64550", "#FCE9EA", ta ? `${sayiYaz(ta.d1)}<small>/${sayiYaz(ta.d2)}</small>` : "—", "Tansiyon", ta ? "ui.tab='saglik';ciz();scrollTo(0,0)" : "olcumFormu('tansiyon')")}
+    ${kutu("weight", "#2F6FA8", "#E3EEF8", ki ? `${sayiYaz(ki.d1)}<small>kg</small>` : "—", "Kilon", ki ? "ui.tab='saglik';ciz();scrollTo(0,0)" : "olcumFormu('kilo')")}
+    ${kutu("heart", "#D0605E", "#FCEBEA", uyum == null ? "—" : `%${uyum}`, "Bugünkü uyum", "ui.tab='rapor';ciz();scrollTo(0,0)")}
+  </div>`;
+}
+function karekodSerit() {
+  return `<button class="kk-serit" onclick="ilacFormu(null,'karekod')"><span class="ki">${ic("qr", 24, 2.2)}</span><b>İlaç eklemek için karekod okut</b>${ic("chevR", 20, 2.4)}</button>`;
+}
+// Aile takibi: kişiler, durum noktaları ve günün özeti
+function aileKart() {
+  const bas = sag => `<div class="ak-bas">${ic("users", 21, 2.2)}<b>Aile Takibi</b>${sag || ""}</div>`;
+  if (!S.aile || S.aile.rol === "tek") return `<div class="aile-k">${bas()}<button class="ak-bos" onclick="ailemAc()"><span class="ni">${ic("users", 22, 2.2)}</span><div><b>Aileni ekle</b><span>İlacını kaçıran olursa sana haber gelsin.</span></div>${ic("chevR", 20, 2.4)}</button></div>`;
+  if (S.aile.rol !== "takipci") return `<div class="aile-k">${bas()}<button class="ak-bos" onclick="ailemAc()"><span class="ni" style="background:var(--ok-soft);color:var(--ok)">${ic("check", 22, 2.6)}</span><div><b>Ailen seni takip ediyor</b><span>İlacını kaçırırsan onlara haber gider.</span></div>${ic("chevR", 20, 2.4)}</button></div>`;
+  const l = S.aileSon?.uyeler || [];
+  if (!l.length) return `<div class="aile-k">${bas()}<button class="ak-bos" onclick="ailemAc()"><span class="ni">${ic("share", 22, 2.2)}</span><div><b>Davet kodunu gönder</b><span>Annen ve baban katılınca ilaçlarını burada göreceksin</span></div>${ic("chevR", 20, 2.4)}</button></div>`;
+  const RENK = ["#3A49A4", "#2E8B57", "#C27A12", "#7B61E8", "#D64550"];
+  let top = 0, ok = 0; const kacan = [];
+  const kisiler = l.slice(0, 3).map((x, i) => {
+    const li = x.liste || [], a = li.filter(d => d.durum === "alindi").length, k = li.filter(d => d.durum === "kacirildi").length;
+    top += li.length; ok += a; if (k) kacan.push([x.ad, k]);
+    const nok = k ? `<i style="background:var(--bad)">!</i>` : li.length && a === li.length ? `<i style="background:var(--ok)">✓</i>` : li.length ? `<i style="background:#2F5BD3"></i>` : "";
+    return `<button onclick="aileUyeDetay('${x.id}')"><span class="ak-av" style="background:${RENK[i % RENK.length]}">${esc(basHarf(x.ad))}${nok}</span><span>${esc(x.ad)}</span></button>`;
+  }).join("");
+  for (const x of l.slice(3)) { const li = x.liste || []; top += li.length; ok += li.filter(d => d.durum === "alindi").length; const k = li.filter(d => d.durum === "kacirildi").length; if (k) kacan.push([x.ad, k]); }
+  const aksam = simdiT().getHours() >= 17;
+  return `<div class="aile-k">${bas(`<button onclick="ailemAc()">${l.length} aile üyesi${ic("chevR", 16, 2.4)}</button>`)}
+    <div class="ak-ic"><div class="ak-kisi">${kisiler}</div>
+      <button class="ak-oz" onclick="ailemAc()"><b>${ic(aksam ? "moon" : "sun", 17, 2.3)}${aksam ? "Akşam özeti" : "Bugünün özeti"}</b>
+        <span>${top ? `Bugün ${ok}/${top} ilaç alındı.` : "Bugün ilaç yok."}</span>${kacan.map(([a, n]) => `<span style="color:var(--bad)">${esc(a)} ${n} dozu almadı</span>`).join("")}
+        <em>Detayları gör →</em></button></div></div>`;
+}
+
 // ---------- BUGÜN ----------
 function bugunCiz() {
   const p = prof(), t = bugun(), g = ui.gun, d0 = simdiT();
-  const ad = gorunenAd(p) !== "Ben" ? gorunenAd(p) : "";
-  let h = ustBolum(`${selam()}${ad ? `, ${esc(ad)}` : ""}`, `${GUN_U[d0.getDay()]}, ${d0.getDate()} ${AY[d0.getMonth()]}`, true);
+  const bds = dozlar(p.id, t, false);
+  let h = anaUst(p);
+  if (p.ilaclar.length) h += siraKart(bds); else h = h.replace('class="ana-ust', 'class="ana-ust az');
   h += seyahatBandi();
   if (ESKI_ADRES && YENI_ADRES) h += S.tasindi
     ? `<div class="notice n-em" onclick="tasiKodGoster('${esc(S.tasiKod || "")}')"><div class="ni">${ic("check", 20, 2)}</div><div class="nt"><b>Bilgilerin yeni MediTime'a hazır</b><span>Yeni MediTime'ı kullan; bu uygulama artık bildirim göndermez. Kodu tekrar görmek için dokun.</span></div></div>`
     : `<div class="notice n-em" onclick="tasiBaslat()"><div class="ni">${ic("share", 20, 2)}</div><div class="nt"><b>MediTime yeni adresine taşındı</b><span>Bilgilerini tek dokunuşla yeni MediTime'a aktar. İlaçların, kayıtların ve ailen gelir.</span></div><button class="pill-btn">Taşı</button></div>`;
 
   if (!p.ilaclar.length) {
-    if (S.aile?.rol === "takipci") return h + aileBolumu() + `<div class="notice n-em" style="margin-top:1rem" onclick="ilacFormu()"><div class="ni">${ic("pill", 20, 2)}</div><div class="nt"><b>Kendi ilaçların</b><span>Senin de kullandığın bir ilaç varsa ekleyebilirsin</span></div><button class="pill-btn">Ekle</button></div>` + hizliIslemler();
+    if (S.aile?.rol === "takipci") return h + `<div style="height:1rem"></div>` + aileKart() + `<div class="notice n-em" style="margin-top:1rem" onclick="ilacFormu()"><div class="ni">${ic("pill", 20, 2)}</div><div class="nt"><b>Kendi ilaçların</b><span>Senin de kullandığın bir ilaç varsa ekleyebilirsin</span></div><button class="pill-btn">Ekle</button></div>` + hizliIslemler();
     return h + `<div class="empty" style="margin-top:1.2rem"><div class="art">${hap("kapsul", "#F2C14E", "#FFFFFF", 64)}${hap("tablet", "#F4F1EA", null, 54)}</div><h3>İlk ilacını ekleyelim</h3>
       <p>İlacının adını ve saatini gir; saati gelince sana haber verelim.</p>
       <div class="btns"><button class="btn" onclick="ilacFormu()">İlaç ekle</button><button class="btn soft" onclick="ilacFormu(null,'karekod')">Karekodu okut</button></div></div>` + hizliIslemler();
   }
 
-  // Renkli vakit kutuları (bugün)
-  const bds = dozlar(p.id, t, false);
-  const vakitler = BOLUMLER.map(b => ({ b, ds: bds.filter(d => bolumu(d.saat) === b) })).filter(x => x.ds.length);
-  if (vakitler.length) h += `<div class="vakit" style="grid-template-columns:repeat(${vakitler.length},1fr)">${vakitler.map(({ b, ds }) => {
-    const ok = ds.filter(d => durum(d) === "ok").length;
-    return `<button class="vk ${VAKIT[b.k][0]} ${ok === ds.length ? "tam" : ""}" onclick="ui.gun=bugun();ciz();setTimeout(()=>document.getElementById('grup-${b.k}')?.scrollIntoView({behavior:'smooth',block:'start'}),50)">${ic(b.ic, 22, 2.4)}<span>${b.ad}</span><b>${ok}/${ds.length}</b></button>`;
-  }).join("")}</div>`;
-
-  h += haftalikKutu(p);
-
-  // Sıradaki doz
-  const sira = bds.find(d => ["now", "late", "wait"].includes(durum(d)));
-  if (sira) {
-    const fk = dk(sira.saat) - simdiDk();
-    const ne = fk > 0 ? `${sureYaz(fk)} sonra · ${sira.saat}` : fk > -30 ? `Şimdi · ${sira.saat}` : `${sureYaz(-fk)} gecikti · ${sira.saat}`;
-    h += `<div class="sd" onclick="dozAc('${sira.pid}','${sira.key}','${sira.gun}')"><div class="p">${hap(sira.m.form, sira.m.renk1, sira.m.renk2, 42)}</div>
-      <div class="t"><small>${ne}</small><b>${esc(sira.m.ad)} ${esc(sira.m.guc || "")}</b><em>${esc([miktarYaz(sira.m), sira.m.nasil !== NASIL[0] ? sira.m.nasil.toLocaleLowerCase("tr") : ""].filter(Boolean).join(" · "))}</em></div>
-      ${fk <= 60 ? `<button onclick="event.stopPropagation();al('${sira.pid}','${sira.key}','${sira.gun}');ciz()">Aldım</button>` : ""}</div>`;
-  } else if (bds.length) h += `<div class="sd tamam"><div class="p">${ic("check", 26, 2.8)}</div><div class="t"><small style="color:var(--ok);opacity:1">Bugün tamam</small><b>${bds.length} dozun hepsi alındı</b></div></div>`;
-
-  h += aileBolumu();
+  h += ozetKutular(p, bds);
+  h += karekodSerit();
+  h += aileKart();
   // Uyarılar
   h += `<div style="height:.9rem"></div>`;
   if (izinDurumu() !== "granted" && !(izinDurumu() === "yok" && !iPhoneMu()))
@@ -1619,6 +1757,7 @@ function bugunCiz() {
   const rv = p.randevular.filter(r => { const f = (new Date(r.t) - Date.now()) / 36e5; return f > 0 && f < 72; }).sort((a, b) => a.t.localeCompare(b.t))[0];
   if (rv) h += `<div class="notice n-em" onclick="randevuFormu('${rv.id}')"><div class="ni">${ic("steth", 20, 2)}</div><div class="nt"><b>${esc(rv.doktor || rv.bolum || "Doktor randevusu")}</b><span>${randevuZaman(rv)}${rv.yer ? " · " + esc(rv.yer) : ""}</span></div>${ic("chevR", 18, 2)}</div>`;
 
+  h += `<div style="height:.4rem"></div>` + haftalikKutu(p);
   h += hizliIslemler();
 
   // Günün ilaçları
@@ -3706,7 +3845,7 @@ function karsilamaBitti() {
 }
 
 // ---------- Başlangıç ----------
-const TABS = { bugun: ["home", "Bugün"], ilaclar: ["pill", "İlaçlar"], saglik: ["heart", "Sağlık"], rapor: ["chart", "Rapor"] };
+const TABS = { bugun: ["home", "Ana Sayfa"], ilaclar: ["pill", "İlaçlar"], saglik: ["heart", "Sağlık"], rapor: ["chart", "Raporlar"] };
 document.querySelectorAll(".tabbar .tb").forEach(b => {
   const [i, a] = TABS[b.dataset.t]; b.innerHTML = ic(i, 23) + a;
   b.onclick = () => { ui.tab = b.dataset.t; if (b.dataset.t === "bugun") ui.gun = bugun(); ciz(); scrollTo({ top: 0, behavior: "smooth" }); };
