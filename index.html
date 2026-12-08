@@ -1625,7 +1625,7 @@ function rozetKontrol(pid = S.aktif) {
 function ciz() {
   document.documentElement.classList.toggle("buyuk", !!S.ayar.buyuk);
   document.documentElement.classList.toggle("kolay", !!S.ayar.kolay);
-  document.documentElement.setAttribute("data-tema", S.ayar.tema || "acik");
+  document.documentElement.setAttribute("data-tema", temaSimdi());
   const sayfa = { bugun: bugunCiz, ilaclar: ilaclarCiz, saglik: saglikCiz, rapor: raporCiz }[ui.tab];
   $("app").innerHTML = S.ayar.kolay ? kolayCiz() : sayfa();
   document.querySelectorAll(".tabbar .tb").forEach(b => b.classList.toggle("on", b.dataset.t === ui.tab));
@@ -1674,8 +1674,15 @@ function haftalikKutu(p) {
 
 
 // ---------- Yeni ana ekran parçaları ----------
+// "Otomatik" tema: 19.00 ile 06.00 arası koyu, gündüz açık
+function temaSimdi() {
+  const t = S.ayar.tema || "acik";
+  if (t !== "oto") return t;
+  const h = simdiT().getHours();
+  return h >= 19 || h < 6 ? "koyu" : "acik";
+}
 // Günün saatine göre manzara (resimler img/ klasöründe; tarayıcıda çizilip kaydedildi)
-function vakitAdi() { const h = simdiT().getHours(); return h >= 5 && h < 11 ? "sabah" : h >= 11 && h < 17 ? "gun" : h >= 17 && h < 20 ? "aksam" : "gece"; }
+function vakitAdi() { const h = simdiT().getHours(); return h >= 5 && h < 10 ? "sabah" : h >= 10 && h < 17 ? "gun" : h >= 17 && h < 19 ? "aksam" : "gece"; }
 // Renkli küçük simgeler (ana ekran kutuları)
 const A2IK = {
   takvim: `<svg viewBox="0 0 28 28"><rect x="3.5" y="5" width="21" height="19" rx="4.5" fill="#EAF1FF" stroke="#3B6FE0" stroke-width="1.8"/><path d="M3.5 10.5h21" stroke="#3B6FE0" stroke-width="1.8"/><path d="M9 3v4M19 3v4" stroke="#3B6FE0" stroke-width="1.8" stroke-linecap="round"/><g fill="#3B6FE0"><circle cx="9" cy="15" r="1.3"/><circle cx="14" cy="15" r="1.3"/><circle cx="19" cy="15" r="1.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="14" cy="19.5" r="1.3"/></g></svg>`,
@@ -3463,6 +3470,7 @@ function ayarlarAc() {
       <div class="seg" style="margin:.2rem 0 .4rem">${[["tr", "Türkçe"], ["en", "English"]].map(([k, a]) => `<button class="${(window.DIL || "tr") === k ? "on" : ""}" onclick="dilSec('${k}')">${a}</button>`).join("")}</div></div>
     <div class="card"><div class="lbl">Görünüm</div>
       <div class="seg" style="margin:.2rem 0 .4rem">${[["acik", "Gündüz"], ["koyu", "Gece"], ["oto", "Otomatik"]].map(([k, a]) => `<button class="${S.ayar.tema === k ? "on" : ""}" onclick="S.ayar.tema='${k}';kaydet();ciz();this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${a}</button>`).join("")}</div>
+      <p class="hint" style="margin:0 0 .5rem">Otomatik: akşam 19.00\'dan sabah 06.00\'ya kadar gece görünümü</p>
       ${satir("contrast", "Kolay görünüm", "Büyükler için: kocaman yazılar, tek ekran, büyük ALDIM düğmesi", `<button class="sw ${S.ayar.kolay ? "on" : ""}" onclick="event.stopPropagation();S.ayar.kolay?kolayKapat():kolayAc()"></button>`)}
       ${satir("text", "Büyük yazı", "Daha kolay okunur", `<button class="sw ${S.ayar.buyuk ? "on" : ""}" onclick="S.ayar.buyuk=!S.ayar.buyuk;kaydet();ciz();this.classList.toggle('on')"></button>`)}</div>
     <div class="card">${satir("share", "Arkadaşına öner", "MediTime'ı tanıtan sayfayı WhatsApp'tan ya da mesajla gönder", ic("chevR", 18), "tanitimPaylas()")}</div>
@@ -3906,6 +3914,8 @@ function karsilamaBitti() {
 
 // ---------- Başlangıç ----------
 const TABS = { bugun: ["home", "Ana Sayfa"], ilaclar: ["pill", "İlaçlar"], saglik: ["heart", "Sağlık"], rapor: ["chart", "Raporlar"], ayarlar: ["gear", "Ayarlar"] };
+// Otomatik temada saat 19.00 ve 06.00 geçişlerini kaçırma
+setInterval(() => { const t = temaSimdi(); if (document.documentElement.getAttribute("data-tema") !== t) ciz(); }, 60000);
 document.querySelectorAll(".tabbar .tb").forEach(b => {
   const [i, a] = TABS[b.dataset.t]; b.innerHTML = ic(i, 23) + a;
   b.onclick = () => { if (b.dataset.t === "ayarlar") return ayarlarAc(); ui.tab = b.dataset.t; if (b.dataset.t === "bugun") { ui.gun = bugun(); ui.anaGor = null; } ciz(); scrollTo({ top: 0, behavior: "smooth" }); };
