@@ -134,7 +134,7 @@ async function nobetciCek(anahtar, il, ilce) {
 
 export default async function handler(req, res) {
   const q = req.query || {};
-  const sinir = sinirKontrol(req, "eczane", 80, 12);
+  const sinir = await sinirKontrol(req, "eczane", 80, 12);
   if (sinir) return res.status(429).json({ hata: sinir });
   try {
     if (q.islem === "yakin" || q.islem === "ara") {

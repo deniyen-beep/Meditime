@@ -9,10 +9,12 @@
 // POST { islem: "senk", uid, token, ozet, aksam } → bu telefonun ilaç özetini gönder; aile durumunu al
 //                                                  (aksam: takip eden kişinin akşam özeti tercihi "her" | "kacinca" | "kapali")
 // POST { islem: "aldim", uid, token, gun, anahtarlar } → bildirimdeki "Aldım" düğmesi
+// POST { islem: "yeniKod", uid, token }        → (takip eden) süresi dolan davet kodunun yerine yenisini al (48 saat geçerli)
 // POST { islem: "ayril", uid, token }          → gruptan ayrıl, bu telefonun verilerini sil
 // POST { islem: "tasiKoy", id, veri }         → yeni adrese taşınma: şifreli yedeği 24 saat sakla (sunucu kodu ve içeriği bilmez)
 // POST { islem: "tasiAl", id }                → şifreli yedeği geri ver
 // GET  ?islem=anahtar                          → bildirim için genel anahtar
+// GET  ?islem=durum                            → son taramanın kaç dakika önce yapıldığı (izleme servisleri için; 15 dk'yı geçerse 503)
 // GET  ?islem=tara                             → (her 5 dakikada bir zamanlayıcı çağırır) saati gelen ve kaçırılan dozlar için bildirim,
 //                                                 akşamları da takip eden kişiye günlük özet gönderir
 import crypto from "node:crypto";
@@ -25,6 +27,18 @@ const kodUret = () => Array.from(crypto.randomBytes(6), b => HARF[b % HARF.lengt
 const idUret = () => crypto.randomBytes(9).toString("base64url");
 const temiz = (s, n = 40) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 const acikAnahtar = j => j && j.kty === "EC" && j.crv === "P-256" && typeof j.x === "string" && typeof j.y === "string" && j.x.length < 60 && j.y.length < 60 ? { kty: "EC", crv: "P-256", x: j.x, y: j.y } : null;
+const KOD_SURE = 48 * 3600;              // davet kodu 48 saat geçerli
+const ESKI_GUN = 120;                    // 120 gün hiç kullanılmayan kayıtlar silinir
+// Şifre/anahtar karşılaştırması (harcanan süreden ipucu vermeden)
+const esit = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
+const sonKullanim = u => Math.max(u.guncel || 0, u.katilma || 0, u.sonAldim || 0);
+async function kodVer(aid, aile) {
+  let kod; for (let i = 0; i < 5; i++) { kod = kodUret(); if (!(await oku("kod:" + kod))) break; }
+  if (aile.kod) await sil("kod:" + aile.kod);
+  await yaz("kod:" + kod, aid, KOD_SURE);
+  aile.kod = kod; aile.kodBitis = Date.now() + KOD_SURE * 1000;
+}
+const gecerliKod = aile => aile?.kod && (!aile.kodBitis || aile.kodBitis > Date.now()) ? aile.kod : null;
 const GUN_U = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
 
 async function vapid() {
@@ -34,7 +48,7 @@ async function vapid() {
 }
 async function giris(b) {
   const uid = temiz(b.uid, 20), u = uid && await oku("uye:" + uid);
-  if (!u || !b.token || u.token !== String(b.token)) return null;
+  if (!u || !b.token || !esit(u.token, b.token)) return null;
   return { uid, u };
 }
 
@@ -152,8 +166,20 @@ async function tara(site) {
   for (const aid of await kume("aileler")) {
     const aile = await oku("aile:" + aid);
     if (!aile) { await kumeCikar("aileler", aid); continue; }
-    const uyeler = {};
-    for (const uid of aile.uyeler || []) { const u = await oku("uye:" + uid); if (u) uyeler[uid] = u; }
+    // Eski davet kodlarına da süre ver (bu güncellemeden önce kurulan gruplar)
+    if (aile.kod && !aile.kodBitis) { aile.kodBitis = Date.now() + KOD_SURE * 1000; await yaz("kod:" + aile.kod, aid, KOD_SURE); await yaz("aile:" + aid, aile); }
+    // 120 gün hiç kullanılmayan kişileri sil
+    const uyeler = {}, kalan = [];
+    for (const uid of aile.uyeler || []) {
+      const u = await oku("uye:" + uid);
+      if (!u) continue;
+      if (Date.now() - sonKullanim(u) > ESKI_GUN * 864e5) { await sil("uye:" + uid); continue; }
+      uyeler[uid] = u; kalan.push(uid);
+    }
+    if (kalan.length !== (aile.uyeler || []).length) {
+      if (!kalan.length) { await sil("aile:" + aid); if (aile.kod) await sil("kod:" + aile.kod); await kumeCikar("aileler", aid); continue; }
+      aile.uyeler = kalan; await yaz("aile:" + aid, aile);
+    }
     for (const [uid, u] of Object.entries(uyeler)) {
       if (!u.ozet) continue;
       const z = yerelZaman(u.ozet.tz), once = (u.ozet.once || []).filter(n => n > 0 && n <= 240).sort((a, b) => a - b);
@@ -209,6 +235,7 @@ async function tara(site) {
       }
     }
   }
+  await yaz("sonTara", Date.now());
   return gonderilen;
 }
 
@@ -219,14 +246,22 @@ export default async function handler(req, res) {
   try {
     if (islem === "anahtar") return res.status(200).json({ anahtar: (await vapid()).publicKey });
 
+    if (islem === "durum") {
+      const son = await oku("sonTara"), dk = son ? Math.round((Date.now() - son) / 60000) : null;
+      return res.status(dk != null && dk <= 15 ? 200 : 503).json({ sonTara: son, dakikaOnce: dk });
+    }
     if (islem === "tara") {
+      // CRON_SECRET tanımlıysa tarama sadece şifreyle çalışır (?anahtar=... ya da "Authorization: Bearer ...")
+      const gizli = process.env.CRON_SECRET;
+      const gelen = b.anahtar || String(req.headers?.authorization || "").replace(/^Bearer\s+/i, "");
+      if (gizli && !esit(gelen, gizli)) return res.status(401).json({ hata: "Yetkisiz." });
       const site = `https://${req.headers?.host || "meditime.app"}`;
       return res.status(200).json({ tamam: true, gonderilen: await tara(site) });
     }
     if (req.method !== "POST") return res.status(405).json({ hata: "Sadece POST." });
 
     if (islem === "tasiKoy" || islem === "tasiAl") {
-      const sinir = sinirKontrol(req, "aile-" + islem, 30, 6);
+      const sinir = await sinirKontrol(req, "aile-" + islem, 30, 6);
       if (sinir) return res.status(429).json({ hata: sinir });
       const id = String(b.id || "");
       if (!/^[a-f0-9]{32}$/.test(id)) return res.status(400).json({ hata: "Kod okunamadı." });
@@ -241,7 +276,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ veri });
     }
     if (islem === "tek") {
-      const sinir = sinirKontrol(req, "aile-tek", 30, 5);
+      const sinir = await sinirKontrol(req, "aile-tek", 30, 5);
       if (sinir) return res.status(429).json({ hata: sinir });
       const aid = idUret(), uid = idUret(), token = crypto.randomBytes(18).toString("base64url");
       await yaz("uye:" + uid, { aid, ad: "", rol: "tek", token, gecikme: 30, katilma: Date.now() });
@@ -250,7 +285,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ uid, token, rol: "tek" });
     }
     if (islem === "kur" || islem === "katil") {
-      const sinir = sinirKontrol(req, "aile", 20, 5);
+      const sinir = await sinirKontrol(req, "aile", 20, 5);
       if (sinir) return res.status(429).json({ hata: sinir });
       if (b.onay !== true) return res.status(400).json({ hata: "Devam etmek için paylaşım onayı gerekli." });
       const ad = temiz(b.ad, 20), acik = acikAnahtar(b.acik);
@@ -259,15 +294,14 @@ export default async function handler(req, res) {
       let aid, aile;
       if (islem === "kur") {
         aid = idUret();
-        let kod; for (let i = 0; i < 5; i++) { kod = kodUret(); if (!(await oku("kod:" + kod))) break; }
-        aile = { kod, uyeler: [], t: Date.now(), takipciAcik: acik };
-        await yaz("kod:" + kod, aid);
+        aile = { uyeler: [], t: Date.now(), takipciAcik: acik };
+        await kodVer(aid, aile);
         await kumeEkle("aileler", aid);
       } else {
         const kod = temiz(b.kod, 10).toUpperCase().replace(/[^A-Z0-9]/g, "");
         aid = kod && await oku("kod:" + kod);
         aile = aid && await oku("aile:" + aid);
-        if (!aile) return res.status(404).json({ hata: "Bu davet kodu bulunamadı. Kodu kontrol et." });
+        if (!aile || aile.kod !== kod || (aile.kodBitis && aile.kodBitis < Date.now())) return res.status(404).json({ hata: "Bu davet kodu bulunamadı ya da süresi doldu. Seni davet eden kişiden yeni kod iste." });
         if ((aile.uyeler || []).length >= 12) return res.status(400).json({ hata: "Bu grup dolu." });
       }
       const uid = idUret(), token = crypto.randomBytes(18).toString("base64url");
@@ -275,7 +309,7 @@ export default async function handler(req, res) {
       await yaz("uye:" + uid, { aid, ad, rol, token, acik, gecikme: 30, katilma: Date.now(), onay: Date.now() });
       aile.uyeler = [...(aile.uyeler || []), uid];
       await yaz("aile:" + aid, aile);
-      return res.status(200).json({ uid, token, rol, kod: aile.kod, takipciAcik: aile.takipciAcik });
+      return res.status(200).json({ uid, token, rol, kod: rol === "takipci" ? aile.kod : undefined, kodBitis: rol === "takipci" ? aile.kodBitis : undefined, takipciAcik: aile.takipciAcik });
     }
 
     const g = await giris(b);
@@ -326,7 +360,8 @@ export default async function handler(req, res) {
           if (x) uyeler.push({ id, ...durumOzeti(x) });
         }
       }
-      return res.status(200).json({ rol: u.rol, kod: aile?.kod, uzak: u.uzak || {}, uyeler, uyeSayisi: (aile?.uyeler || []).length });
+      const tk = u.rol === "takipci";
+      return res.status(200).json({ rol: u.rol, kod: tk ? gecerliKod(aile) : undefined, kodBitis: tk ? (aile?.kodBitis || 0) : undefined, uzak: u.uzak || {}, uyeler, uyeSayisi: (aile?.uyeler || []).length });
     }
 
     if (islem === "aldim") {
@@ -336,8 +371,21 @@ export default async function handler(req, res) {
       for (const k of Object.keys(u.uzak)) if (k < gun.slice(0, 8)) delete u.uzak[k];
       u.uzak[gun] = u.uzak[gun] || {};
       for (const k of (Array.isArray(b.anahtarlar) ? b.anahtarlar : []).slice(0, 10)) u.uzak[gun][temiz(k, 40)] = { d: "ok", t: Date.now() };
+      u.sonAldim = Date.now();
       await yaz("uye:" + uid, u);
       return res.status(200).json({ tamam: true });
+    }
+
+    if (islem === "yeniKod") {
+      if (u.rol !== "takipci") return res.status(403).json({ hata: "Davet kodunu sadece grubu kuran kişi yenileyebilir." });
+      const sinir = await sinirKontrol(req, "aile-kod", 20, 3);
+      if (sinir) return res.status(429).json({ hata: sinir });
+      const aile = await oku("aile:" + u.aid);
+      if (!aile) return res.status(404).json({ hata: "Aile grubu bulunamadı.", cikis: true });
+      if ((aile.uyeler || []).length >= 12) return res.status(400).json({ hata: "Bu grup dolu." });
+      await kodVer(u.aid, aile);
+      await yaz("aile:" + u.aid, aile);
+      return res.status(200).json({ kod: aile.kod, kodBitis: aile.kodBitis });
     }
 
     if (islem === "ayril") {

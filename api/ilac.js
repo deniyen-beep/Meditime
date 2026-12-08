@@ -16,7 +16,7 @@ export default async function handler(req, res) {
 
   try {
     if (b.islem === "tara") {
-      const sinir = sinirKontrol(req, "ilac-tara", 20, 4);
+      const sinir = await sinirKontrol(req, "ilac-tara", 20, 4);
       if (sinir) return res.status(429).json({ hata: sinir });
       const m = String(b.resim || "").match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
       if (!m) return res.status(400).json({ hata: "Fotoğraf okunamadı, tekrar dene." });
@@ -45,7 +45,7 @@ Yazıyı okuyamıyorsan veya ilaç yoksa {"bulundu": false} döndür. Uydurma.`;
     if (b.islem === "bilgi") {
       const ad = temizMetin(b.ad, 60);
       if (!ad) return res.status(400).json({ hata: "İlaç adı eksik." });
-      const sinir = sinirKontrol(req, "ilac-bilgi", 30, 6);
+      const sinir = await sinirKontrol(req, "ilac-bilgi", 30, 6);
       if (sinir) return res.status(429).json({ hata: sinir });
 
       const prompt = `"${ad}" adlı ilaç (Türkiye'de satılan ilaçlar dahil) hakkında hastaya yönelik, sade ve sakin bir Türkçeyle GENEL bilgi ver.
@@ -72,7 +72,7 @@ SADECE şu JSON nesnesini döndür:
     if (b.islem === "etkilesim") {
       const ilaclar = [...new Set((Array.isArray(b.ilaclar) ? b.ilaclar : []).map(x => temizMetin(x, 60)).filter(Boolean))].slice(0, 15);
       if (ilaclar.length < 2) return res.status(400).json({ hata: "Kontrol için en az iki ilaç gerekli." });
-      const sinir = sinirKontrol(req, "ilac-etkilesim", 20, 5);
+      const sinir = await sinirKontrol(req, "ilac-etkilesim", 20, 5);
       if (sinir) return res.status(429).json({ hata: sinir });
 
       const prompt = `Bir hasta şu ilaçları birlikte kullanıyor (Türkiye'de satılan ticari adlar olabilir): ${ilaclar.map(x => `"${x}"`).join(", ")}.

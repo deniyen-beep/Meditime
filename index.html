@@ -1360,6 +1360,9 @@ function yukleVeri() {
 }
 let S = yukleVeri();
 if (!S.ayar.dil) S.ayar.dil = window.DIL || "tr";  // seçilen dil kayıtla birlikte saklansın
+if (!S.ayar.ilkKullanim) S.ayar.ilkKullanim = Date.now();  // yedek hatırlatması için
+// Tarayıcı yer açmak için bu sitenin verilerini kendiliğinden silmesin
+try { navigator.storage?.persist?.().catch(() => {}); } catch {}
 function kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch { toast("Telefonda yer kalmadı, kaydedilemedi"); } if (typeof aileSenkSonra === "function") aileSenkSonra(); }
 const gorunenAd = p => p.ad === "Ben" && S.ayar.isim ? S.ayar.isim : p.ad;
 const prof = (pid = S.aktif) => S.profiller.find(p => p.id === pid) || S.profiller[0];
@@ -1598,6 +1601,8 @@ function bugunCiz() {
   h += `<div style="height:.9rem"></div>`;
   if (izinDurumu() !== "granted" && !(izinDurumu() === "yok" && !iPhoneMu()))
     h += `<div class="notice n-warn" onclick="izinEkrani()"><div class="ni">${ic("bell", 20, 2)}</div><div class="nt"><b>${izinDurumu() === "denied" ? "Bildirimler kapalı" : "Bildirimlere izin ver"}</b><span>İlacının saatinde uyarı alabilmen için gerekli</span></div><button class="pill-btn">${izinDurumu() === "default" ? "İzin ver" : "Nasıl?"}</button></div>`;
+  if (yedekZamani())
+    h += `<div class="notice n-em"><div class="ni">${ic("down", 20, 2)}</div><div class="nt"><b>Yedek alma zamanı</b><span>Telefon değişirse ya da uygulama silinirse ilaçların kaybolmasın. Dosyayı iCloud Drive'a ya da e-postana kaydet. <a style="text-decoration:underline;font-weight:800" onclick="yedekSonra()">Sonra hatırlat</a></span></div><button class="pill-btn" onclick="yedekIndir()">Yedek al</button></div>`;
   for (const m of p.ilaclar.filter(aktifIlac)) {
     const kg = kalanGun(m);
     if (m.stok != null && (m.stok <= 0 || (kg != null && kg <= (m.uyariGun || 5))))
@@ -2844,7 +2849,7 @@ async function aileSenk() {
     for (const [gun, gv] of Object.entries(j.uzak || {})) for (const key of Object.keys(gv)) if (!(S.profiller[0].kayit[gun] || {})[key]) al(pid, key, gun, true);
     if (j.uyeler) j.uyeler = await aileCoz(j.uyeler);
     if (j.takipciAcik && !S.aile.hedef) S.aile.hedef = j.takipciAcik;
-    S.aileSon = { ...j, t: Date.now() }; S.aile.kod = j.kod || S.aile.kod;
+    S.aileSon = { ...j, t: Date.now() }; if ("kodBitis" in j) { S.aile.kod = j.kod || null; S.aile.kodBitis = j.kodBitis; } else S.aile.kod = j.kod || S.aile.kod;
     adlariYaz(j.uyeler);
     try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch {}
     if (ui.tab === "bugun" && !yigin.length) ciz();
@@ -2884,7 +2889,7 @@ function aileIcCiz() {
     el.innerHTML = `<p style="color:var(--ink2);margin-bottom:1rem">Annen, baban ya da sevdiklerin kendi telefonlarında MediTime kullanırken onların ilaçlarını buradan takip edebilirsin. Bir dozu kaçırırlarsa sana bildirim gelir.</p>
       <button class="opt" style="margin-bottom:.6rem" onclick="aileKurFormu()"><i></i><span><b>Aile grubu kur</b><span>Ben ailemi takip edeceğim. Bir davet kodu alırım ve onlara gönderirim.</span></span></button>
       <button class="opt" onclick="aileKatilFormu()"><i></i><span><b>Aileme katıl</b><span>Bana bir davet kodu gönderildi. İlaçlarımı ailem görsün.</span></span></button>
-      <div class="notice n-em" style="margin-top:1rem"><div class="ni">${ic("shield", 20, 2)}</div><div class="nt"><b>Gizlilik</b><span>İlaç adları telefonda şifrelenir; sunucu, uygulamayı yapanlar dahil kimse adları okuyamaz. Şifreyi açan anahtar sadece takip eden kişinin telefonunda durur. Gruptan ayrılınca sunucudaki bilgiler silinir.</span></div></div>`;
+      <div class="notice n-em" style="margin-top:1rem"><div class="ni">${ic("shield", 20, 2)}</div><div class="nt"><b>Gizlilik</b><span>İlaç adları telefonda şifrelenir; sunucu, uygulamayı yapanlar dahil kimse adları okuyamaz. Şifreyi açan anahtar sadece takip eden kişinin telefonunda durur. İlaç saatleri ve “Aldım” kayıtları bildirim gönderilebilsin diye şifresiz durur. Gruptan ayrılınca sunucudaki bilgiler silinir.</span></div></div>`;
     return;
   }
   const son = S.aileSon || {}, takipci = S.aile.rol === "takipci";
@@ -2892,8 +2897,12 @@ function aileIcCiz() {
   const davet = `Merhaba! İlaçlarını hatırlatan MediTime'ı kullanırsan ben de takip edebilirim, kaçırırsan bana haber gelir.\n1) Bu bağlantıyı aç: ${link}\n2) Ana ekrana ekle ve bildirimlere izin ver\n3) “Aileme katıl” de. Davet kodu: ${S.aile.kod}`;
   let h = "";
   if (takipci) {
-    h += `<div class="hk" style="margin-top:0;text-align:center"><div class="hint" style="margin:0">Davet kodun</div>
-      <div style="font-size:2.3rem;font-weight:900;letter-spacing:.18em;color:var(--blue);margin:.2rem 0 .6rem">${esc(S.aile.kod || "…")}</div>
+    if (!kodGecerli()) h += `<div class="hk" style="margin-top:0;text-align:center"><div class="hint" style="margin:0">Davet kodunun süresi doldu</div>
+      <p class="hint" style="margin:.4rem 0 .8rem">Güvenliğin için davet kodları 48 saat geçerli. Birini daha davet etmek istersen yeni kod al.</p>
+      <button class="btn" onclick="yeniKod()">Yeni davet kodu al</button></div>`;
+    else h += `<div class="hk" style="margin-top:0;text-align:center"><div class="hint" style="margin:0">Davet kodun</div>
+      <div style="font-size:2.3rem;font-weight:900;letter-spacing:.18em;color:var(--blue);margin:.2rem 0 .1rem">${esc(S.aile.kod || "…")}</div>
+      <div class="hint" style="margin:0 0 .6rem">${kodKalanYaz()}<button class="lnk" style="font:inherit;color:var(--blue);font-weight:800;background:none;border:0;padding:.2rem;text-decoration:underline" onclick="yeniKod()">Yeni kod al</button></div>
       <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(davet)}">WhatsApp'tan gönder</a><button class="btn soft" style="margin-top:.5rem;width:100%" onclick="navigator.clipboard?.writeText(${esc(JSON.stringify(davet))}).then(()=>toast('Davet mesajı kopyalandı'))">Davet mesajını kopyala</button>
       <p class="hint" style="margin-top:.7rem">Annene ve babana gönder; kendi telefonlarında “Aileme katıl” deyip bu kodu girsinler.</p></div>`;
     h += `<p class="hint" style="margin:.2rem 0 0">🔒 İlaç adlarını çözen anahtar sadece bu telefonda. Telefonu değiştirir ya da uygulamayı silersen grubu yeniden kurman gerekir.</p>`;
@@ -2994,6 +3003,22 @@ function tanitimPaylas() {
   if (navigator.share) navigator.share({ title: "MediTime", text: metin, url }).catch(() => {});
   else open("https://wa.me/?text=" + encodeURIComponent(metin + "\n" + url), "_blank", "noopener");
 }
+// Davet kodu 48 saat geçerli; süresi dolunca takip eden kişi yenisini alır
+function kodGecerli() { return !!S.aile?.kod && (!S.aile.kodBitis || S.aile.kodBitis > Date.now()); }
+function kodKalanYaz() {
+  if (!S.aile?.kodBitis) return "";
+  const dk = Math.max(1, Math.round((S.aile.kodBitis - Date.now()) / 60000));
+  return `<span>${dk >= 60 ? `${Math.floor(dk / 60)} saat daha geçerli` : `${dk} dakika daha geçerli`}</span> · `;
+}
+async function yeniKod() {
+  try {
+    const j = await aileApi({ islem: "yeniKod", uid: S.aile.uid, token: S.aile.token });
+    S.aile.kod = j.kod; S.aile.kodBitis = j.kodBitis;
+    if (S.aileSon) S.aileSon.kod = j.kod;
+    kaydet(); toast("Yeni davet kodu hazır");
+    if ($("aileIc")) aileIcCiz();
+  } catch (e) { toast(e.message || "Bağlanılamadı"); }
+}
 function aksamSec(v) {
   if (!S.aile) return;
   S.aile.aksam = v; kaydet(); aileIcCiz(); aileSenk();
@@ -3041,7 +3066,7 @@ async function aileBaslat(islem, veri) {
     if (S.aile?.rol === "tek") { try { await aileApi({ islem: "ayril", uid: S.aile.uid, token: S.aile.token }); } catch {} delete S.aile; }
     const { ozel, acik } = await anahtarUret();
     const j = await aileApi({ islem, ad, onay: true, acik, ...veri });
-    S.aile = { uid: j.uid, token: j.token, rol: j.rol, kod: j.kod, ozel, hedef: j.rol === "takip" ? j.takipciAcik : null };
+    S.aile = { uid: j.uid, token: j.token, rol: j.rol, kod: j.kod, kodBitis: j.kodBitis, ozel, hedef: j.rol === "takip" ? j.takipciAcik : null };
     if (!S.ayar.isim && islem === "kur") S.ayar.isim = ad;
     kaydet(); toast(islem === "kur" ? "Aile grubun hazır" : "Aile grubuna katıldın");
     if (izinDurumu() === "default") { try { await Notification.requestPermission(); } catch {} }
@@ -3215,7 +3240,7 @@ function ayarlarAc() {
   sheetAc(`<div class="sh-head"><h3>Ayarlar</h3><button class="closex" onclick="sheetKapat()">${ic("x", 18)}</button></div>
     <div class="card"><div class="lbl">Sen</div>
       ${satir("user", "Adın", esc(S.ayar.isim || "Belirtilmedi"), ic("chevR", 18), "isimDegis()")}
-      ${satir("users", "Ailem", aileVar() ? (S.aile.rol === "takipci" ? `Grup kuruldu · kod ${esc(S.aile.kod || "")}` : "Aile grubuna katıldın") : "Aileni takip et ya da aile grubuna katıl", ic("chevR", 18), "sheetKapat(true);ailemAc()")}
+      ${satir("users", "Ailem", aileVar() ? (S.aile.rol === "takipci" ? (kodGecerli() ? `Grup kuruldu · kod ${esc(S.aile.kod || "")}` : "Grup kuruldu") : "Aile grubuna katıldın") : "Aileni takip et ya da aile grubuna katıl", ic("chevR", 18), "sheetKapat(true);ailemAc()")}
       ${satir("phone", "WhatsApp ile haber", prof().aile?.tel ? `${esc(prof().aile.ad)} · ${prof().aile.gecikme} dk gecikince` : "Doz gecikince WhatsApp mesajı hazırla", ic("chevR", 18), "sheetKapat(true);aileFormu()")}
       ${satir("users", "Aile", `${S.profiller.length} kişi`, ic("chevR", 18), "sheetKapat(true);profilMenu()")}</div>
     <div class="card">${satir("plane", "Seyahat modu", seyahatOzet(), ic("chevR", 18), "sheetKapat(true);seyahatSor(true)")}</div>
@@ -3265,7 +3290,8 @@ function gizlilikAc() {
       ${madde("İlaçların, aldığın dozlar, ölçümlerin, randevuların, notların", "Bu telefonun içinde saklanır. Bir hesap yok; bizim sunucumuza kaydedilmez. Uygulamayı silersen bunlar da silinir, o yüzden ara sıra yedek indirmeni öneririz.")}</div>
     <div class="card"><div class="lbl">Sunucuya gidenler</div>
       ${madde(`Kapalıyken hatırlatma ${bulut ? "· şu an açık" : "· şu an kapalı"}`, "Uygulama kapalıyken bildirim gönderebilmek için sunucuda sadece ilaç <b>saatlerin</b>, hangi günlerde alınacağı, “Aldım” kayıtların ve saat dilimin durur. <b>İlaç adları gönderilmez.</b> Ayarlar'dan kapatınca sunucudaki kayıt silinir.")}
-      ${madde(`Aile grubu ${aile ? "· katıldın" : "· katılmadın"}`, "Gruba katılırsan, takip eden kişi ilaçlarını ve “Aldım” kayıtlarını görür. İlaç adları senin telefonunda <b>şifrelenir</b>; şifreyi sadece takip eden kişinin telefonu çözebilir. Sunucu ve uygulamayı yapanlar adları okuyamaz. Gruptan ayrılınca kayıtların silinir.")}
+      ${madde(`Aile grubu ${aile ? "· katıldın" : "· katılmadın"}`, "Gruba katılırsan, takip eden kişi ilaçlarını ve “Aldım” kayıtlarını görür. İlaç adları, güçleri ve miktarları senin telefonunda <b>şifrelenir</b>; şifreyi sadece takip eden kişinin telefonu çözebilir. Sunucu ve uygulamayı yapanlar bunları okuyamaz. Bildirim gönderilebilsin diye ilaç saatleri, “Aldım” kayıtları ve grupta görünen adın şifresiz durur. Davet kodları 48 saat geçerlidir. Gruptan ayrılınca kayıtların silinir.")}
+      ${madde("Ne zaman silinir?", "Sunucudaki kayıtların gruptan ayrılınca ya da “Kapalıyken hatırlatma”yı kapatınca hemen silinir. 120 gün hiç kullanılmayan kayıtlar da kendiliğinden silinir.")}
       ${madde("Karekod okuma", "Kod telefonunda okunur ve ilaç, Türkiye İlaç ve Tıbbi Cihaz Kurumu'nun (TİTCK) resmî ruhsatlı ilaç listesinden telefonunda bulunur. Okuttuğun kutunun kodu sunucuya gönderilmez.")}
       ${madde("Kutudan tanıma, ilaç bilgisi, etkileşim kontrolü", "Sadece sen bu düğmelere basınca, kutu fotoğrafı ya da ilaç adı cevap hazırlansın diye yapay zekâ servisine (Google Gemini) gönderilir. Bizim sunucumuzda saklanmaz.")}
       ${madde("Eczaneler", "Sadece sen istersen konumun ya da seçtiğin il/ilçe yakındaki eczaneleri bulmak için harita (OpenStreetMap) ve nöbetçi eczane servisine gönderilir. Saklanmaz.")}
@@ -3623,11 +3649,19 @@ async function tasiGetir(kod) {
     setTimeout(() => location.reload(), 900);
   } catch (e) { toast(e.message === "Failed to fetch" ? "İnternet bağlantısı yok gibi görünüyor" : e.message); }
 }
+// Ayda bir, kapatılabilir yedek hatırlatması (ilaç eklenmişse)
+function yedekZamani() {
+  const a = S.ayar, son = Math.max(a.sonYedek || 0, a.yedekSonra || 0, a.ilkKullanim || Date.now());
+  return S.profiller.some(p => p.ilaclar.length) && Date.now() - son > 30 * 864e5;
+}
+function yedekSonra() { S.ayar.yedekSonra = Date.now(); kaydet(); ciz(); }
 function yedekIndir() {
+  S.ayar.sonYedek = Date.now(); kaydet();
   const blob = new Blob([JSON.stringify({ uygulama: "ilac-saatim", surum: 2, veri: S }, null, 1)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `meditime-yedek-${bugun()}.json`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
   toast("Yedek indirildi");
+  if (ui.tab === "bugun" && !yigin.length) ciz();
 }
 $("yedekInp").onchange = function () {
   const f = this.files[0]; this.value = ""; if (!f) return;

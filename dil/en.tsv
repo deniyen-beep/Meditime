@@ -646,7 +646,7 @@ Ben ailemi takip edeceğim. Bir davet kodu alırım ve onlara gönderirim.	I'll 
 Aileme katıl	Join my family
 Bana bir davet kodu gönderildi. İlaçlarımı ailem görsün.	I received an invite code. Let my family see my medicines.
 Gizlilik	Privacy
-İlaç adları telefonda şifrelenir; sunucu, uygulamayı yapanlar dahil kimse adları okuyamaz. Şifreyi açan anahtar sadece takip eden kişinin telefonunda durur. Gruptan ayrılınca sunucudaki bilgiler silinir.	Medicine names are encrypted on the phone; no one, including the app makers, can read them on the server. The key stays only on the follower's phone. Leaving the group deletes the data on the server.
+İlaç adları telefonda şifrelenir; sunucu, uygulamayı yapanlar dahil kimse adları okuyamaz. Şifreyi açan anahtar sadece takip eden kişinin telefonunda durur. İlaç saatleri ve “Aldım” kayıtları bildirim gönderilebilsin diye şifresiz durur. Gruptan ayrılınca sunucudaki bilgiler silinir.	Medicine names are encrypted on the phone; no one, including the server and the app makers, can read them. The key that unlocks them is only on the follower's phone. Dose times and “Taken” records are stored unencrypted so notifications can be sent. Leaving the group deletes the information on the server.
 Merhaba! İlaçlarını hatırlatan MediTime'ı kullanırsan ben de takip edebilirim, kaçırırsan bana haber gelir. 1) Bu bağlantıyı aç: {} 2) Ana ekrana ekle ve bildirimlere izin ver 3) “Aileme katıl” de. Davet kodu: {}	Hi! If you use MediTime to remind you of your medicines, I can follow along and get a heads-up if you miss one. 1) Open this link: {} 2) Add it to your Home Screen and allow notifications 3) Tap “Join my family”. Invite code: {}
 Davet kodun	Your invite code
 WhatsApp'tan gönder	Send on WhatsApp
@@ -850,9 +850,9 @@ Ayarlar'dan kapatınca sunucudaki kayıt silinir.	Turning it off in Settings del
 · katıldın	· you joined
 · katılmadın	· you didn't join
 Aile grubu {}	Family group {}
-Gruba katılırsan, takip eden kişi ilaçlarını ve “Aldım” kayıtlarını görür. İlaç adları senin telefonunda	If you join a group, your follower sees your medicines and “Taken” records. Medicine names are
+Gruba katılırsan, takip eden kişi ilaçlarını ve “Aldım” kayıtlarını görür. İlaç adları, güçleri ve miktarları senin telefonunda	If you join a group, your follower sees your medicines and “Taken” records. Medicine names, strengths and amounts are
 şifrelenir	encrypted
-; şifreyi sadece takip eden kişinin telefonu çözebilir. Sunucu ve uygulamayı yapanlar adları okuyamaz. Gruptan ayrılınca kayıtların silinir.	on your phone; only the follower's phone can decrypt them. The server and app makers can't read the names. Leaving the group deletes your records.
+; şifreyi sadece takip eden kişinin telefonu çözebilir. Sunucu ve uygulamayı yapanlar bunları okuyamaz. Bildirim gönderilebilsin diye ilaç saatleri, “Aldım” kayıtları ve grupta görünen adın şifresiz durur. Davet kodları 48 saat geçerlidir. Gruptan ayrılınca kayıtların silinir.	; only the follower's phone can decrypt them. The server and app makers can't read them. Dose times, “Taken” records and your name in the group are stored unencrypted so notifications can be sent. Invite codes are valid for 48 hours. Leaving the group deletes your records.
 Karekod okuma	Barcode scanning
 Kod telefonunda okunur ve ilaç, Türkiye İlaç ve Tıbbi Cihaz Kurumu'nun (TİTCK) resmî ruhsatlı ilaç listesinden telefonunda bulunur. Okuttuğun kutunun kodu sunucuya gönderilmez.	The code is read on your phone and the medicine is looked up on your phone in the official licensed medicine list of the Turkish Medicines and Medical Devices Agency (TİTCK). The code you scan isn't sent to the server.
 Kutudan tanıma, ilaç bilgisi, etkileşim kontrolü	Box recognition, medicine info, interaction check
@@ -1001,3 +1001,22 @@ Ev saatine göre · {} {}	By home time · {} {}
 Buranın saatine göre · {}	By local time · {}
 Burası evden {}. Listedeki saatler {} saatidir.	Local time is {} home. Times in the list are {} time.
 Evden {} farklısın. İlaçların buradaki saatle çalar.	Local time is {} home. Your medicines ring by local time.
+# Güvenlik güncellemesi
+saatlerin	dose times
+Davet kodunun süresi doldu	Your invite code has expired
+Güvenliğin için davet kodları 48 saat geçerli. Birini daha davet etmek istersen yeni kod al.	For your safety, invite codes are valid for 48 hours. Get a new code if you want to invite someone else.
+Yeni davet kodu al	Get a new invite code
+Yeni kod al	Get a new code
+{} saat daha geçerli	Valid for {} more hours
+{} dakika daha geçerli	Valid for {} more minutes
+Yeni davet kodu hazır	New invite code ready
+Davet kodunu sadece grubu kuran kişi yenileyebilir.	Only the person who set up the group can renew the invite code.
+Aile grubu bulunamadı.	Family group not found.
+Bu davet kodu bulunamadı ya da süresi doldu. Seni davet eden kişiden yeni kod iste.	This invite code wasn't found or has expired. Ask the person who invited you for a new code.
+Yedek alma zamanı	Time to back up
+Telefon değişirse ya da uygulama silinirse ilaçların kaybolmasın. Dosyayı iCloud Drive'a ya da e-postana kaydet.	So you don't lose your medicines if you change phones or delete the app. Save the file to iCloud Drive or your email.
+Sonra hatırlat	Remind me later
+Yedek al	Back up
+Grup kuruldu	Group created
+Ne zaman silinir?	When is it deleted?
+Sunucudaki kayıtların gruptan ayrılınca ya da “Kapalıyken hatırlatma”yı kapatınca hemen silinir. 120 gün hiç kullanılmayan kayıtlar da kendiliğinden silinir.	Your records on the server are deleted right away when you leave the group or turn off “Reminders while closed”. Records unused for 120 days are also deleted automatically.

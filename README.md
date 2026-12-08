@@ -28,6 +28,13 @@
 ## Vercel ortam değişkenleri
 - `GEMINI_API_KEY` (Google AI Studio) · `COLLECTAPI_KEY` (nöbetçi eczane)
 - Upstash for Redis bağlanınca `KV_REST_API_URL` ve `KV_REST_API_TOKEN` kendiliğinden gelir (ön ek: `KV`)
+- `CRON_SECRET` (isteğe bağlı ama önerilir): tanımlıysa `/api/aile?islem=tara` sadece `&anahtar=ŞİFRE` ya da `Authorization: Bearer ŞİFRE` ile çalışır
+
+## İzleme ve güvenlik
+- `/api/aile?islem=durum`: son taramanın kaç dakika önce yapıldığını söyler; 15 dakikayı geçtiyse 503 döner (UptimeRobot gibi bir servis buna bakıp haber verebilir)
+- Davet kodları 48 saat geçerli; takip eden kişi Ailem ekranından yenisini alabilir
+- 120 gün hiç kullanılmayan sunucu kayıtları taramada kendiliğinden silinir
+- Kullanım sınırları Redis'te tutulur (IP adresi açık yazılmaz); güvenlik başlıkları `vercel.json` içinde
 
 ## Yerelde denemek
 `npm install` → `DEPO_BELLEK=1 npm run dev` → http://localhost:3000
