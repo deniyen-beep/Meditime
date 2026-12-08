@@ -33,6 +33,13 @@ export async function birKez(k, saniye) {
   if (!URL_) { bitti(k); if (bellek.has(k)) return false; bellek.set(k, "1"); sureler.set(k, Date.now() + saniye * 1000); return true; }
   return (await komut("SET", k, "1", "NX", "EX", saniye)) === "OK";
 }
+// Sayaç: her çağrıda 1 artar, ilk artışta süresi başlar (kullanım sınırları için)
+export async function say(k, saniye) {
+  if (!URL_) { bitti(k); const n = Number(bellek.get(k) || 0) + 1; bellek.set(k, String(n)); if (n === 1) sureler.set(k, Date.now() + saniye * 1000); return n; }
+  const n = await komut("INCR", k);
+  if (n === 1) await komut("EXPIRE", k, saniye);
+  return n;
+}
 export async function kumeEkle(k, v) { if (!URL_) { (kumeler.get(k) || kumeler.set(k, new Set()).get(k)).add(v); return; } return komut("SADD", k, v); }
 export async function kumeCikar(k, v) { if (!URL_) { kumeler.get(k)?.delete(v); return; } return komut("SREM", k, v); }
 export async function kume(k) { if (!URL_) return [...(kumeler.get(k) || [])]; return (await komut("SMEMBERS", k)) || []; }
