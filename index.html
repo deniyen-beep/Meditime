@@ -735,6 +735,12 @@ textarea.inp{border:1.5px solid var(--line)}
 .celebrate h3{font-family:Nunito;font-weight:900}
 .celebrate .eb{color:var(--blue);letter-spacing:0;text-transform:none;font-weight:800}
 
+.a2-ust{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+.fhead .a2-ust{padding-top:0}
+.a2-btn.a2-kisi-b{background:linear-gradient(145deg,#3B7BF0,#2560DC);color:#fff;font-size:1.05rem}
+.a2-btn.a2-kisi-b small{position:absolute;right:-3px;bottom:-3px;width:1.15rem;height:1.15rem;border-radius:50%;background:#F4C542;color:#3A2E00;font-size:.62rem;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+:root[data-tema="koyu"] .a2-btn:not(.a2-kisi-b){background:rgba(40,46,84,.85);color:#EEF0FA}
+:root[data-tema="koyu"] .fhead .a2-logo{color:#EEF0FA}
 /* Alt menü: beyaz, ortada yuvarlak logo düğmesi */
 .tabbar{background:var(--nav);border-top:0;border-radius:26px 26px 0 0;box-shadow:0 -6px 24px -10px rgba(40,50,110,.25);padding:.5rem max(.4rem,calc(50% - 290px)) calc(.55rem + env(safe-area-inset-bottom));grid-template-columns:1fr 1fr 5.4rem 1fr 1fr}
 .tabbar .tb{color:#A5ABD9;font-weight:700;font-size:.78rem;letter-spacing:0;text-transform:none;gap:.3rem}
@@ -1058,7 +1064,7 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 .ana-ust .fh-btn{background:rgba(255,255,255,.88);color:#1E2033;box-shadow:0 2px 10px rgba(30,40,90,.12)}
 /* ============ Ana ekran: manzaralı, ferah tasarım ============ */
 .ana2{position:relative;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#18214A;padding-bottom:1rem;-webkit-font-smoothing:antialiased}
-.ana2-bg{position:absolute;top:0;left:-1rem;right:-1rem;height:27rem;background:#EAF0FA center -3.4rem/100% auto no-repeat;z-index:0;
+.ana2-bg{position:absolute;top:calc(-1 * env(safe-area-inset-top));left:-1rem;right:-1rem;height:calc(27rem + env(safe-area-inset-top));background:#EAF0FA center calc(env(safe-area-inset-top) - 3.4rem)/100% auto no-repeat;z-index:0;
   -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
 .ana2-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,248,253,.72) 0%,rgba(246,248,253,.35) 34%,rgba(246,248,253,0) 56%)}
 .ana2.koyu .ana2-bg::after{background:linear-gradient(90deg,rgba(14,18,48,.5) 0%,rgba(14,18,48,.2) 40%,rgba(14,18,48,0) 62%)}
@@ -1122,6 +1128,7 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 :root[data-tema="koyu"] .a2-sira{background:rgba(26,31,58,.82);border-color:rgba(120,140,220,.35)}
 :root[data-tema="koyu"] .a2-st small,:root[data-tema="koyu"] .a2-st>span{color:#C3C8E4}
 :root[data-tema="koyu"] .a2-st b em{color:#A7AECF}
+:root[data-tema="koyu"] .a2-st>span.gec{color:#FF8A8A}
 :root[data-tema="koyu"] .a2-ik{background:linear-gradient(145deg,#2A3266,#222A57)}
 :root[data-tema="koyu"] .a2-kutu button,:root[data-tema="koyu"] .a2-aile{background:#1B2040;border-color:#2A3052}
 :root[data-tema="koyu"] .a2-kutu span,:root[data-tema="koyu"] .a2-kutu b small,:root[data-tema="koyu"] .a2-ab button,:root[data-tema="koyu"] .a2-bos div span{color:#AEB4D3}
@@ -1135,6 +1142,17 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 :root[data-tema="koyu"] .ana2:not(.koyu) .ana2-bg::after{background:linear-gradient(90deg,rgba(14,18,48,.55),rgba(14,18,48,.2) 45%,transparent 70%)}
 :root[data-tema="koyu"] .ana2 .a2-logo,:root[data-tema="koyu"] .ana2 .a2-selam h1{color:#fff}
 :root[data-tema="koyu"] .ana2 .a2-selam p{color:rgba(255,255,255,.85)}
+/* Alt menü: beyaz, düz, beş eşit sekme */
+.tabbar{grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px 24px 0 0;box-shadow:0 -8px 26px -14px rgba(30,45,110,.3);padding:.55rem max(.4rem,calc(50% - 290px)) calc(.5rem + env(safe-area-inset-bottom))}
+.tabbar .tb{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;font-size:.72rem;font-weight:500;color:#5D6584;gap:.28rem;padding:.3rem 0}
+.tabbar .tb .i{stroke-width:1.8}
+.tabbar .tb.on{color:#2F64E0;font-weight:600}
+.tabbar .tb.on .i{fill:#2F64E0;fill-opacity:.18;stroke-width:2.1}
+:root[data-tema="koyu"] .tabbar{background:rgba(22,26,52,.96)}
+:root[data-tema="koyu"] .tabbar .tb{color:#9DA3C7}
+:root[data-tema="koyu"] .tabbar .tb.on{color:#8FB0FF}
+:root[data-tema="koyu"] .tabbar .tb.on .i{fill:#8FB0FF}
+.btn.ilac-ekle{width:100%;margin:0 0 .9rem}
 /* Alt görünüm başlığı (günün dozları, uyarılar) */
 .alt-bas{display:flex;align-items:center;gap:.8rem;padding:calc(1rem + env(safe-area-inset-top)) 0 1.2rem}
 .alt-bas>button{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink);flex:0 0 auto}
@@ -1149,9 +1167,9 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 <nav class="tabbar" id="tabbar">
   <button class="tb on" data-t="bugun"></button>
   <button class="tb" data-t="ilaclar"></button>
-  <button class="fab" onclick="ekleMenu()" aria-label="Ekle"></button>
   <button class="tb" data-t="saglik"></button>
   <button class="tb" data-t="rapor"></button>
+  <button class="tb" data-t="ayarlar"></button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -1189,6 +1207,7 @@ const IK = {
   sunset: P("M12 9V2M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M16 5l-4 4-4-4M16 18a4 4 0 0 0-8 0"),
   moon: P("M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"),
   activity: P("M22 12h-4l-3 9L9 3l-3 9H2"),
+  gear: C(12, 12, 3) + P("M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"),
   sliders: P("M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"),
   trash: P("M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"),
   edit: P("M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"),
@@ -1615,10 +1634,7 @@ function ciz() {
 function ustBolum(baslik, alt, uzun) {
   const p = prof(), izin = izinDurumu() === "granted";
   return `<div class="fhead ${uzun ? "" : "kisa"}">
-    <div class="fh-ust"><div class="fh-logo"><img src="/icon-192.png" alt="">MediTime</div>
-      <button class="fh-btn" onclick="ayarlarAc()" aria-label="Ayarlar">${ic("sliders", 20, 2)}</button>
-      <button class="fh-btn" onclick="${izin ? "izinTest()" : "izinEkrani()"}" aria-label="Bildirimler">${ic("bell", 20, 2)}${izin ? "" : `<span class="nok"></span>`}</button>
-      <button class="fh-av" onclick="profilMenu()" aria-label="Kişi değiştir">${esc(basHarf(gorunenAd(p)))}${S.profiller.length > 1 ? `<small>${S.profiller.length}</small>` : ""}</button></div>
+    ${ustSatir(p)}
     <div class="fh-alt"><p>${alt}</p><h1>${baslik}</h1></div></div>`;
 }
 const VAKIT = { sabah: ["v-sabah", "#E0A800"], ogle: ["v-ogle", "#F26A3D"], aksam: ["v-aksam", "#7B61E8"], gece: ["v-gece", "#3A4AA6"] };
@@ -1668,13 +1684,21 @@ const A2IK = {
   kalp: `<svg viewBox="0 0 28 28"><path d="M14 24s-9.5-5.6-9.5-12.2A5.3 5.3 0 0 1 14 8.6a5.3 5.3 0 0 1 9.5 3.2C23.5 18.4 14 24 14 24z" fill="#F0525B"/><path d="M8.2 11.4a2.6 2.6 0 0 1 2.2-2.2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".75"/></svg>`,
   qr: `<svg class="qr" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><g fill="none" stroke-width="2.6"><rect x="7" y="7" width="10" height="10" rx="2.5" stroke="#1E9E63"/><rect x="23" y="7" width="10" height="10" rx="2.5" stroke="#2BB673"/><rect x="7" y="23" width="10" height="10" rx="2.5" stroke="#2BB673"/></g><g fill="#1E9E63"><rect x="10.5" y="10.5" width="3" height="3" rx=".8"/><rect x="26.5" y="10.5" width="3" height="3" rx=".8"/><rect x="10.5" y="26.5" width="3" height="3" rx=".8"/><rect x="23" y="23" width="4" height="4" rx="1"/><rect x="29" y="23" width="4" height="4" rx="1" fill="#62CF98"/><rect x="23" y="29" width="4" height="4" rx="1" fill="#62CF98"/><rect x="29" y="29" width="4" height="4" rx="1"/></g></svg>`
 };
+// Her ekranda aynı üst satır: logo, zil (uyarılar), aile, kişi
+function ustSatir(p, ul) {
+  ul = ul || uyarilar(p);
+  return `<div class="a2-ust"><div class="a2-logo"><img src="/icon-192.png" alt="">MediTime</div>
+      <button class="a2-btn" onclick="zilAc()" aria-label="Bildirimler">${ic("bell", 21, 1.9)}${ul.length ? `<span class="nok"></span>` : ""}</button>
+      <button class="a2-btn" onclick="ailemAc()" aria-label="Aile">${ic("users", 21, 1.9)}</button>
+      <button class="a2-btn a2-kisi-b" onclick="profilMenu()" aria-label="Kişi değiştir">${esc(basHarf(gorunenAd(p)))}${S.profiller.length > 1 ? `<small>${S.profiller.length}</small>` : ""}</button></div>`;
+}
+function zilAc() {
+  if (uyarilar(prof()).length) { ui.tab = "bugun"; anaGor("uyari"); return; }
+  izinDurumu() === "granted" ? izinTest() : izinEkrani();
+}
 function anaUst(p, ul) {
   const ad = gorunenAd(p) !== "Ben" ? gorunenAd(p) : "";
-  const zil = ul.length ? "anaGor('uyari')" : izinDurumu() === "granted" ? "izinTest()" : "izinEkrani()";
-  return `<div class="a2-ust"><div class="a2-logo"><img src="/icon-192.png" alt="">MediTime</div>
-      <button class="a2-btn" onclick="${zil}" aria-label="Bildirimler">${ic("bell", 21, 1.9)}${ul.length ? `<span class="nok"></span>` : ""}</button>
-      <button class="a2-btn" onclick="ailemAc()" aria-label="Aile">${ic("users", 21, 1.9)}</button>
-      ${S.profiller.length > 1 ? `<button class="a2-btn" onclick="profilMenu()" aria-label="Kişi değiştir">${esc(basHarf(gorunenAd(p)))}</button>` : ""}</div>
+  return ustSatir(p, ul) + `
     <div class="a2-selam"><h1>${selam()}${ad ? `, ${esc(ad)}` : ""}!</h1><p>Sağlığın için buradayız ❤️</p></div>`;
 }
 // Sıradaki ilaç ve Aldım düğmesi
@@ -1682,7 +1706,7 @@ function siraKart(bds) {
   const sira = bds.find(d => ["now", "late", "wait"].includes(durum(d)));
   if (sira) {
     const m = sira.m, fk = dk(sira.saat) - simdiDk();
-    const et = fk > 30 ? "Sıradaki ilacın:" : fk > -30 ? "Şimdi alman gereken ilaç:" : "Geciken ilacın:";
+    const et = fk > 30 ? "Sıradaki ilacın:" : fk > -30 ? "Şimdi alınacak ilaç:" : "Geciken ilacın:";
     const ne = fk > 30 ? `${sira.saat} · ${sureYaz(fk)} sonra` : sira.saat;
     return `<div class="a2-sira" onclick="dozAc('${sira.pid}','${sira.key}','${sira.gun}')"><div class="a2-ik">${hap(m.form, m.renk1, m.renk2, 42)}</div>
       <div class="a2-st"><small>${et}</small><b>${esc(m.ad)}${m.guc ? ` <em>${esc(m.guc)}</em>` : ""}</b><span class="${fk <= -30 ? "gec" : ""}">${ic("clock", 18, 2)}<span>${ne}</span></span></div>
@@ -2000,6 +2024,7 @@ function ilaclarCiz() {
   let h = ustBolum("İlaçlarım", `${p.ilaclar.filter(aktifIlac).length} ilaç kullanılıyor`);
   const seg = [["aktif", "Kullanılan"], ["gerekirse", "Gerektiğinde"], ["bitti", "Biten"]];
   if (p.ilaclar.filter(aktifIlac).length >= 2) h += `<div class="notice n-em" onclick="etkilesimKontrol()" style="border-top:0"><div class="ni">${ic("shield", 18, 1.4)}</div><div class="nt"><b>İlaç etkileşimi kontrolü</b><span>${p.etkilesim ? (riskli(p.etkilesim.sonuc) ? "Dikkat edilmesi gereken etkileşim var" : "Son kontrolde önemli etkileşim bulunmadı") : "İlaçlarının birlikte kullanımını kontrol et"}</span></div><button class="pill-btn">Kontrol et</button></div>`;
+  h += `<button class="btn soft ilac-ekle" onclick="ekleMenu()">${ic("plus", 20, 2.4)} Ekle</button>`;
   h += `<div class="seg">${seg.map(([k, a]) => `<button class="${ui.ilacSeg === k ? "on" : ""}" onclick="ui.ilacSeg='${k}';ciz()">${a}</button>`).join("")}</div>`;
   const liste = p.ilaclar.filter(m => ui.ilacSeg === "bitti" ? !aktifIlac(m) : aktifIlac(m) && (ui.ilacSeg === "gerekirse" ? m.plan === "gerekirse" : m.plan !== "gerekirse"));
   if (!liste.length) {
@@ -3880,12 +3905,11 @@ function karsilamaBitti() {
 }
 
 // ---------- Başlangıç ----------
-const TABS = { bugun: ["home", "Ana Sayfa"], ilaclar: ["pill", "İlaçlar"], saglik: ["heart", "Sağlık"], rapor: ["chart", "Raporlar"] };
+const TABS = { bugun: ["home", "Ana Sayfa"], ilaclar: ["pill", "İlaçlar"], saglik: ["heart", "Sağlık"], rapor: ["chart", "Raporlar"], ayarlar: ["gear", "Ayarlar"] };
 document.querySelectorAll(".tabbar .tb").forEach(b => {
   const [i, a] = TABS[b.dataset.t]; b.innerHTML = ic(i, 23) + a;
-  b.onclick = () => { ui.tab = b.dataset.t; if (b.dataset.t === "bugun") { ui.gun = bugun(); ui.anaGor = null; } ciz(); scrollTo({ top: 0, behavior: "smooth" }); };
+  b.onclick = () => { if (b.dataset.t === "ayarlar") return ayarlarAc(); ui.tab = b.dataset.t; if (b.dataset.t === "bugun") { ui.gun = bugun(); ui.anaGor = null; } ciz(); scrollTo({ top: 0, behavior: "smooth" }); };
 });
-document.querySelector(".fab").innerHTML = ic("plus", 28, 2.6);
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
