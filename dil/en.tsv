@@ -1043,3 +1043,31 @@ Bugün ilaç yok.	No medicines today.
 Detayları gör →	See details →
 Ana Sayfa	Home
 Raporlar	Reports
+# Sade ana ekran
+Sıradaki ilaç	Next medicine
+Alma zamanı	Time to take
+{} · şimdi	{} · now
+{} · {} sonra	{} · in {}
+{} · {} gecikti	{} · {} late
+Saati gelince sana hatırlatacağım	I'll remind you when it's time
+Bugünlük hepsi tamam	All done for today
+Bugünkü dozunu aldın.	You took today's dose.
+{} dozun hepsini aldın.	You took all {} doses.
+Bugün için planlı bir dozun bulunmuyor.	No doses scheduled for today.
+ve {} konu daha	and {} more
+Dikkat edilecekler	Needs attention
+{} konu	{} items
+Tüm dozlar	All doses
+doz alındı	doses taken
+Kilo	Weight
+İlacını kaçırırsan onlara haber gitsin	They'll be notified if you miss a dose
+İlacını kaçırırsan onlara haber gider	If you miss a dose, they get notified
+Ailen katılınca ilaçlarını burada görürsün	You'll see their medicines here once they join
+{} kişi doz kaçırdı	{} people missed a dose
+Bugün {}/{} ilaç alındı	{}/{} medicines taken today
+Bugün planlı ilaç yok	No medicines scheduled today
+Ailen · {} kişi	Your family · {} people
+Bugünkü dozlar	Today's doses
+Senin de kullandığın bir ilaç varsa ekle; saati gelince sana haber verelim.	If you take a medicine too, add it and we'll remind you on time.
+Telefon değişirse ilaçların kaybolmasın	Don't lose your medicines if you change phones
+Seyahat	Travel
