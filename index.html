@@ -22,7 +22,7 @@ if (DIL === "en") document.write('<script src="/dil/en.js"><\/script>');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============ MediTime · "Atelier" — beyaz, editoryal, lüks ============ */
 :root{
@@ -1056,74 +1056,91 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 .ana-ust.koyu-gok::before{background:linear-gradient(90deg,rgba(10,14,40,.55),rgba(10,14,40,.2) 50%,transparent 75%)}
 .ana-ust .fh-logo{color:inherit;font-size:1.45rem}
 .ana-ust .fh-btn{background:rgba(255,255,255,.88);color:#1E2033;box-shadow:0 2px 10px rgba(30,40,90,.12)}
-.ana-ust h1{font-weight:800;font-size:clamp(1.8rem,8vw,2.2rem);line-height:1.08;margin-top:.2rem;letter-spacing:-.02em;max-width:86%;overflow-wrap:anywhere}
-.ana-ust .tarih{margin-top:1.6rem;font-size:.92rem;font-weight:700;opacity:.7;letter-spacing:.01em}
-.ana-ust{padding-bottom:3.6rem}
-.ana-ust:not(.koyu-gok) svg.mz{opacity:.72}
-/* Sıradaki ilaç */
-.sk2{position:relative;z-index:2;margin:-2.4rem 0 1.5rem;padding:1.2rem 1.2rem 1.15rem;border-radius:28px;background:var(--card);box-shadow:0 1px 2px rgba(20,30,80,.05),0 22px 44px -26px rgba(30,45,120,.45)}
-.sk2-ust{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
-.sk2-et{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.sk2-saat{display:flex;align-items:center;gap:.3rem;font-size:.85rem;font-weight:800;color:var(--ink2);background:var(--bg);padding:.3rem .6rem;border-radius:99px;white-space:nowrap}
-.sk2-saat.gec{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
-.sk2-saat.simdi{color:#2F5BD3;background:#2F5BD31a}
-.sk2-orta{display:flex;align-items:center;gap:1rem;margin:1rem 0 1.15rem}
-.sk2-hap{width:4rem;height:4rem;border-radius:22px;background:var(--bg);display:grid;place-items:center;flex:0 0 auto}
-.sk2-orta>div:last-child{min-width:0}
-:root[data-tema="koyu"] .sk2-hap,:root[data-tema="koyu"] .sk2-saat{background:var(--line2)}
-.sk2-orta b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.55rem;font-weight:800;line-height:1.15;letter-spacing:-.015em;color:var(--ink);overflow-wrap:anywhere}
-.sk2-orta span{display:block;font-size:.98rem;font-weight:600;color:var(--ink2);margin-top:.25rem}
-.sk2-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:1.05rem;border-radius:18px;background:#2F5BD3;color:#fff;font-size:1.15rem;font-weight:800;box-shadow:0 12px 24px -14px rgba(47,91,211,.9)}
-.sk2-btn:active{transform:scale(.98)}
-.sk2-not{font-size:.92rem;font-weight:600;color:var(--muted);text-align:center;padding:.2rem 0 .1rem}
-.sk2.tamam .sk2-orta{margin:0}
-.sk2.tamam .sk2-hap{background:var(--ok-soft);color:var(--ok)}
-/* Tek satırlık uyarı */
-.dk{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;padding:.8rem 1rem;margin:-.5rem 0 1.5rem;border-radius:18px;background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
-.dk .dk-i{width:2.3rem;height:2.3rem;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;background:var(--em-soft);color:var(--em)}
-.dk.uyari .dk-i{background:#F6A6231f;color:#C27A12}
-.dk .dk-t{flex:1;min-width:0}
-.dk b{display:block;font-size:.95rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dk .dk-t span{display:block;font-size:.82rem;font-weight:600;color:var(--muted)}
-.dk>.i{color:var(--muted)}
-/* Bugün özeti */
-.gk{padding:1.1rem 1.2rem 1.2rem;border-radius:28px;background:var(--card);box-shadow:var(--shadow);margin-bottom:1.5rem}
-.gk-bas{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1rem}
-.gk-bas b{font-size:1.2rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
-.gk-bas button{display:flex;align-items:center;gap:.1rem;font-size:.9rem;font-weight:700;color:var(--em)}
-.gk-ic{display:flex;align-items:center}
-.gk-ic>button{text-align:left;min-width:0}
-.gk-uyum{display:flex;align-items:center;gap:.75rem;flex:0 0 auto;padding-right:1rem}
-.gk-halka{position:relative;width:3.9rem;height:3.9rem;flex:0 0 auto}
-.gk-halka svg{width:100%;height:100%;transform:rotate(-90deg)}
-.gk-halka b{position:absolute;inset:0;display:grid;place-items:center;font-size:1rem;font-weight:800;color:var(--ink)}
-.gk-uyum>span{max-width:4.2rem;font-size:.85rem;font-weight:700;color:var(--ink2);line-height:1.25}
-.gk-ayr{width:1px;align-self:stretch;background:var(--line);margin:0 1rem 0 0}
-.gk-m{flex:1 1 0;padding:0 .2rem}
-.gk-m+.gk-m{margin-left:.9rem}
-.gk-m span{display:block;font-size:.8rem;font-weight:700;color:var(--muted)}
-.gk-m b{display:block;font-size:1.3rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;margin-top:.1rem}
-.gk-m small{display:block;font-size:.78rem;font-weight:700;color:var(--muted)}
-.gk-m small.ekle{color:var(--em)}
-/* Aile satırı */
-.ar{display:flex;align-items:center;gap:.9rem;width:100%;text-align:left;padding:1rem 1.1rem;border-radius:24px;background:var(--card);box-shadow:var(--shadow);margin-bottom:1.5rem;color:var(--ink)}
-.ar-av{display:flex;flex:0 0 auto}
-.ar-av>span{width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem;box-shadow:0 0 0 3px var(--card);position:relative}
-.ar-av>span+span{margin-left:-.45rem}
-.ar-av>span i{position:absolute;right:-.1rem;top:-.1rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--card)}
-.ar-av .bos{background:var(--em-soft);color:var(--em)}
-.ar-t{flex:1;min-width:0}
-.ar-t b{display:block;font-size:1.05rem;font-weight:800}
-.ar-t span{display:block;font-size:.88rem;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ar-t span.kotu{color:var(--bad)}
-.ar>.i{color:var(--muted)}
+/* ============ Ana ekran: manzaralı, ferah tasarım ============ */
+.ana2{position:relative;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#18214A;padding-bottom:1rem;-webkit-font-smoothing:antialiased}
+.ana2-bg{position:absolute;top:0;left:-1rem;right:-1rem;height:27rem;background:#EAF0FA center -3.4rem/100% auto no-repeat;z-index:0;
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.ana2-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,248,253,.72) 0%,rgba(246,248,253,.35) 34%,rgba(246,248,253,0) 56%)}
+.ana2.koyu .ana2-bg::after{background:linear-gradient(90deg,rgba(14,18,48,.5) 0%,rgba(14,18,48,.2) 40%,rgba(14,18,48,0) 62%)}
+.ana2>*:not(.ana2-bg){position:relative;z-index:1}
+.a2-ust{display:flex;align-items:center;gap:.55rem;padding-top:calc(.9rem + env(safe-area-inset-top))}
+.a2-logo{display:flex;align-items:center;gap:.55rem;flex:1;min-width:0;font-size:1.6rem;font-weight:700;letter-spacing:-.02em;color:#1A2A63}
+.a2-logo img{width:2.5rem;height:2.5rem;border-radius:.75rem;box-shadow:0 4px 12px -4px rgba(20,30,80,.35)}
+.a2-btn{width:2.9rem;height:2.9rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.82);color:#1A2A63;box-shadow:0 4px 14px -6px rgba(25,40,100,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);position:relative;flex:0 0 auto;font-weight:700}
+.a2-btn .nok{position:absolute;top:.55rem;right:.6rem;width:.55rem;height:.55rem;border-radius:50%;background:#EF4444;box-shadow:0 0 0 2px #fff}
+.a2-selam{margin-top:2.4rem}
+.a2-selam h1{font-size:clamp(1.75rem,7.6vw,2.05rem);font-weight:700;letter-spacing:-.025em;line-height:1.12;max-width:78%;overflow-wrap:anywhere}
+.a2-selam p{margin-top:.35rem;font-size:1.02rem;font-weight:500;color:#4A5374}
+.ana2.koyu .a2-logo,.ana2.koyu .a2-selam h1{color:#fff}
+.ana2.koyu .a2-selam p{color:rgba(255,255,255,.85)}
+.a2-sira{display:flex;align-items:center;gap:.9rem;margin-top:2.6rem;padding:1rem .95rem 1rem 1rem;border-radius:22px;background:rgba(255,255,255,.8);border:1px solid rgba(140,175,240,.55);
+  box-shadow:0 18px 40px -22px rgba(30,60,150,.55);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.a2-ik{width:3.9rem;height:3.9rem;border-radius:50%;background:linear-gradient(145deg,#EEF3FE,#DCE6FB);display:grid;place-items:center;flex:0 0 auto;position:relative}
+.a2-st{flex:1;min-width:0}
+.a2-st small{display:block;font-size:.86rem;font-weight:500;color:#3E4768}
+.a2-st b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.32rem;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin-top:.1rem;overflow-wrap:anywhere}
+.a2-st b em{font-style:normal;font-size:.92rem;font-weight:500;color:#5A6385}
+.a2-st>span{display:flex;align-items:center;gap:.35rem;margin-top:.3rem;font-size:.98rem;font-weight:500;color:#2A3358}
+.a2-st>span.gec{color:#D93636}
+.a2-al{display:flex;align-items:center;gap:.35rem;flex:0 0 auto;padding:.8rem .95rem;border-radius:15px;background:linear-gradient(180deg,#3B7BF0,#2560DC);color:#fff;font-size:1.02rem;font-weight:600;box-shadow:0 10px 22px -10px rgba(37,96,220,.9)}
+.a2-al:active{transform:scale(.97)}
+.a2-sira.tamam .a2-ik{background:linear-gradient(145deg,#E8F7EF,#D3EFDF);color:#22985A}
+.a2-kutu{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1rem}
+.a2-kutu button{text-align:left;padding:.85rem .7rem .8rem;border-radius:18px;background:rgba(255,255,255,.92);border:1px solid #E9EDF5;box-shadow:0 6px 18px -14px rgba(30,45,110,.45);min-width:0}
+.a2-kutu svg{display:block;width:1.75rem;height:1.75rem;margin-bottom:.6rem}
+.a2-kutu b{display:block;font-size:1.18rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a2-kutu b small{font-size:.78rem;font-weight:500;margin-left:.12rem;color:#4A5374}
+.a2-kutu span{display:block;font-size:.8rem;font-weight:500;color:#4A5374;line-height:1.25;margin-top:.15rem}
+.a2-kk{display:flex;align-items:center;gap:.9rem;width:100%;text-align:left;margin-top:1rem;padding:.85rem 1rem;border-radius:18px;background:linear-gradient(90deg,#E3F6EC,#F1FAF5);border:1px solid #CFEBDC;color:#1D3A2E}
+.a2-kk svg.qr{width:2.6rem;height:2.6rem;flex:0 0 auto}
+.a2-kk b{flex:1;font-size:1rem;font-weight:500;line-height:1.35}
+.a2-kk>.i{color:#2A3F35}
+.a2-aile{margin-top:1rem;padding:1rem;border-radius:20px;background:rgba(255,255,255,.94);border:1px solid #E9EDF5;box-shadow:0 6px 18px -14px rgba(30,45,110,.45)}
+.a2-ab{display:flex;align-items:center;gap:.5rem;color:#3B6FE0}
+.a2-ab b{flex:1;font-size:1.05rem;font-weight:600;color:#18214A}
+.a2-ab button{display:flex;align-items:center;gap:.1rem;font-size:.86rem;font-weight:500;color:#4A5374}
+.a2-ai{display:flex;align-items:center;gap:.6rem;margin-top:.85rem}
+.a2-kisi{display:flex;gap:.2rem;flex:0 0 auto}
+.a2-kisi button{display:flex;flex-direction:column;align-items:center;gap:.35rem;width:3.35rem;min-width:0}
+.a2-av{width:3.05rem;height:3.05rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.2rem;font-weight:600;position:relative;box-shadow:0 0 0 2.5px #fff,0 6px 14px -6px rgba(20,30,80,.5)}
+.a2-av i{position:absolute;right:-.12rem;bottom:-.12rem;width:1.15rem;height:1.15rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.62rem;font-style:normal;font-weight:800;box-shadow:0 0 0 2px #fff}
+.a2-kisi button>span:last-child{font-size:.8rem;font-weight:500;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a2-oz{flex:1 1 0;min-width:0;text-align:left;padding:.75rem .8rem;border-radius:16px;background:linear-gradient(160deg,#FFF4E6,#FDEBDD);color:#3A2E22}
+.a2-oz b{display:flex;align-items:center;gap:.35rem;font-size:.92rem;font-weight:600}
+.a2-oz b .i{color:#F2A02C}
+.a2-oz span{display:block;font-size:.82rem;font-weight:500;margin-top:.3rem;line-height:1.3}
+.a2-oz em{display:block;font-style:normal;font-size:.8rem;font-weight:600;color:#2F64E0;margin-top:.35rem;text-align:right}
+.a2-bos{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;margin-top:.8rem}
+.a2-bos .bi{width:2.9rem;height:2.9rem;border-radius:50%;background:#E8EEFC;color:#3B6FE0;display:grid;place-items:center;flex:0 0 auto}
+.a2-bos div{flex:1;min-width:0}
+.a2-bos div b{display:block;font-size:1rem;font-weight:600}
+.a2-bos div span{display:block;font-size:.88rem;font-weight:500;color:#4A5374}
+.a2-not{margin-top:1rem}
+.ana2 .empty{margin-top:2.6rem;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* koyu tema */
+:root[data-tema="koyu"] .ana2{color:#EEF0FA}
+:root[data-tema="koyu"] .a2-sira{background:rgba(26,31,58,.82);border-color:rgba(120,140,220,.35)}
+:root[data-tema="koyu"] .a2-st small,:root[data-tema="koyu"] .a2-st>span{color:#C3C8E4}
+:root[data-tema="koyu"] .a2-st b em{color:#A7AECF}
+:root[data-tema="koyu"] .a2-ik{background:linear-gradient(145deg,#2A3266,#222A57)}
+:root[data-tema="koyu"] .a2-kutu button,:root[data-tema="koyu"] .a2-aile{background:#1B2040;border-color:#2A3052}
+:root[data-tema="koyu"] .a2-kutu span,:root[data-tema="koyu"] .a2-kutu b small,:root[data-tema="koyu"] .a2-ab button,:root[data-tema="koyu"] .a2-bos div span{color:#AEB4D3}
+:root[data-tema="koyu"] .a2-ab b{color:#EEF0FA}
+:root[data-tema="koyu"] .a2-kk{background:linear-gradient(90deg,#15342A,#1A2C30);border-color:#22493B;color:#D4EEDF}
+:root[data-tema="koyu"] .a2-kk>.i{color:#D4EEDF}
+:root[data-tema="koyu"] .a2-oz{background:linear-gradient(160deg,#35291C,#2D2420);color:#F3E2CC}
+:root[data-tema="koyu"] .a2-av,:root[data-tema="koyu"] .a2-av i{box-shadow:0 0 0 2.5px #1B2040}
+:root[data-tema="koyu"] .ana2 .empty{background:rgba(27,32,64,.9)}
+:root[data-tema="koyu"] .ana2-bg{background-color:#141936}
+:root[data-tema="koyu"] .ana2:not(.koyu) .ana2-bg::after{background:linear-gradient(90deg,rgba(14,18,48,.55),rgba(14,18,48,.2) 45%,transparent 70%)}
+:root[data-tema="koyu"] .ana2 .a2-logo,:root[data-tema="koyu"] .ana2 .a2-selam h1{color:#fff}
+:root[data-tema="koyu"] .ana2 .a2-selam p{color:rgba(255,255,255,.85)}
 /* Alt görünüm başlığı (günün dozları, uyarılar) */
 .alt-bas{display:flex;align-items:center;gap:.8rem;padding:calc(1rem + env(safe-area-inset-top)) 0 1.2rem}
 .alt-bas>button{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink);flex:0 0 auto}
 .alt-bas b{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
 .alt-bas span{display:block;font-size:.9rem;font-weight:600;color:var(--muted)}
-.ana-bos{margin-top:.4rem}
-@media (max-width:370px){.gk-ic{flex-wrap:wrap;row-gap:1rem}.gk-ayr{display:none}.gk-uyum{flex-basis:100%}}
+@media (max-width:370px){.a2-kutu{grid-template-columns:repeat(2,1fr)}.a2-ai{flex-direction:column;align-items:stretch}.a2-al{padding:.75rem .8rem}}
 </style>
 </head>
 <body>
@@ -1641,58 +1658,80 @@ function haftalikKutu(p) {
 
 
 // ---------- Yeni ana ekran parçaları ----------
-// Günün saatine göre çizilmiş manzara (fotoğraf değil: hızlı açılır, yazı okunur)
-function manzara() {
-  const h = simdiT().getHours();
-  const v = h >= 5 && h < 11 ? "sabah" : h >= 11 && h < 17 ? "gun" : h >= 17 && h < 21 ? "aksam" : "gece";
-  const R = {
-    sabah: { g1: "#C9DCF6", g2: "#FDE3C2", gun: "#FFD27A", gx: 300, gy: 118, t1: "#A9BEE0", t2: "#7F98C8", s1: "#C7D8F0", s2: "#E9F0FA" },
-    gun:   { g1: "#A9D0F5", g2: "#EAF5FD", gun: "#FFE9A8", gx: 320, gy: 52, t1: "#9DBBDF", t2: "#6F93C4", s1: "#BFD8F2", s2: "#E3EFFB" },
-    aksam: { g1: "#5F6FC9", g2: "#F7B58C", gun: "#FFB067", gx: 290, gy: 128, t1: "#5464AE", t2: "#3A4787", s1: "#8D98D6", s2: "#C9B3D6" },
-    gece:  { g1: "#141B45", g2: "#34408A", gun: "#F4F1DE", gx: 300, gy: 96, t1: "#1D2557", t2: "#121839", s1: "#28336F", s2: "#1A2252" }
-  }[v];
-  const yildiz = v === "gece" ? [[40, 30], [90, 60], [150, 22], [210, 48], [250, 18], [360, 30], [130, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#fff" opacity=".8"/>`).join("") : "";
-  return { koyu: v === "aksam" || v === "gece", svg: `<svg class="mz" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="mzG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${R.g1}"/><stop offset=".72" stop-color="${R.g2}"/></linearGradient>
-      <radialGradient id="mzS"><stop offset="0" stop-color="${R.gun}" stop-opacity=".9"/><stop offset="1" stop-color="${R.gun}" stop-opacity="0"/></radialGradient>
-      <linearGradient id="mzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${R.s1}"/><stop offset="1" stop-color="${R.s2}"/></linearGradient></defs>
-    <rect width="400" height="240" fill="url(#mzG)"/>${yildiz}
-    <circle cx="${R.gx}" cy="${R.gy}" r="70" fill="url(#mzS)"/><circle cx="${R.gx}" cy="${R.gy}" r="${v === "gece" ? 16 : 24}" fill="${R.gun}"/>
-    <path d="M0 150L40 128L70 140L120 108L160 132L200 118L245 92L290 124L330 104L370 120L400 110V172H0Z" fill="${R.t1}" opacity=".6"/>
-    <path d="M150 172C190 150 230 140 270 132C310 124 350 128 400 120V174H150Z" fill="${R.t2}" opacity=".95"/>
-    <path d="M0 172C30 162 60 160 100 166C120 169 135 171 150 172Z" fill="${R.t2}" opacity=".7"/>
-    <rect y="171" width="400" height="70" fill="url(#mzD)"/>
-    <path d="M150 172C200 182 260 186 330 180C360 178 385 176 400 175V172Z" fill="${R.t2}" opacity=".25"/>
-  </svg>` };
+// Günün saatine göre manzara (resimler img/ klasöründe; tarayıcıda çizilip kaydedildi)
+function vakitAdi() { const h = simdiT().getHours(); return h >= 5 && h < 11 ? "sabah" : h >= 11 && h < 17 ? "gun" : h >= 17 && h < 20 ? "aksam" : "gece"; }
+// Renkli küçük simgeler (ana ekran kutuları)
+const A2IK = {
+  takvim: `<svg viewBox="0 0 28 28"><rect x="3.5" y="5" width="21" height="19" rx="4.5" fill="#EAF1FF" stroke="#3B6FE0" stroke-width="1.8"/><path d="M3.5 10.5h21" stroke="#3B6FE0" stroke-width="1.8"/><path d="M9 3v4M19 3v4" stroke="#3B6FE0" stroke-width="1.8" stroke-linecap="round"/><g fill="#3B6FE0"><circle cx="9" cy="15" r="1.3"/><circle cx="14" cy="15" r="1.3"/><circle cx="19" cy="15" r="1.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="14" cy="19.5" r="1.3"/></g></svg>`,
+  damla: `<svg viewBox="0 0 28 28"><path d="M10 4c3.6 4.4 6 7.6 6 10.6a6 6 0 0 1-12 0C4 11.6 6.4 8.4 10 4z" fill="#F0525B"/><path d="M20 9c2.4 2.9 4 5 4 7a4 4 0 0 1-8 0c0-2 1.6-4.1 4-7z" fill="#F7898E"/><path d="M7.2 15.2a3 3 0 0 0 2.3 2.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".8"/></svg>`,
+  terazi: `<svg viewBox="0 0 28 28"><rect x="3.5" y="3.5" width="21" height="21" rx="5.5" fill="#3B7BF0"/><path d="M8.5 11.5a7 7 0 0 1 11 0l-3.2 2.3a3 3 0 0 0-4.6 0z" fill="#fff"/><path d="M14 12.6l1.4-2.3" stroke="#3B7BF0" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+  kalp: `<svg viewBox="0 0 28 28"><path d="M14 24s-9.5-5.6-9.5-12.2A5.3 5.3 0 0 1 14 8.6a5.3 5.3 0 0 1 9.5 3.2C23.5 18.4 14 24 14 24z" fill="#F0525B"/><path d="M8.2 11.4a2.6 2.6 0 0 1 2.2-2.2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".75"/></svg>`,
+  qr: `<svg class="qr" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><g fill="none" stroke-width="2.6"><rect x="7" y="7" width="10" height="10" rx="2.5" stroke="#1E9E63"/><rect x="23" y="7" width="10" height="10" rx="2.5" stroke="#2BB673"/><rect x="7" y="23" width="10" height="10" rx="2.5" stroke="#2BB673"/></g><g fill="#1E9E63"><rect x="10.5" y="10.5" width="3" height="3" rx=".8"/><rect x="26.5" y="10.5" width="3" height="3" rx=".8"/><rect x="10.5" y="26.5" width="3" height="3" rx=".8"/><rect x="23" y="23" width="4" height="4" rx="1"/><rect x="29" y="23" width="4" height="4" rx="1" fill="#62CF98"/><rect x="23" y="29" width="4" height="4" rx="1" fill="#62CF98"/><rect x="29" y="29" width="4" height="4" rx="1"/></g></svg>`
+};
+function anaUst(p, ul) {
+  const ad = gorunenAd(p) !== "Ben" ? gorunenAd(p) : "";
+  const zil = ul.length ? "anaGor('uyari')" : izinDurumu() === "granted" ? "izinTest()" : "izinEkrani()";
+  return `<div class="a2-ust"><div class="a2-logo"><img src="/icon-192.png" alt="">MediTime</div>
+      <button class="a2-btn" onclick="${zil}" aria-label="Bildirimler">${ic("bell", 21, 1.9)}${ul.length ? `<span class="nok"></span>` : ""}</button>
+      <button class="a2-btn" onclick="ailemAc()" aria-label="Aile">${ic("users", 21, 1.9)}</button>
+      ${S.profiller.length > 1 ? `<button class="a2-btn" onclick="profilMenu()" aria-label="Kişi değiştir">${esc(basHarf(gorunenAd(p)))}</button>` : ""}</div>
+    <div class="a2-selam"><h1>${selam()}${ad ? `, ${esc(ad)}` : ""}!</h1><p>Sağlığın için buradayız ❤️</p></div>`;
 }
-function anaUst(p) {
-  const d0 = simdiT(), ad = gorunenAd(p) !== "Ben" ? gorunenAd(p) : "", izin = izinDurumu() === "granted", m = manzara();
-  return `<div class="ana-ust ${m.koyu ? "koyu-gok" : ""}">${m.svg}
-    <div class="fh-ust"><div class="fh-logo"><img src="/icon-192.png" alt="">MediTime</div>
-      <button class="fh-btn" onclick="ayarlarAc()" aria-label="Ayarlar">${ic("sliders", 20, 2)}</button>
-      <button class="fh-btn" onclick="${izin ? "izinTest()" : "izinEkrani()"}" aria-label="Bildirimler">${ic("bell", 20, 2)}${izin ? "" : `<span class="nok"></span>`}</button>
-      <button class="fh-av" onclick="profilMenu()" aria-label="Kişi değiştir">${esc(basHarf(gorunenAd(p)))}${S.profiller.length > 1 ? `<small>${S.profiller.length}</small>` : ""}</button></div>
-    <div class="tarih">${GUN_U[d0.getDay()]}, ${d0.getDate()} ${AY[d0.getMonth()]}</div>
-    <h1>${selam()}${ad ? `, ${esc(ad)}` : ""}</h1>
-  </div>`;
-}
-// Sıradaki ilaç: ekranın tek odağı
+// Sıradaki ilaç ve Aldım düğmesi
 function siraKart(bds) {
   const sira = bds.find(d => ["now", "late", "wait"].includes(durum(d)));
   if (sira) {
     const m = sira.m, fk = dk(sira.saat) - simdiDk();
-    const et = fk > 0 ? "Sıradaki ilaç" : fk > -30 ? "Alma zamanı" : "Gecikti";
-    const ne = fk > 0 ? `${sira.saat} · ${sureYaz(fk)} sonra` : fk > -30 ? `${sira.saat} · şimdi` : `${sira.saat} · ${sureYaz(-fk)} gecikti`;
-    const alt = [m.guc, miktarYaz(m), m.nasil && m.nasil !== NASIL[0] ? m.nasil : ""].filter(Boolean).map(esc).join(" · ");
-    return `<div class="sk2" onclick="dozAc('${sira.pid}','${sira.key}','${sira.gun}')">
-      <div class="sk2-ust"><span class="sk2-et">${et}</span><span class="sk2-saat ${fk <= -30 ? "gec" : fk <= 0 ? "simdi" : ""}">${ic("clock", 15, 2.4)}<span>${ne}</span></span></div>
-      <div class="sk2-orta"><div class="sk2-hap">${hap(m.form, m.renk1, m.renk2, 44)}</div><div><b>${esc(m.ad)}</b><span>${alt}</span></div></div>
-      ${fk <= 60 ? `<button class="sk2-btn" onclick="event.stopPropagation();al('${sira.pid}','${sira.key}','${sira.gun}');ciz()">${ic("check", 22, 3)}Aldım</button>` : `<p class="sk2-not">Saati gelince sana hatırlatacağım</p>`}</div>`;
+    const et = fk > 30 ? "Sıradaki ilacın:" : fk > -30 ? "Şimdi alman gereken ilaç:" : "Geciken ilacın:";
+    const ne = fk > 30 ? `${sira.saat} · ${sureYaz(fk)} sonra` : sira.saat;
+    return `<div class="a2-sira" onclick="dozAc('${sira.pid}','${sira.key}','${sira.gun}')"><div class="a2-ik">${hap(m.form, m.renk1, m.renk2, 42)}</div>
+      <div class="a2-st"><small>${et}</small><b>${esc(m.ad)}${m.guc ? ` <em>${esc(m.guc)}</em>` : ""}</b><span class="${fk <= -30 ? "gec" : ""}">${ic("clock", 18, 2)}<span>${ne}</span></span></div>
+      ${fk <= 60 ? `<button class="a2-al" onclick="event.stopPropagation();al('${sira.pid}','${sira.key}','${sira.gun}');ciz()">${ic("check", 19, 2.6)}Aldım</button>` : ""}</div>`;
   }
   const tamam = bds.length > 0;
-  return `<div class="sk2 tamam"><div class="sk2-orta"><div class="sk2-hap">${ic(tamam ? "check" : "cal", 28, 2.6)}</div><div><b>${tamam ? "Bugünlük hepsi tamam" : "Bugün ilaç yok"}</b><span>${tamam ? (bds.length === 1 ? "Bugünkü dozunu aldın." : `${bds.length} dozun hepsini aldın.`) : "Bugün için planlı bir dozun bulunmuyor."}</span></div></div></div>`;
+  return `<div class="a2-sira tamam" onclick="anaGor('gun')"><div class="a2-ik">${ic(tamam ? "check" : "cal", 30, 2.4)}</div><div class="a2-st"><small>${tamam ? "Bugünlük hepsi tamam" : "Bugün"}</small><b>${tamam ? (bds.length === 1 ? "Dozunu aldın" : `${bds.length} dozun hepsini aldın`) : "Bugün ilaç yok"}</b></div></div>`;
 }
-// Uyarılar: ana ekranda tek satır, hepsi ayrı görünümde
+// Dört kutu: bugünkü ilaç, tansiyon, kilo, bugünkü uyum (ölçüm yoksa uydurma değer yok)
+function ozetKutular(p, bds) {
+  const son = k => p.olcumler.filter(x => x.tur === k).sort((a, b) => b.t - a.t)[0];
+  const ta = son("tansiyon"), ki = son("kilo");
+  const gelen = bds.filter(d => durum(d) !== "wait"), ok = gelen.filter(d => durum(d) === "ok").length;
+  const uyum = gelen.length ? Math.round(ok / gelen.length * 100) : null;
+  const k = (ikon, deger, et, f) => `<button onclick="${f}">${A2IK[ikon]}<b>${deger}</b><span>${et}</span></button>`;
+  return `<div class="a2-kutu">
+    ${k("takvim", `${bds.length}`, "Bugünkü ilaç", "anaGor('gun')")}
+    ${k("damla", ta ? `${sayiYaz(ta.d1)}<small>/${sayiYaz(ta.d2)}</small>` : "—", "Tansiyon", ta ? "ui.tab='saglik';ciz();scrollTo(0,0)" : "olcumFormu('tansiyon')")}
+    ${k("terazi", ki ? `${sayiYaz(ki.d1)}<small>kg</small>` : "—", "Kilon", ki ? "ui.tab='saglik';ciz();scrollTo(0,0)" : "olcumFormu('kilo')")}
+    ${k("kalp", uyum == null ? "—" : `%${uyum}`, "Bugünkü uyum", "ui.tab='rapor';ciz();scrollTo(0,0)")}
+  </div>`;
+}
+function karekodSerit() {
+  return `<button class="a2-kk" onclick="ilacFormu(null,'karekod')">${A2IK.qr}<b>İlaç eklemek için<br>karekod okut</b>${ic("chevR", 22, 2)}</button>`;
+}
+// Aile takibi: kişiler, durumları ve günün özeti
+function aileKart() {
+  const bas = sag => `<div class="a2-ab">${ic("users", 22, 2)}<b>Aile Takibi</b>${sag || ""}</div>`;
+  const bos = (ikon, b, sp) => `<div class="a2-aile">${bas()}<button class="a2-bos" onclick="ailemAc()"><span class="bi">${ic(ikon, 21, 2.2)}</span><div><b>${b}</b><span>${sp}</span></div>${ic("chevR", 20, 2)}</button></div>`;
+  if (!S.aile || S.aile.rol === "tek") return bos("users", "Aileni ekle", "İlacını kaçırırsan onlara haber gitsin");
+  if (S.aile.rol !== "takipci") return bos("check", "Ailen seni takip ediyor", "İlacını kaçırırsan onlara haber gider");
+  const l = S.aileSon?.uyeler || [];
+  if (!l.length) return bos("share", "Davet kodunu gönder", "Ailen katılınca ilaçlarını burada görürsün");
+  const RENK = ["linear-gradient(145deg,#6D8CF5,#3F5FD8)", "linear-gradient(145deg,#4CC38A,#23935D)", "linear-gradient(145deg,#F4A85B,#D97B2B)", "linear-gradient(145deg,#A58BF5,#7357DA)"];
+  let top = 0, ok = 0; const kacan = [];
+  for (const x of l) { const li = x.liste || []; top += li.length; ok += li.filter(d => d.durum === "alindi").length; const k = li.filter(d => d.durum === "kacirildi").length; if (k) kacan.push([x.ad, k]); }
+  const kisiler = l.slice(0, 3).map((x, i) => {
+    const li = x.liste || [], a = li.filter(d => d.durum === "alindi").length, k = li.some(d => d.durum === "kacirildi");
+    const nok = k ? `<i style="background:#EF4444">!</i>` : li.length && a === li.length ? `<i style="background:#22B566">✓</i>` : li.length ? `<i style="background:#3B7BF0"></i>` : "";
+    return `<button onclick="aileUyeDetay('${x.id}')"><span class="a2-av" style="background:${RENK[i % RENK.length]}">${esc(basHarf(x.ad))}${nok}</span><span>${esc(x.ad)}</span></button>`;
+  }).join("");
+  const sa = simdiT().getHours(), aksam = sa >= 17;
+  return `<div class="a2-aile">${bas(`<button onclick="ailemAc()">${l.length} aile üyesi${ic("chevR", 16, 2)}</button>`)}
+    <div class="a2-ai"><div class="a2-kisi">${kisiler}</div>
+      <button class="a2-oz" onclick="ailemAc()"><b>${ic(aksam ? "moon" : "sun", 18, 2.2)}${aksam ? "Akşam özeti" : sa < 12 ? "Sabah özeti" : "Gün özeti"}</b>
+        <span>${top ? `${ok}/${top} ilaç alındı.` : "Bugün planlı ilaç yok."}</span>${kacan.length ? `<span style="color:#D93636">${kacan.length === 1 ? `${esc(kacan[0][0])} ${kacan[0][1]} dozu almadı` : `${kacan.length} kişi doz kaçırdı`}</span>` : ""}
+        <em>Detayları gör →</em></button></div></div>`;
+}
+// Uyarılar: zil düğmesinde toplanır, ayrı görünümde listelenir
 function uyarilar(p) {
   const l = [], ekle = (uyari, ikon, b, sp, html, f) => l.push({ uyari, ikon, b, sp, html, f });
   const iz = izinDurumu();
@@ -1725,38 +1764,6 @@ function uyarilar(p) {
     ekle(false, "down", "Yedek alma zamanı", "Telefon değişirse ilaçların kaybolmasın", `<div class="notice n-em"><div class="ni">${ic("down", 20, 2)}</div><div class="nt"><b>Yedek alma zamanı</b><span>Telefon değişirse ya da uygulama silinirse ilaçların kaybolmasın. Dosyayı iCloud Drive'a ya da e-postana kaydet. <a style="text-decoration:underline;font-weight:800" onclick="yedekSonra()">Sonra hatırlat</a></span></div><button class="pill-btn" onclick="yedekIndir()">Yedek al</button></div>`);
   return l;
 }
-function uyariSerit(l) {
-  if (!l.length) return "";
-  const u = l[0], f = l.length === 1 && u.f ? u.f : "anaGor('uyari')";
-  return `<button class="dk ${u.uyari ? "uyari" : ""}" onclick="${f}"><span class="dk-i">${ic(u.ikon, 19, 2.2)}</span><span class="dk-t"><b>${u.b}</b><span>${l.length > 1 ? `ve ${l.length - 1} konu daha` : u.sp}</span></span>${ic("chevR", 18, 2.4)}</button>`;
-}
-// Günlük sağlık özeti: alınan dozlar, tansiyon, kilo (veri yoksa uydurma değer yok)
-function gunKart(p, bds) {
-  const son = k => p.olcumler.filter(x => x.tur === k).sort((a, b) => b.t - a.t)[0];
-  const ta = son("tansiyon"), ki = son("kilo");
-  const ok = bds.filter(d => durum(d) === "ok").length, top = bds.length, oran = top ? ok / top : 0;
-  const C = 2 * Math.PI * 26;
-  const halka = `<div class="gk-halka"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="30" cy="30" r="26" fill="none" stroke="${top && ok === top ? "var(--ok)" : "#2F5BD3"}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C * oran).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${ok}/${top}</b></div>`;
-  const olc = (et, v, birim, tur) => `<button class="gk-m" onclick="${v ? "ui.tab='saglik';ciz();scrollTo(0,0)" : `olcumFormu('${tur}')`}"><span>${et}</span><b>${v || "—"}</b><small class="${v ? "" : "ekle"}">${v ? birim : "Ekle"}</small></button>`;
-  return `<div class="gk"><div class="gk-bas"><b>Bugün</b><button onclick="anaGor('gun')">Tüm dozlar${ic("chevR", 16, 2.4)}</button></div>
-    <div class="gk-ic"><button class="gk-uyum" onclick="anaGor('gun')">${halka}<span>doz alındı</span></button><div class="gk-ayr"></div>
-      ${olc(EN ? "BP" : "Tansiyon", ta ? `${sayiYaz(ta.d1)}/${sayiYaz(ta.d2)}` : "", "mmHg", "tansiyon")}${olc("Kilo", ki ? sayiYaz(ki.d1) : "", "kg", "kilo")}</div></div>`;
-}
-// Aile takibi: tek satırlık kısa erişim
-function aileSatir() {
-  const satir = (av, b, sp, kotu) => `<button class="ar" onclick="ailemAc()"><span class="ar-av">${av}</span><span class="ar-t"><b>${b}</b><span class="${kotu ? "kotu" : ""}">${sp}</span></span>${ic("chevR", 20, 2.4)}</button>`;
-  const bos = i => `<span class="bos">${ic(i, 20, 2.2)}</span>`;
-  if (!S.aile || S.aile.rol === "tek") return satir(bos("users"), "Aileni ekle", "İlacını kaçırırsan onlara haber gitsin");
-  if (S.aile.rol !== "takipci") return satir(bos("check"), "Ailen seni takip ediyor", "İlacını kaçırırsan onlara haber gider");
-  const l = S.aileSon?.uyeler || [];
-  if (!l.length) return satir(bos("share"), "Davet kodunu gönder", "Ailen katılınca ilaçlarını burada görürsün");
-  const RENK = ["#3A49A4", "#2E8B57", "#C27A12", "#7B61E8", "#D64550"];
-  let top = 0, ok = 0; const kacan = [];
-  for (const x of l) { const li = x.liste || []; top += li.length; ok += li.filter(d => d.durum === "alindi").length; const k = li.filter(d => d.durum === "kacirildi").length; if (k) kacan.push([x.ad, k]); }
-  const av = l.slice(0, 3).map((x, i) => `<span style="background:${RENK[i % RENK.length]}">${esc(basHarf(x.ad))}${(x.liste || []).some(d => d.durum === "kacirildi") ? "<i></i>" : ""}</span>`).join("");
-  const sp = kacan.length ? (kacan.length === 1 ? `${esc(kacan[0][0])} ${kacan[0][1]} dozu almadı` : `${kacan.length} kişi doz kaçırdı`) : top ? `Bugün ${ok}/${top} ilaç alındı` : "Bugün planlı ilaç yok";
-  return satir(av, l.length === 1 ? esc(l[0].ad) : `Ailen · ${l.length} kişi`, sp, kacan.length);
-}
 function anaGor(v) { ui.anaGor = v; if (v !== "gun") ui.gun = bugun(); ciz(); scrollTo(0, 0); }
 function altBas(b, sp) {
   return `<div class="alt-bas"><button onclick="anaGor(null)" aria-label="Geri">${ic("chevL", 20, 2.4)}</button><div><b>${b}</b>${sp ? `<span>${sp}</span>` : ""}</div></div>`;
@@ -1769,22 +1776,19 @@ function bugunCiz() {
   const ul = uyarilar(p);
   if (ui.anaGor === "uyari" && ul.length) return altBas("Dikkat edilecekler", `${ul.length} konu`) + ul.map(u => u.html).join("");
   ui.anaGor = null;
-  const bds = dozlar(p.id, t, false);
-  let h = anaUst(p);
-  if (p.ilaclar.length) h += siraKart(bds); else h = h.replace('class="ana-ust', 'class="ana-ust az');
-  if (ESKI_ADRES && YENI_ADRES) h += S.tasindi
+  const bds = dozlar(p.id, t, false), v = vakitAdi();
+  let h = `<div class="ana2 ${v === "aksam" || v === "gece" ? "koyu" : ""}"><div class="ana2-bg" style="background-image:url(/img/mz-${v}.webp)"></div>` + anaUst(p, ul);
+  if (ESKI_ADRES && YENI_ADRES) h += `<div class="a2-not">` + (S.tasindi
     ? `<div class="notice n-em" onclick="tasiKodGoster('${esc(S.tasiKod || "")}')"><div class="ni">${ic("check", 20, 2)}</div><div class="nt"><b>Bilgilerin yeni MediTime'a hazır</b><span>Yeni MediTime'ı kullan; bu uygulama artık bildirim göndermez. Kodu tekrar görmek için dokun.</span></div></div>`
-    : `<div class="notice n-em" onclick="tasiBaslat()"><div class="ni">${ic("share", 20, 2)}</div><div class="nt"><b>MediTime yeni adresine taşındı</b><span>Bilgilerini tek dokunuşla yeni MediTime'a aktar. İlaçların, kayıtların ve ailen gelir.</span></div><button class="pill-btn">Taşı</button></div>`;
-  h += uyariSerit(ul);
+    : `<div class="notice n-em" onclick="tasiBaslat()"><div class="ni">${ic("share", 20, 2)}</div><div class="nt"><b>MediTime yeni adresine taşındı</b><span>Bilgilerini tek dokunuşla yeni MediTime'a aktar. İlaçların, kayıtların ve ailen gelir.</span></div><button class="pill-btn">Taşı</button></div>`) + `</div>`;
   if (!p.ilaclar.length) {
     const takipci = S.aile?.rol === "takipci";
-    return h + (takipci ? aileSatir() : "") + `<div class="empty ana-bos"><div class="art">${hap("kapsul", "#F2C14E", "#FFFFFF", 64)}${hap("tablet", "#F4F1EA", null, 54)}</div><h3>${takipci ? "Kendi ilaçların" : "İlk ilacını ekleyelim"}</h3>
+    return h + `<div class="empty"><div class="art">${hap("kapsul", "#F2C14E", "#FFFFFF", 64)}${hap("tablet", "#F4F1EA", null, 54)}</div><h3>${takipci ? "Kendi ilaçların" : "İlk ilacını ekleyelim"}</h3>
       <p>${takipci ? "Senin de kullandığın bir ilaç varsa ekle; saati gelince sana haber verelim." : "İlacının adını ve saatini gir; saati gelince sana haber verelim."}</p>
-      <div class="btns"><button class="btn" onclick="ilacFormu()">İlaç ekle</button><button class="btn soft" onclick="ilacFormu(null,'karekod')">Karekodu okut</button></div></div>`;
+      <div class="btns"><button class="btn" onclick="ilacFormu()">İlaç ekle</button><button class="btn soft" onclick="ilacFormu(null,'karekod')">Karekodu okut</button></div></div>` + aileKart() + `</div>`;
   }
-  h += gunKart(p, bds);
-  h += aileSatir();
-  return h;
+  h += siraKart(bds) + ozetKutular(p, bds) + karekodSerit() + aileKart();
+  return h + `</div>`;
 }
 // Günün bütün dozları ve haftalık kutu (ana ekrandan "Tüm dozlar" ile açılır)
 function gunDetayCiz() {

@@ -1071,3 +1071,17 @@ Bugünkü dozlar	Today's doses
 Senin de kullandığın bir ilaç varsa ekle; saati gelince sana haber verelim.	If you take a medicine too, add it and we'll remind you on time.
 Telefon değişirse ilaçların kaybolmasın	Don't lose your medicines if you change phones
 Seyahat	Travel
+# Manzaralı ana ekran
+Sıradaki ilacın:	Your next medicine:
+Şimdi alman gereken ilaç:	Medicine to take now:
+Geciken ilacın:	Overdue medicine:
+Dozunu aldın	You took your dose
+{} dozun hepsini aldın	You took all {} doses
+İlaç eklemek için	Scan the barcode
+karekod okut	to add a medicine
+Sabah özeti	Morning summary
+Gün özeti	Afternoon summary
+Akşam özeti	Evening summary
+{}/{} ilaç alındı.	{}/{} medicines taken.
+Bugün planlı ilaç yok.	No medicines scheduled today.
+Detayları gör →	See details →
