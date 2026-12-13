@@ -1153,6 +1153,26 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 :root[data-tema="koyu"] .tabbar .tb.on{color:#8FB0FF}
 :root[data-tema="koyu"] .tabbar .tb.on .i{fill:#8FB0FF}
 .btn.ilac-ekle{width:100%;margin:0 0 .9rem}
+/* Geçmiş takvimi */
+.ayk-bas{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.ayk-bas b{font-size:1.08rem;font-weight:800;color:var(--ink)}
+.ayk-bas button{width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink)}
+.ayk-bas button:disabled{opacity:.3}
+.ayk{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem}
+.ayk-b{text-align:center;font-size:.72rem;font-weight:700;color:var(--muted);padding-bottom:.2rem}
+.ayk-g{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:.92rem;font-weight:700;color:var(--ink2);background:var(--line2)}
+.ayk-g.gel{background:none;border:1px dashed var(--line);color:var(--muted);font-weight:500}
+.ayk-g.bu{box-shadow:0 0 0 2px var(--card),0 0 0 4px #2F64E0}
+.ayk-not{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.9rem;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.ayk-not span{display:flex;align-items:center;gap:.35rem}
+.ayk-not i{width:.8rem;height:.8rem;border-radius:4px}
+.gg-s{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;padding:.75rem .2rem;border-bottom:1px solid var(--line2)}
+.gg-h{width:2.6rem;height:2.6rem;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:0 0 auto}
+.gg-t{flex:1;min-width:0}
+.gg-t b{display:block;font-size:1rem;font-weight:800;color:var(--ink)}
+.gg-t b em{font-style:normal;font-size:.85rem;font-weight:600;color:var(--muted)}
+.gg-t>span{display:block;font-size:.85rem;font-weight:600;color:var(--muted)}
+.gg-d{font-size:.8rem;font-weight:800;padding:.3rem .55rem;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,currentColor 12%,transparent)}
 /* Alt görünüm başlığı (günün dozları, uyarılar) */
 .alt-bas{display:flex;align-items:center;gap:.8rem;padding:calc(1rem + env(safe-area-inset-top)) 0 1.2rem}
 .alt-bas>button{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink);flex:0 0 auto}
@@ -1717,7 +1737,7 @@ function siraKart(bds) {
     const ne = fk > 30 ? `${sira.saat} · ${sureYaz(fk)} sonra` : sira.saat;
     return `<div class="a2-sira" onclick="dozAc('${sira.pid}','${sira.key}','${sira.gun}')"><div class="a2-ik">${hap(m.form, m.renk1, m.renk2, 42)}</div>
       <div class="a2-st"><small>${et}</small><b>${esc(m.ad)}${m.guc ? ` <em>${esc(m.guc)}</em>` : ""}</b><span class="${fk <= -30 ? "gec" : ""}">${ic("clock", 18, 2)}<span>${ne}</span></span></div>
-      ${fk <= 60 ? `<button class="a2-al" onclick="event.stopPropagation();al('${sira.pid}','${sira.key}','${sira.gun}');ciz()">${ic("check", 19, 2.6)}Aldım</button>` : ""}</div>`;
+      ${fk <= 60 ? `<button class="a2-al" onclick="event.stopPropagation();alDokun('${sira.pid}','${sira.key}','${sira.gun}')">${ic("check", 19, 2.6)}Aldım</button>` : ""}</div>`;
   }
   const tamam = bds.length > 0;
   return `<div class="a2-sira tamam" onclick="anaGor('gun')"><div class="a2-ik">${ic(tamam ? "check" : "cal", 30, 2.4)}</div><div class="a2-st"><small>${tamam ? "Bugünlük hepsi tamam" : "Bugün"}</small><b>${tamam ? (bds.length === 1 ? "Dozunu aldın" : `${bds.length} dozun hepsini aldın`) : "Bugün ilaç yok"}</b></div></div>`;
@@ -1952,10 +1972,13 @@ function dozBul(pid, key, gun) {
 }
 
 // ---------- Doz işlemleri ----------
-function al(pid, key, gun, sessiz) {
+// Dozun planlanan saati (zaman damgası)
+function planZamani(key, gun) { const x = gd(gun); x.setHours(...key.split("@")[1].split(":").map(Number), 0, 0); return x.getTime(); }
+// zaman: ilacın gerçekten alındığı an (verilmezse bugün için şimdi, geçmiş gün için planlanan saat)
+function al(pid, key, gun, sessiz, zaman) {
   const p = prof(pid);
   const onceTamam = gunTamam(pid, gun);
-  (p.kayit[gun] ||= {})[key] = { d: "ok", t: gun === bugun() ? Date.now() : (() => { const x = gd(gun); x.setHours(...key.split("@")[1].split(":").map(Number)); return x.getTime(); })() };
+  (p.kayit[gun] ||= {})[key] = { d: "ok", t: zaman || (gun === bugun() ? Date.now() : planZamani(key, gun)) };
   const m = p.ilaclar.find(x => x.id === key.split("@")[0]);
   if (m && m.stok != null) {
     m.stok = Math.max(0, Math.round((m.stok - (m.miktar || 1)) * 100) / 100);
@@ -1975,19 +1998,47 @@ function geriAl(pid, key, gun) {
   if (k.d === "ok") { const m = p.ilaclar.find(x => x.id === key.split("@")[0]); if (m && m.stok != null) m.stok = Math.round((m.stok + (m.miktar || 1)) * 100) / 100; }
   delete p.kayit[gun][key]; kaydet();
 }
+// "Aldım"a dokununca: saatinden 1 saatten fazla geçtiyse ya da geçmiş bir günse "saat kaçta aldın?" diye sor
+function alDokun(pid, key, gun) {
+  const gec = gun < bugun() || (gun === bugun() && Date.now() - planZamani(key, gun) > 60 * 60000);
+  if (!gec) { al(pid, key, gun); sheetKapat(true); ciz(); return; }
+  saatSor(pid, key, gun);
+}
+function saatSor(pid, key, gun) {
+  const d = dozBul(pid, key, gun); if (!d) return;
+  const k = kayitAl(d), duzelt = k && k.d === "ok", bugunMu = gun === bugun();
+  const plan = d.saat, simdi = new Date().toTimeString().slice(0, 5);
+  const ilk = duzelt ? new Date(k.t).toTimeString().slice(0, 5) : plan;
+  sheetKapat(true);
+  sheetAc(`<div class="sh-head"><h3>${duzelt ? "Alma saatini düzelt" : "İlacı saat kaçta aldın?"}</h3><button class="closex" onclick="sheetKapat()">${ic("x", 18)}</button></div>
+    <p class="hint" style="margin:-.2rem 0 1rem">${esc(d.m.ad)} · ${bugunMu ? "bugün" : tarihYaz(gun)} ${esc(plan)} dozu. Doğru saat raporlarının doğru olmasını sağlar.</p>
+    ${!duzelt && bugunMu ? `<button class="btn" onclick="saatKaydet('${pid}','${key}','${gun}','${simdi}')">${ic("check", 20, 2.4)} Şimdi aldım · ${simdi}</button>` : ""}
+    ${!duzelt ? `<button class="btn soft" style="margin-top:.55rem" onclick="saatKaydet('${pid}','${key}','${gun}','${plan}')">Saatinde aldım · ${esc(plan)}</button>` : ""}
+    <div class="lbl" style="margin-top:1.1rem">${duzelt ? "Aldığın saat" : "Başka bir saatte aldım"}</div>
+    <div style="display:flex;gap:.6rem;align-items:center"><input type="time" id="fAlSaat" value="${ilk}" style="flex:1"><button class="btn sm" onclick="saatKaydet('${pid}','${key}','${gun}',$('fAlSaat').value)">Kaydet</button></div>`);
+}
+function saatKaydet(pid, key, gun, hhmm) {
+  if (!/^\d{2}:\d{2}$/.test(hhmm || "")) { toast("Lütfen bir saat seç"); return; }
+  const x = gd(gun); x.setHours(...hhmm.split(":").map(Number), 0, 0);
+  if (x.getTime() > Date.now() + 60000) { toast("İleri bir saat seçilemez"); return; }
+  const p = prof(pid), k = (p.kayit[gun] || {})[key];
+  if (k && k.d === "ok") { k.t = x.getTime(); kaydet(); }
+  else { if (k) geriAl(pid, key, gun); al(pid, key, gun, false, x.getTime()); }
+  sheetKapat(true); ciz(); toast(`Kaydedildi · ${hhmm}`);
+}
 function hizli(pid, key, gun) {
   const k = (prof(pid).kayit[gun] || {})[key];
   if (k && k.d === "ok") { dozAc(pid, key, gun); return; }
   if (k) geriAl(pid, key, gun);
-  al(pid, key, gun); ciz();
+  alDokun(pid, key, gun);
 }
 function dozAc(pid, key, gun) {
   const d = dozBul(pid, key, gun); if (!d) return;
   const s = durum(d), m = d.m, k = kayitAl(d), bugunMu = gun === bugun(), gelecek = gun > bugun();
   let act = "";
   if (d.prn) act = `<button class="btn danger" onclick="geriAl('${pid}','${key}','${gun}');sheetKapat();ciz()">${ic("trash", 18)} Bu kaydı sil</button>`;
-  else if (k) act = `<button class="btn line" onclick="geriAl('${pid}','${key}','${gun}');sheetKapat();ciz()">İşareti geri al</button>`;
-  else if (!gelecek) act = `<button class="btn gold" onclick="al('${pid}','${key}','${gun}');sheetKapat();ciz()">${ic("check", 20, 2.4)} ${bugunMu ? "Aldım" : "Bu dozu almıştım"}</button>
+  else if (k) act = `${k.d === "ok" ? `<button class="btn soft" onclick="saatSor('${pid}','${key}','${gun}')">${ic("clock", 18, 2.2)} Alma saatini düzelt</button>` : ""}<button class="btn line" style="margin-top:.55rem" onclick="geriAl('${pid}','${key}','${gun}');sheetKapat();ciz()">İşareti geri al</button>`;
+  else if (!gelecek) act = `<button class="btn gold" onclick="alDokun('${pid}','${key}','${gun}')">${ic("check", 20, 2.4)} ${bugunMu ? "Aldım" : "Bu dozu almıştım"}</button>
     ${bugunMu ? `<div class="btns" style="margin-top:.55rem"><button class="btn soft" onclick="ertele('${pid}','${key}','${gun}',10)">10 dk ertele</button><button class="btn soft" onclick="ertele('${pid}','${key}','${gun}',30)">30 dk ertele</button></div>` : ""}
     <button class="btn line" style="margin-top:.55rem" onclick="atla('${pid}','${key}','${gun}');sheetKapat();ciz()">${ic("skip", 18)} Bu dozu atla</button>`;
   sheetAc(`<div class="sh-head"><h3>${esc(d.saat)} dozu</h3><button class="closex" onclick="sheetKapat()">${ic("x", 18)}</button></div>
@@ -2637,6 +2688,53 @@ function randevuKaydet(id) {
 function randevuSil(id) { if (!confirm("Randevu silinsin mi?")) return; const p = prof(); p.randevular = p.randevular.filter(x => x.id !== id); kaydet(); sheetKapat(true); ciz(); }
 
 // ---------- RAPOR ----------
+// ---------- Geçmiş takvimi ----------
+function gunOrani(pid, g) {
+  const t = bugun();
+  if (g > t) return null;
+  const ds = dozlar(pid, g, false).filter(d => g < t || kayitAl(d) || dk(d.saat) <= simdiDk());
+  return ds.length ? ds.filter(d => kayitAl(d)?.d === "ok").length / ds.length : null;
+}
+function ayRenk(r) {
+  return r == null ? "var(--line2)" : r === 1 ? "#2F9E6A" : r >= .75 ? "#7CC9A1" : r >= .4 ? "#F2C14E" : r > 0 ? "#F29B6B" : "#E5625C";
+}
+function ayTakvim(p) {
+  const t = bugun(), ay = ui.raporAy || t.slice(0, 7), [y, m] = ay.split("-").map(Number);
+  const gunSay = new Date(y, m, 0).getDate(), bosluk = (new Date(y, m - 1, 1, 12).getDay() + 6) % 7;
+  const ileri = ay < t.slice(0, 7);
+  let c = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"].map(x => `<span class="ayk-b">${x}</span>`).join("") + "<span></span>".repeat(bosluk);
+  for (let d = 1; d <= gunSay; d++) {
+    const g = `${ay}-${String(d).padStart(2, "0")}`, r = gunOrani(p.id, g), gelecek = g > t;
+    const renk = ayRenk(r), koyuYazi = r != null && (r === 1 || r === 0);
+    c += gelecek ? `<span class="ayk-g gel">${d}</span>`
+      : `<button class="ayk-g ${g === t ? "bu" : ""}" style="background:${renk};${r == null ? "" : `color:${koyuYazi ? "#fff" : "#1E2033"}`}" onclick="gunGecmis('${g}')" aria-label="${tarihYaz(g)}">${d}</button>`;
+  }
+  return `<div class="sec"><div class="si">${ic("cal", 18)}</div><h3>Geçmiş takvimi</h3></div>
+    <div class="card"><div class="ayk-bas"><button onclick="ayKaydir(-1)" aria-label="Önceki ay">${ic("chevL", 18, 2.4)}</button><b>${AY[m - 1]} ${y}</b><button onclick="ayKaydir(1)" ${ileri ? "" : "disabled"} aria-label="Sonraki ay">${ic("chevR", 18, 2.4)}</button></div>
+    <div class="ayk">${c}</div>
+    <div class="ayk-not"><span><i style="background:#2F9E6A"></i>Hepsi</span><span><i style="background:#F2C14E"></i>Bir kısmı</span><span><i style="background:#E5625C"></i>Hiçbiri</span><span><i style="background:var(--line2)"></i>İlaç yok</span></div>
+    <p class="hint" style="margin:.6rem 0 0">Bir güne dokun, o günün dozlarını gör.</p></div>`;
+}
+function ayKaydir(n) {
+  const t = bugun(), [y, m] = (ui.raporAy || t.slice(0, 7)).split("-").map(Number), x = new Date(y, m - 1 + n, 1);
+  const ay = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`;
+  if (ay > t.slice(0, 7)) return;
+  ui.raporAy = ay; ciz();
+}
+function gunGecmis(g) {
+  const p = prof(), ds = dozlar(p.id, g, false), t = bugun();
+  const gelen = ds.filter(d => g < t || kayitAl(d) || dk(d.saat) <= simdiDk()), ok = gelen.filter(d => kayitAl(d)?.d === "ok").length;
+  const satir = d => {
+    const s = durum(d), k = kayitAl(d), saat = k && k.d === "ok" ? new Date(k.t).toTimeString().slice(0, 5) : "";
+    return `<button class="gg-s" onclick="sheetKapat();dozAc('${d.pid}','${d.key}','${d.gun}')"><span class="gg-h">${hap(d.m.form, d.m.renk1, d.m.renk2, 34)}</span>
+      <span class="gg-t"><b>${esc(d.m.ad)}${d.m.guc ? ` <em>${esc(d.m.guc)}</em>` : ""}</b><span>${esc(d.saat)} dozu</span></span>
+      <span class="gg-d ${ETIKET[s][1]}">${ETIKET[s][0]}${saat ? ` · ${saat}` : ""}</span></button>`;
+  };
+  sheetAc(`<div class="sh-head"><h3>${GUN_U[gd(g).getDay()]}, ${tarihYaz(g)}</h3><button class="closex" onclick="sheetKapat()">${ic("x", 18)}</button></div>
+    ${ds.length ? `<p class="hint" style="margin:-.2rem 0 .9rem">${gelen.length ? `${gelen.length} dozun ${ok} tanesi alındı` : "Bu günün dozlarının saati henüz gelmedi"}</p>${ds.map(satir).join("")}
+      <p class="hint" style="margin:.8rem 0 0">Unuttuğun bir dozu işaretlemek ya da alma saatini düzeltmek için doza dokun.</p>`
+      : `<div class="empty" style="margin:0"><h3>Bu gün ilaç yok</h3><p>Bu güne planlanmış bir doz bulunmuyor.</p></div>`}`);
+}
 function raporCiz() {
   const p = prof();
   let h = ustBolum("Rapor", "İlerlemen ve başarıların");
@@ -2650,20 +2748,8 @@ function raporCiz() {
       <div class="c"><b>${uyumNot(u30.oran)}</b><small>${EN ? "Grade" : "Not"}</small></div></div></div>
     <div class="hero-foot"><span><b>${sr}</b>Gün seri</span><span><b>${es}</b>En iyi seri</span><span><b>%${u7.oran == null ? "—" : Math.round(u7.oran * 100)}</b>Son 7 gün</span></div></div>`;
 
-  // Isı haritası (son 5 hafta)
-  const t = bugun(), td = gd(t);
-  const bas = gunEkle(t, -((td.getDay() + 6) % 7) - 28);
-  let heat = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"].map(x => `<div class="h-head">${x}</div>`).join("");
-  for (let i = 0; i < 35; i++) {
-    const g = gunEkle(bas, i);
-    if (g > t) { heat += `<div style="background:none;border:1px dashed var(--line2)"></div>`; continue; }
-    const ds = dozlar(p.id, g, false).filter(d => g < t || kayitAl(d) || dk(d.saat) <= simdiDk());
-    const r = ds.length ? ds.filter(d => kayitAl(d)?.d === "ok").length / ds.length : null;
-    const bg = r == null ? "var(--line2)" : r === 1 ? "var(--gold)" : r >= .75 ? "color-mix(in srgb,var(--em2) 75%,transparent)" : r >= .4 ? "color-mix(in srgb,var(--em2) 45%,transparent)" : r > 0 ? "color-mix(in srgb,var(--em2) 22%,transparent)" : "color-mix(in srgb,var(--bad) 30%,transparent)";
-    heat += `<div class="${g === t ? "t" : ""}" style="background:${bg}" title="${tarihYaz(g)}"></div>`;
-  }
-  h += `<div class="sec"><div class="si">${ic("cal", 18)}</div><h3>Son 5 hafta</h3></div><div class="card"><div class="heat">${heat}</div>
-    <div class="legend">Kaçırılan <i style="background:color-mix(in srgb,var(--bad) 30%,transparent)"></i><i style="background:color-mix(in srgb,var(--em2) 45%,transparent)"></i><i style="background:color-mix(in srgb,var(--em2) 75%,transparent)"></i><i style="background:var(--gold)"></i> Tamam</div></div>`;
+  // Geçmiş takvimi: aya göre, güne dokununca o günün dozları
+  h += ayTakvim(p);
 
   const ilac = p.ilaclar.filter(m => m.plan !== "gerekirse");
   if (ilac.length) {
