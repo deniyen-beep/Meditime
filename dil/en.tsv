@@ -1112,3 +1112,63 @@ Bu günün dozlarının saati henüz gelmedi	These doses aren't due yet
 Unuttuğun bir dozu işaretlemek ya da alma saatini düzeltmek için doza dokun.	Tap a dose to mark one you forgot or fix the time it was taken.
 Bu gün ilaç yok	No medicines on this day
 Bu güne planlanmış bir doz bulunmuyor.	No doses were scheduled for this day.
+# Sağlık Hafızam
+Sağlık Hafızam	Health Records
+Tahlil	Lab test
+Reçete	Prescription
+Görüntüleme	Imaging
+Aşı	Vaccine
+Diğer	Other
+Örn. Hemogram, kolesterol	E.g. Blood count, cholesterol
+Örn. Tansiyon ilacı reçetesi	E.g. Blood pressure prescription
+Örn. Kardiyoloji raporu	E.g. Cardiology report
+Örn. Akciğer röntgeni, MR	E.g. Chest X-ray, MRI
+Örn. Grip aşısı	E.g. Flu shot
+Belgenin adı	Document name
+Tahlil ve raporlarını sakla	Keep your test results and reports
+Kâğıt sonuçların fotoğrafını çek ya da PDF ekle; doktora giderken hepsi yanında olsun	Photograph paper results or add a PDF, so everything is with you at the doctor's
+Tümünü gör ({})	See all ({})
+Belgeler sadece bu telefonda saklanır	Documents are stored only on this phone
+Belge ekle	Add document
+Tahlil sonucu, reçete, doktor raporu ya da röntgen sonucu ekleyebilirsin.	You can add a lab result, prescription, doctor's report or X-ray result.
+Fotoğraf çek	Take photo
+Kâğıt sonucun fotoğrafı	Photo of a paper result
+Dosya seç	Choose file
+PDF ya da resim (örn. e-Nabız)	PDF or image (e.g. from your health portal)
+Belgeler sadece bu telefonda saklanır; sunucuya ya da aile grubuna gönderilmez.	Documents are stored only on this phone; they are never sent to the server or your family group.
+Belgeler sadece bu telefonda saklanır; sunucuya ya da aile grubuna gönderilmez. Uygulamayı ana ekrana eklemezsen iPhone uzun süre açılmayan sitelerin verilerini silebilir. Ana ekrana ekle ve ara sıra yedek al.	Documents are stored only on this phone; they are never sent to the server or your family group. If the app isn't on your home screen, iPhone may delete data of sites you don't open for a long time. Add it to your home screen and back up now and then.
+Sadece resim ya da PDF eklenebilir	Only images or PDFs can be added
+Dosya çok büyük (en fazla 25 MB)	File is too large (25 MB max)
+Bu dosya açılamadı	Couldn't open this file
+Belgeyi düzenle	Edit document
+Yeni belge	New document
+PDF dosyası	PDF file
+Fotoğraf	Photo
+Türü	Type
+Başlık	Title
+Doktor / hastane	Doctor / hospital
+İsteğe bağlı	Optional
+İsteğe bağlı (örn. doktor 3 ay sonra tekrar istedi)	Optional (e.g. doctor wants it repeated in 3 months)
+Belge sadece bu telefonda saklanır.	The document is stored only on this phone.
+Belgeye bir başlık yaz	Give the document a title
+Tarih ileri bir gün olamaz	The date can't be in the future
+Telefonda yer kalmadı, belge kaydedilemedi	Phone storage is full, document couldn't be saved
+Belge güncellendi	Document updated
+Belge kaydedildi	Document saved
+Yükleniyor…	Loading…
+Paylaş	Share
+Düzenle	Edit
+Belgeyi sil	Delete document
+Paylaş ile doktoruna WhatsApp ya da e-postayla gönderebilirsin.	Use Share to send it to your doctor by WhatsApp or email.
+Dosya bu telefonda yok	The file isn't on this phone
+Bu belgenin bilgileri yedekten geldi ama dosyası yedekte değildi.	This document's details came from a backup, but the file itself wasn't in it.
+PDF'yi aç	Open PDF
+Bu belge silinsin mi? Geri alınamaz.	Delete this document? This can't be undone.
+Belge silindi	Document deleted
+Sağlık Hafızan'da {} belge var. Yedeğe eklensin mi?	You have {} documents in Health Records. Include them in the backup?
+Belgelerle birlikte (yaklaşık {})	With documents (about {})
+Sadece ilaçlar ve ölçümler	Medicines and measurements only
+Belgeli yedek daha büyük bir dosyadır. iCloud Drive'a kaydedersen telefon değişse bile belgelerin kaybolmaz.	A backup with documents is a bigger file. Save it to iCloud Drive and your documents are safe even if you change phones.
+Belgeler hazırlanıyor…	Preparing documents…
+Belgeler yükleniyor…	Restoring documents…
+Belgelerin bir kısmı yüklenemedi (telefonda yer kalmamış olabilir)	Some documents couldn't be restored (phone storage may be full)

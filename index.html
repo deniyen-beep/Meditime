@@ -1179,6 +1179,48 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 .alt-bas b{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
 .alt-bas span{display:block;font-size:.9rem;font-weight:600;color:var(--muted)}
 @media (max-width:370px){.a2-kutu{grid-template-columns:repeat(2,1fr)}.a2-ai{flex-direction:column;align-items:stretch}.a2-al{padding:.75rem .8rem}}
+
+/* Sağlık Hafızam */
+.bl-filtre{margin:-.2rem 0 .75rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.bl-filtre::-webkit-scrollbar{display:none}
+.bl-filtre button{flex:0 0 auto;font-weight:700;font-size:.84rem;padding:.45rem .9rem;background:var(--card);border-color:var(--line2)}
+.bl-filtre button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.bl-liste{display:flex;flex-direction:column;gap:.65rem}
+.bl-satir{display:flex;align-items:center;gap:.85rem;width:100%;text-align:left;background:var(--card);border-radius:20px;padding:.7rem .9rem .7rem .7rem;box-shadow:var(--shadow);color:var(--ink)}
+.bl-k{width:3.6rem;height:3.6rem;border-radius:14px;object-fit:cover;flex:0 0 auto;background:var(--em-soft)}
+.bl-pdf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;color:var(--bad);background:var(--bad-soft)}
+.bl-pdf b{font-size:.62rem;font-weight:900;letter-spacing:.06em}
+.bl-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.bl-b b{font-weight:800;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl-b span{font-weight:600;font-size:.84rem;color:var(--muted)}
+.bl-b small{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl-satir>.i{color:var(--muted);flex:0 0 auto}
+.bl-tum{margin-top:.7rem}
+.bl-gizli{display:flex;align-items:center;justify-content:center;gap:.35rem;margin-top:.75rem;font-size:.8rem;color:var(--muted);text-align:center}
+.bl-gizli .i{flex:0 0 auto}
+.bl-ac{color:var(--ink2);font-size:.95rem;margin:.2rem 0 1rem}
+.bl-sec{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.bl-secim{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem;padding:1.2rem .7rem;border-radius:20px;background:var(--card);box-shadow:var(--shadow);cursor:pointer}
+.bl-secim b{font-weight:800;font-size:1rem}
+.bl-secim small{font-size:.8rem;color:var(--muted)}
+.bl-si{width:3.2rem;height:3.2rem;border-radius:16px;display:grid;place-items:center;background:var(--em-soft);color:var(--blue);margin-bottom:.2rem}
+.bl-fhead{display:flex;align-items:center;gap:.85rem;padding:.7rem;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.bl-fhead div{display:flex;flex-direction:column}
+.bl-fhead b{font-weight:800}
+.bl-fhead span{font-size:.84rem;color:var(--muted)}
+.bl-goster{border-radius:18px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);min-height:8rem;display:grid;place-items:center}
+.bl-goster img{display:block;width:100%;height:auto}
+.bl-goster a{display:block;width:100%}
+.bl-pdfac{display:flex!important;flex-direction:column;align-items:center;gap:.3rem;padding:2rem 1rem;color:var(--ink);text-decoration:none}
+.bl-pdfac .i{color:var(--bad)}
+.bl-pdfac b{font-weight:800;font-size:1.05rem}
+.bl-pdfac span,.bl-yuk{color:var(--muted);font-size:.86rem}
+.bl-yok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem;padding:1.6rem 1rem;color:var(--muted)}
+.bl-yok b{color:var(--ink);font-weight:800}
+.bl-bilgi{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .4rem}
+.bl-bilgi span{font-weight:700;font-size:.82rem;padding:.25rem .7rem;border-radius:99px;background:var(--em-soft);color:var(--blue)}
+:root[data-tema="koyu"] .bl-bilgi span,:root[data-tema="koyu"] .bl-si{color:var(--em)}
+.bl-not{white-space:pre-wrap;color:var(--ink2);font-size:.92rem;margin:.3rem 0 .6rem}
 </style>
 </head>
 <body>
@@ -1213,6 +1255,7 @@ const IK = {
   heart: P("M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"),
   chart: P("M3 3v18h18M7 15l4-4 3 3 6-7"),
   plus: P("M12 5v14M5 12h14"), x: P("M18 6 6 18M6 6l12 12"), check: P("M20 6 9 17l-5-5"),
+  file: P("M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"),
   chevR: P("m9 18 6-6-6-6"), chevL: P("m15 18-6-6 6-6"),
   bell: P("M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"),
   clock: C(12, 12, 9) + P("M12 7v5l3 2"),
@@ -2501,6 +2544,7 @@ function saglikCiz() {
   }
   h += `</div><div class="foot" style="margin-top:.7rem">Tansiyon, şeker gibi ölçümlerini kaydet; nasıl değiştiğini burada gör, Rapor sekmesinden doktoruna göster. Renkli etiketler genel referans aralıklarına göredir. Değerlerinin senin için ne anlama geldiğini doktoruna sor.</div>`;
 
+  h += belgeBolum(p);
   const simdi = new Date();
   const gelen = p.randevular.filter(r => new Date(r.t) >= new Date(simdi - 36e5)).sort((a, b) => a.t.localeCompare(b.t));
   const gecmis = p.randevular.filter(r => new Date(r.t) < new Date(simdi - 36e5)).sort((a, b) => b.t.localeCompare(a.t)).slice(0, 5);
@@ -2686,6 +2730,176 @@ function randevuKaydet(id) {
   kaydet(); sheetKapat(true); ciz(); toast("Randevu kaydedildi"); rozetKontrol();
 }
 function randevuSil(id) { if (!confirm("Randevu silinsin mi?")) return; const p = prof(); p.randevular = p.randevular.filter(x => x.id !== id); kaydet(); sheetKapat(true); ciz(); }
+
+// ---------- SAĞLIK HAFIZAM (tahlil, reçete, rapor) ----------
+// Dosyalar sadece bu telefonda (IndexedDB) durur; sunucuya ve aile grubuna gönderilmez.
+// p.belgeler'de başlık, tür, tarih gibi bilgiler tutulur; aile senkronu bunları da göndermez (sadece aileOzet gider).
+const BELGE_TUR = [["tahlil", "Tahlil", "Örn. Hemogram, kolesterol"], ["recete", "Reçete", "Örn. Tansiyon ilacı reçetesi"], ["rapor", "Rapor", "Örn. Kardiyoloji raporu"],
+  ["goruntu", "Görüntüleme", "Örn. Akciğer röntgeni, MR"], ["asi", "Aşı", "Örn. Grip aşısı"], ["diger", "Diğer", "Belgenin adı"]];
+const belgeTurAd = k => (BELGE_TUR.find(x => x[0] === k) || BELGE_TUR[5])[1];
+const PDF = "application/pdf";
+let belgeDbP = null;
+function belgeDb() {
+  return belgeDbP ||= new Promise((ok, no) => {
+    const r = indexedDB.open("meditime-belgeler", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("dosya");
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => { belgeDbP = null; no(r.error); };
+  });
+}
+async function belgeIs(mod, f) {
+  const db = await belgeDb();
+  return new Promise((ok, no) => {
+    const tx = db.transaction("dosya", mod), q = f(tx.objectStore("dosya"));
+    tx.oncomplete = () => ok(q.result); tx.onerror = tx.onabort = () => no(tx.error);
+  });
+}
+const belgeDosyaYaz = (id, v) => belgeIs("readwrite", s => s.put(v, id));
+const belgeDosyaOku = id => belgeIs("readonly", s => s.get(id)).catch(() => null);
+const belgeDosyaSil = id => belgeIs("readwrite", s => s.delete(id)).catch(() => {});
+const BURL = new Map();  // belge id → küçük resim adresi
+let belgeAcikUrl = null, BY = null, BT = "tahlil";
+function belgeTarih(g) { const [y, a, d] = g.split("-").map(Number); return EN ? new Date(y, a - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : `${d} ${AY_K[a - 1]} ${y}`; }
+function boyutYaz(b) { return b >= 1048576 ? sayiYaz(Math.round(b / 104857.6) / 10) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+function belgeSirali(p) { return (p.belgeler || []).slice().sort((a, b) => b.tarih.localeCompare(a.tarih) || (b.eklendi || 0) - (a.eklendi || 0)); }
+
+function belgeBolum(p) {
+  const l = belgeSirali(p);
+  let h = `<div class="sec"><div class="si">${ic("file", 18)}</div><h3>Sağlık Hafızam</h3><button class="sc" style="color:var(--em)" onclick="belgeEkle()">+ Ekle</button></div>`;
+  if (!l.length) return h + `<div class="notice n-em" onclick="belgeEkle()"><div class="ni">${ic("file")}</div><div class="nt"><b>Tahlil ve raporlarını sakla</b><span>Kâğıt sonuçların fotoğrafını çek ya da PDF ekle; doktora giderken hepsi yanında olsun</span></div>${ic("chevR", 18)}</div>`;
+  const turler = BELGE_TUR.filter(t => l.some(b => b.tur === t[0]));
+  const f = turler.some(t => t[0] === ui.belgeTur) ? ui.belgeTur : "";
+  const g = f ? l.filter(b => b.tur === f) : l;
+  if (turler.length > 1) h += `<div class="chips bl-filtre"><button class="${f ? "" : "on"}" onclick="belgeFiltre('')">Tümü</button>${turler.map(([k, ad]) => `<button class="${f === k ? "on" : ""}" onclick="belgeFiltre('${k}')">${ad}</button>`).join("")}</div>`;
+  h += `<div class="bl-liste">${g.slice(0, 4).map(belgeSatir).join("")}</div>`;
+  if (g.length > 4) h += `<button class="btn soft bl-tum" onclick="belgeTumu()">Tümünü gör (${g.length})</button>`;
+  h += `<div class="bl-gizli">${ic("shield", 14)}<span>Belgeler sadece bu telefonda saklanır</span></div>`;
+  setTimeout(belgeResimleri);
+  return h;
+}
+function belgeKucuk(b) { return b.tip === PDF ? `<span class="bl-k bl-pdf">${ic("file", 20)}<b>PDF</b></span>` : `<img class="bl-k" data-bk="${b.id}" alt="">`; }
+function belgeSatir(b) {
+  return `<button class="bl-satir" onclick="belgeAc('${b.id}')">${belgeKucuk(b)}<span class="bl-b"><b data-cevirme>${esc(b.baslik)}</b><span>${belgeTurAd(b.tur)} · ${belgeTarih(b.tarih)}</span>${b.yer ? `<small data-cevirme>${esc(b.yer)}</small>` : ""}</span>${ic("chevR", 18)}</button>`;
+}
+function belgeFiltre(k) { ui.belgeTur = k; ciz(); }
+function belgeTumu() {
+  const p = prof(), l = belgeSirali(p).filter(b => !ui.belgeTur || b.tur === ui.belgeTur);
+  sheetAc(`<div class="sh-head"><h3>Sağlık Hafızam</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div><div class="bl-liste">${l.map(belgeSatir).join("")}</div>`, true);
+  belgeResimleri();
+}
+async function belgeResimleri() {
+  for (const el of document.querySelectorAll("img[data-bk]:not([src])")) {
+    const id = el.dataset.bk;
+    if (!BURL.has(id)) { const d = await belgeDosyaOku(id); BURL.set(id, d ? URL.createObjectURL(d.kucuk || d.blob) : ""); }
+    if (BURL.get(id)) el.src = BURL.get(id);
+  }
+}
+
+function belgeEkle() {
+  const kalici = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  sheetAc(`<div class="sh-head"><h3>Belge ekle</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div>
+    <p class="bl-ac">Tahlil sonucu, reçete, doktor raporu ya da röntgen sonucu ekleyebilirsin.</p>
+    <div class="bl-sec">
+      <label class="bl-secim"><input type="file" accept="image/*" capture="environment" hidden onchange="belgeSecildi(this)"><span class="bl-si">${ic("camera", 24)}</span><b>Fotoğraf çek</b><small>Kâğıt sonucun fotoğrafı</small></label>
+      <label class="bl-secim"><input type="file" accept="image/*,application/pdf,.pdf" hidden onchange="belgeSecildi(this)"><span class="bl-si">${ic("file", 24)}</span><b>Dosya seç</b><small>PDF ya da resim (örn. e-Nabız)</small></label>
+    </div>
+    <p class="hint">Belgeler sadece bu telefonda saklanır; sunucuya ya da aile grubuna gönderilmez.${kalici ? "" : " Uygulamayı ana ekrana eklemezsen iPhone uzun süre açılmayan sitelerin verilerini silebilir. Ana ekrana ekle ve ara sıra yedek al."}</p>`);
+}
+async function resimKucult(dosya, enBuyuk, kalite) {
+  const url = URL.createObjectURL(dosya);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const o = Math.min(1, enBuyuk / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth * o)); c.height = Math.max(1, Math.round(img.naturalHeight * o));
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    const b = await new Promise(ok => c.toBlob(ok, "image/jpeg", kalite));
+    if (!b) throw 0;
+    return b;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function belgeSecildi(inp) {
+  const f = inp.files[0]; inp.value = ""; if (!f) return;
+  const pdf = f.type === PDF || /\.pdf$/i.test(f.name);
+  if (!pdf && f.type && !f.type.startsWith("image/")) { toast("Sadece resim ya da PDF eklenebilir"); return; }
+  if (f.size > 25 * 1048576) { toast("Dosya çok büyük (en fazla 25 MB)"); return; }
+  try {
+    if (pdf) BY = { blob: f, tip: PDF, kucuk: null };
+    else { const blob = await resimKucult(f, 2000, .85); BY = { blob, tip: "image/jpeg", kucuk: await resimKucult(blob, 360, .75) }; }
+  } catch { toast("Bu dosya açılamadı"); return; }
+  BY.ad = pdf ? f.name.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").trim().slice(0, 60) : "";
+  sheetKapat(true); belgeFormu();
+}
+function belgeFormu(id) {
+  const p = prof(), b = id ? (p.belgeler || []).find(x => x.id === id) : null;
+  if (!b && !BY) return;
+  const v = b || { baslik: BY.ad, tur: "tahlil", tarih: bugun(), yer: "", not: "" };
+  BT = v.tur;
+  const onz = b ? belgeKucuk(b) : BY.kucuk ? `<img class="bl-k" src="${URL.createObjectURL(BY.kucuk)}" alt="">` : `<span class="bl-k bl-pdf">${ic("file", 20)}<b>PDF</b></span>`;
+  const tip = (b ? b.tip : BY.tip) === PDF ? "PDF dosyası" : "Fotoğraf";
+  sheetAc(`<div class="sh-head"><h3>${b ? "Belgeyi düzenle" : "Yeni belge"}</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div>
+    <div class="bl-fhead">${onz}<div><b>${tip}</b><span>${boyutYaz(b ? b.boyut : BY.blob.size)}</span></div></div>
+    <div class="fg"><label>Türü</label><div class="chips" id="bTur">${BELGE_TUR.map(([k, ad]) => `<button class="${k === BT ? "on" : ""}" data-k="${k}" onclick="belgeTurSec('${k}')">${ad}</button>`).join("")}</div></div>
+    <div class="fg"><label>Başlık</label><input class="inp" id="bBas" maxlength="60" placeholder="${BELGE_TUR.find(x => x[0] === BT)[2]}" value="${esc(v.baslik || "")}"></div>
+    <div class="fg"><label>Tarih</label><input class="inp" id="bTar" type="date" max="${bugun()}" value="${esc(v.tarih)}"></div>
+    <div class="fg"><label>Doktor / hastane</label><input class="inp" id="bYer" maxlength="60" placeholder="İsteğe bağlı" value="${esc(v.yer || "")}"></div>
+    <div class="fg"><label>Not</label><textarea class="inp" id="bNot" maxlength="300" placeholder="İsteğe bağlı (örn. doktor 3 ay sonra tekrar istedi)">${esc(v.not || "")}</textarea></div>
+    <button class="btn gold" onclick="belgeKaydet('${b ? b.id : ""}')">${ic("check", 20, 2.4)} Kaydet</button>
+    <p class="hint">Belge sadece bu telefonda saklanır.</p>`);
+  belgeResimleri();
+}
+function belgeTurSec(k) {
+  BT = k; for (const x of $("bTur").children) x.classList.toggle("on", x.dataset.k === k);
+  $("bBas").placeholder = (window.cevir || (x => x))(BELGE_TUR.find(x => x[0] === k)[2]);
+}
+async function belgeKaydet(id) {
+  const p = prof(); p.belgeler ||= [];
+  const baslik = $("bBas").value.trim(), tarih = $("bTar").value || bugun();
+  if (!baslik) { toast("Belgeye bir başlık yaz"); $("bBas").focus(); return; }
+  if (tarih > bugun()) { toast("Tarih ileri bir gün olamaz"); return; }
+  const v = { baslik, tur: BT, tarih, yer: $("bYer").value.trim(), not: $("bNot").value.trim() };
+  if (id) Object.assign(p.belgeler.find(x => x.id === id), v);
+  else {
+    if (!BY) return;
+    const yeni = { id: yeniId(), ...v, tip: BY.tip, boyut: BY.blob.size, eklendi: Date.now() };
+    try { await belgeDosyaYaz(yeni.id, { blob: BY.blob, kucuk: BY.kucuk, tip: BY.tip }); }
+    catch { toast("Telefonda yer kalmadı, belge kaydedilemedi"); return; }
+    p.belgeler.push(yeni); BY = null; ui.belgeTur = "";
+  }
+  kaydet(); sheetKapat(true); ciz(); toast(id ? "Belge güncellendi" : "Belge kaydedildi");
+}
+async function belgeAc(id) {
+  const b = (prof().belgeler || []).find(x => x.id === id); if (!b) return;
+  sheetAc(`<div class="sh-head"><h3 data-cevirme>${esc(b.baslik)}</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div>
+    <div class="bl-goster" id="bGoster"><span class="bl-yuk">Yükleniyor…</span></div>
+    <div class="bl-bilgi"><span>${belgeTurAd(b.tur)}</span><span>${belgeTarih(b.tarih)}</span>${b.yer ? `<span data-cevirme>${esc(b.yer)}</span>` : ""}</div>
+    ${b.not ? `<p class="bl-not" data-cevirme>${esc(b.not)}</p>` : ""}
+    <div class="btns"><button class="btn gold" onclick="belgePaylas('${b.id}')">${ic("share", 18)} Paylaş</button><button class="btn soft" onclick="sheetKapat();belgeFormu('${b.id}')">${ic("edit", 18)} Düzenle</button></div>
+    <button class="btn danger" style="margin-top:.55rem" onclick="belgeSil('${b.id}')">${ic("trash", 18)} Belgeyi sil</button>
+    <p class="hint">Paylaş ile doktoruna WhatsApp ya da e-postayla gönderebilirsin.</p>`, true);
+  const d = await belgeDosyaOku(id), kutu = $("bGoster"); if (!kutu) return;
+  if (!d) { kutu.innerHTML = `<div class="bl-yok">${ic("info", 24)}<b>Dosya bu telefonda yok</b><span>Bu belgenin bilgileri yedekten geldi ama dosyası yedekte değildi.</span></div>`; return; }
+  if (belgeAcikUrl) URL.revokeObjectURL(belgeAcikUrl);
+  const url = belgeAcikUrl = URL.createObjectURL(d.blob);
+  kutu.innerHTML = d.tip === PDF
+    ? `<a class="bl-pdfac" href="${url}" target="_blank" rel="noopener">${ic("file", 34)}<b>PDF'yi aç</b><span>${boyutYaz(b.boyut)}</span></a>`
+    : `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt=""></a>`;
+}
+async function belgePaylas(id) {
+  const b = (prof().belgeler || []).find(x => x.id === id), d = await belgeDosyaOku(id);
+  if (!b || !d) { toast("Dosya bu telefonda yok"); return; }
+  const ad = `${b.baslik.replace(/[\\/:*?"<>|]+/g, " ").trim() || "belge"} ${b.tarih}${d.tip === PDF ? ".pdf" : ".jpg"}`;
+  const dosya = new File([d.blob], ad, { type: d.tip });
+  if (navigator.canShare?.({ files: [dosya] })) { try { await navigator.share({ files: [dosya], title: b.baslik }); } catch {} return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(dosya); a.download = ad;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+async function belgeSil(id) {
+  if (!confirm("Bu belge silinsin mi? Geri alınamaz.")) return;
+  const p = prof(); p.belgeler = (p.belgeler || []).filter(x => x.id !== id);
+  await belgeDosyaSil(id);
+  if (BURL.get(id)) URL.revokeObjectURL(BURL.get(id)); BURL.delete(id);
+  kaydet(); sheetKapat(true); ciz(); toast("Belge silindi");
+}
 
 // ---------- RAPOR ----------
 // ---------- Geçmiş takvimi ----------
@@ -3600,6 +3814,7 @@ async function hepsiniSil() {
   if (S.aile) { try { await aileApi({ islem: "ayril", uid: S.aile.uid, token: S.aile.token }); } catch {} }
   try { const reg = await navigator.serviceWorker?.getRegistration("/"); await (await reg?.pushManager?.getSubscription())?.unsubscribe(); } catch {}
   try { await caches.delete("meditime-adlar"); } catch {}
+  try { (await belgeDbP)?.close(); indexedDB.deleteDatabase("meditime-belgeler"); } catch {}
   localStorage.removeItem(ANAHTAR); localStorage.removeItem("is_ilaclar"); localStorage.removeItem("is_kayit"); location.reload();
 }
 
@@ -3948,23 +4163,50 @@ function yedekZamani() {
   return S.profiller.some(p => p.ilaclar.length) && Date.now() - son > 30 * 864e5;
 }
 function yedekSonra() { S.ayar.yedekSonra = Date.now(); kaydet(); ciz(); }
-function yedekIndir() {
+const blobMetin = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
+function yedekSor() {
+  const l = S.profiller.flatMap(p => p.belgeler || []), boyut = l.reduce((t, b) => t + (b.boyut || 0), 0);
+  sheetAc(`<div class="sh-head"><h3>Yedek al</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div>
+    <p class="bl-ac">Sağlık Hafızan'da ${l.length} belge var. Yedeğe eklensin mi?</p>
+    <button class="btn gold" onclick="sheetKapat();yedekIndir(true)">${ic("down", 18)} Belgelerle birlikte (yaklaşık ${boyutYaz(boyut * 1.37 + 50000)})</button>
+    <button class="btn soft" style="margin-top:.55rem" onclick="sheetKapat();yedekIndir(false)">Sadece ilaçlar ve ölçümler</button>
+    <p class="hint">Belgeli yedek daha büyük bir dosyadır. iCloud Drive'a kaydedersen telefon değişse bile belgelerin kaybolmaz.</p>`);
+}
+async function yedekIndir(belgeli) {
+  if (belgeli === undefined && S.profiller.some(p => p.belgeler?.length)) { yedekSor(); return; }
+  const yedek = { uygulama: "ilac-saatim", surum: 2, veri: S };
+  if (belgeli) {
+    toast("Belgeler hazırlanıyor…");
+    yedek.belgeDosyalar = {};
+    for (const p of S.profiller) for (const b of p.belgeler || []) {
+      const d = await belgeDosyaOku(b.id);
+      if (d) yedek.belgeDosyalar[b.id] = { tip: d.tip, veri: await blobMetin(d.blob), kucuk: d.kucuk ? await blobMetin(d.kucuk) : null };
+    }
+  }
   S.ayar.sonYedek = Date.now(); kaydet();
-  const blob = new Blob([JSON.stringify({ uygulama: "ilac-saatim", surum: 2, veri: S }, null, 1)], { type: "application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `meditime-yedek-${bugun()}.json`;
+  const blob = new Blob([JSON.stringify(yedek, null, belgeli ? 0 : 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `meditime-yedek-${belgeli ? "belgeli-" : ""}${bugun()}.json`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
   toast("Yedek indirildi");
   if (ui.tab === "bugun" && !yigin.length) ciz();
 }
 $("yedekInp").onchange = function () {
   const f = this.files[0]; this.value = ""; if (!f) return;
-  f.text().then(t => {
+  f.text().then(async t => {
     const v = JSON.parse(t);
     let yeni;
     if (v.uygulama === "ilac-saatim" && v.surum === 2 && v.veri?.profiller) yeni = v.veri;
     else if (v.uygulama === "ilac-saatim" && Array.isArray(v.ilaclar)) { localStorage.setItem("is_ilaclar", JSON.stringify(v.ilaclar)); localStorage.setItem("is_kayit", JSON.stringify(v.kayit || {})); localStorage.removeItem(ANAHTAR); yeni = yukleVeri(); }
     else throw 0;
     if (!confirm(`Yedekte ${yeni.profiller.length} kişi ve ${yeni.profiller.reduce((s, p) => s + p.ilaclar.length, 0)} ilaç var. Şimdiki bilgilerin yerine yüklensin mi?`)) return;
+    const dosyalar = Object.entries(v.belgeDosyalar || {});
+    if (dosyalar.length) {
+      toast("Belgeler yükleniyor…");
+      const blobu = async u => u ? await (await fetch(u)).blob() : null;
+      try { for (const [id, d] of dosyalar) await belgeDosyaYaz(id, { tip: d.tip, blob: await blobu(d.veri), kucuk: await blobu(d.kucuk) }); }
+      catch { toast("Belgelerin bir kısmı yüklenemedi (telefonda yer kalmamış olabilir)"); }
+      BURL.clear();
+    }
     S = yeni; kaydet(); sheetKapat(true); ciz(); toast("Yedek yüklendi ✓");
   }).catch(() => toast("Bu dosya bir MediTime yedeği değil"));
 };
