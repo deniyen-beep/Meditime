@@ -1087,3 +1087,28 @@ Bugün planlı ilaç yok.	No medicines scheduled today.
 Detayları gör →	See details →
 Şimdi alınacak ilaç:	Medicine to take now:
 Ayarlar	Settings
+# Gerçek saat ve geçmiş takvimi
+İlacı saat kaçta aldın?	What time did you take it?
+Alma saatini düzelt	Fix the time taken
+{} · bugün {} dozu. Doğru saat raporlarının doğru olmasını sağlar.	{} · today's {} dose. The right time keeps your reports accurate.
+{} · {} {} dozu. Doğru saat raporlarının doğru olmasını sağlar.	{} · {} {} dose. The right time keeps your reports accurate.
+Şimdi aldım · {}	Taken just now · {}
+Saatinde aldım · {}	Taken on time · {}
+Başka bir saatte aldım	Taken at another time
+Aldığın saat	Time taken
+Kaydet	Save
+Lütfen bir saat seç	Please pick a time
+İleri bir saat seçilemez	You can't pick a future time
+Kaydedildi · {}	Saved · {}
+Geçmiş takvimi	History calendar
+Hepsi	All
+Bir kısmı	Some
+Hiçbiri	None
+İlaç yok	No medicines
+Bir güne dokun, o günün dozlarını gör.	Tap a day to see its doses.
+{} dozun {} tanesi alındı	{1} of {0} doses taken
+Bu günün dozlarının saati henüz gelmedi	These doses aren't due yet
+{} dozu	{} dose
+Unuttuğun bir dozu işaretlemek ya da alma saatini düzeltmek için doza dokun.	Tap a dose to mark one you forgot or fix the time it was taken.
+Bu gün ilaç yok	No medicines on this day
+Bu güne planlanmış bir doz bulunmuyor.	No doses were scheduled for this day.
