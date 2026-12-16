@@ -2877,7 +2877,7 @@ async function belgeAc(id) {
     <button class="btn danger" style="margin-top:.55rem" onclick="belgeSil('${b.id}')">${ic("trash", 18)} Belgeyi sil</button>
     <p class="hint">Paylaş ile doktoruna WhatsApp ya da e-postayla gönderebilirsin.</p>`, true);
   const d = await belgeDosyaOku(id), kutu = $("bGoster"); if (!kutu) return;
-  if (!d) { kutu.innerHTML = `<div class="bl-yok">${ic("info", 24)}<b>Dosya bu telefonda yok</b><span>Bu belgenin bilgileri yedekten geldi ama dosyası yedekte değildi.</span></div>`; return; }
+  if (!d) { kutu.innerHTML = `<div class="bl-yok">${ic("info", 24)}<b>Dosya bu telefonda yok</b><span>Bu belgenin bilgileri geldi ama dosyası gelmedi. Dosyayı getirmek için eski telefonda alınan belgeli yedeği yükle.</span></div>`; return; }
   if (belgeAcikUrl) URL.revokeObjectURL(belgeAcikUrl);
   const url = belgeAcikUrl = URL.createObjectURL(d.blob);
   kutu.innerHTML = d.tip === PDF
@@ -3376,8 +3376,12 @@ async function pushAbone(sessiz) {
   if (!S.aile && !(await tekKayit())) return false;
   try {
     const reg = await navigator.serviceWorker.ready;
+    const { anahtar } = await aileApi({ islem: "anahtar" }, true);
     let sub = await reg.pushManager.getSubscription();
-    if (!sub) { const { anahtar } = await aileApi({ islem: "anahtar" }, true); sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64Bayt(anahtar) }); }
+    // Sunucunun bildirim anahtarı değiştiyse eski abonelik sessizce çalışmaz: bırak ve yeni anahtarla yeniden abone ol
+    const eskiAnahtar = sub?.options?.applicationServerKey;
+    if (sub && eskiAnahtar && b64u(eskiAnahtar) !== String(anahtar).replace(/=+$/, "")) { await sub.unsubscribe().catch(() => {}); sub = null; }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64Bayt(anahtar) });
     await aileApi({ islem: "push", uid: S.aile.uid, token: S.aile.token, abonelik: sub.toJSON() });
     S.aile.push = true; kaydet();
     return true;
@@ -4129,7 +4133,7 @@ async function tasiBaslat() {
   } catch (e) { toast(e.kurulum ? "Taşıma şu an kullanılamıyor" : e.message === "Failed to fetch" ? "İnternet bağlantısı yok gibi görünüyor" : e.message); }
 }
 function tasiKodGoster(kod) {
-  const yeni = ESKI_ADRES && YENI_ADRES;
+  const yeni = ESKI_ADRES && YENI_ADRES, belgeSayi = S.profiller.reduce((t, p) => t + (p.belgeler?.length || 0), 0);
   sheetAc(`<div class="sh-head"><h3>${yeni ? "Yeni MediTime'a geç" : "Başka telefona taşı"}</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div>
     <div class="hk" style="margin-top:0;text-align:center"><div class="hint" style="margin:0">Taşıma kodun</div>
       <div style="font-size:2rem;font-weight:900;letter-spacing:.12em;color:var(--blue);margin:.3rem 0 .6rem;font-variant-numeric:tabular-nums">${tasiKodYaz(kod)}</div>
@@ -4138,6 +4142,8 @@ function tasiKodGoster(kod) {
       ${yeni ? `<li>Aşağıdaki düğmeye bas, yeni MediTime açılır.</li><li>Paylaş düğmesi → <b>Ana Ekrana Ekle</b>.</li><li>Ana ekrandaki yeni MediTime'ı aç, <b>“Eski MediTime'dan geliyorum”</b> de ve bu kodu yaz.</li><li>Her şey geldiyse eski MediTime simgesini ana ekrandan silebilirsin.</li>`
         : `<li>Yeni telefonda MediTime'ı aç.</li><li>Karşılama ekranında <b>“Eski MediTime'dan geliyorum”</b> de, ya da Ayarlar → Yedek → <b>Kodla getir</b>.</li><li>Bu kodu yaz.</li>`}</ol>
     ${yeni ? `<a class="btn gold" href="${YENI_ADRES}/#tasi=${kod}" target="_blank" rel="noopener">Yeni MediTime'ı aç</a>` : ""}
+    ${belgeSayi ? `<div class="notice n-em" style="margin-top:.4rem"><div class="ni">${ic("file", 20)}</div><div class="nt"><b>Sağlık Hafızam belgeleri kodla taşınmaz</b><span>${belgeSayi} belgenin fotoğrafı ve PDF'si bu kodla gitmez. Onları taşımak için belgeli yedek al ve yeni telefonda Ayarlar → Yedek → Yükle ile aç.</span></div></div>
+      <button class="btn soft" style="margin-top:.55rem" onclick="yedekIndir(true)">${ic("down", 18)} Belgeli yedek al</button>` : ""}
     <p class="hint" style="margin-top:.8rem">Kod 24 saat geçerli. Bilgilerin bu kodla şifrelenir; kodu bilmeyen kimse, biz dahil, açamaz. Kodu kimseyle paylaşma.</p>`, true);
 }
 async function tasiGetir(kod) {
@@ -4149,14 +4155,39 @@ async function tasiGetir(kod) {
     let v; try { v = await coz(key, j.veri); } catch { throw new Error("Kod yanlış görünüyor"); }
     if (!v?.S?.profiller) throw new Error("Bilgiler okunamadı");
     const n = v.S.profiller.reduce((s, p) => s + p.ilaclar.length, 0);
-    const dolu = S.profiller.some(p => p.ilaclar.length);
-    if (dolu && !confirm(`Gelen bilgilerde ${n} ilaç var. Bu telefondaki şimdiki bilgilerin yerine geçsin mi?`)) return;
+    const dolu = S.profiller.some(p => p.ilaclar.length), uyari = aileUyari(S.aile, v.S);
+    if ((dolu || uyari) && !confirm(`Gelen bilgilerde ${n} ilaç var. Bu telefondaki şimdiki bilgilerin yerine geçsin mi?${uyari}`)) return;
+    const not = await kimlikDevral(S.aile, v.S);
     S = v.S; S.ayar.hosgeldin = true; kaydet();
     if (location.hash) history.replaceState(null, "", location.pathname);
-    toast(`${n} ilaç ve bütün kayıtların geldi ✓`);
-    setTimeout(() => location.reload(), 900);
+    const belge = S.profiller.reduce((t, p) => t + (p.belgeler?.length || 0), 0);
+    toast(not || (belge ? `${n} ilaç geldi ✓ Belgelerin için belgeli yedeği yükle` : `${n} ilaç ve bütün kayıtların geldi ✓`));
+    setTimeout(() => location.reload(), not || belge ? 2600 : 900);
   } catch (e) { toast(e.message === "Failed to fetch" ? "İnternet bağlantısı yok gibi görünüyor" : e.message); }
 }
+// Yedekten ya da taşıma koduyla bilgiler gelince bildirim/aile kimliği bu telefona devredilir.
+// eski: bu telefonun önceki kimliği, yeni: gelen bilgiler (S). Bir uyarı metni döner (yoksa "").
+async function kimlikDevral(eski, yeni) {
+  // Bu telefonun önceki kimliği sunucudan silinsin; yoksa artık olmayan ilaçlar için bildirim gelmeye devam eder
+  if (eski?.uid && eski.uid !== yeni.aile?.uid) { try { await aileApi({ islem: "ayril", uid: eski.uid, token: eski.token }); } catch {} }
+  if (!yeni.aile) { delete yeni.aileDevral; return ""; }
+  try {
+    // Şifre yenilenir: eski telefon bir sonraki bağlantısında gruptan çıkar, iki telefon aynı kimliği kullanmaz
+    const j = await aileApi({ islem: "devral", uid: yeni.aile.uid, token: yeni.aile.token });
+    yeni.aile.token = j.token; yeni.aile.push = false; delete yeni.aileDevral;
+    return "";
+  } catch (e) {
+    if (e.cikis) {
+      const aile = yeni.aile.rol !== "tek";
+      delete yeni.aile; delete yeni.aileSon; delete yeni.aileDevral;
+      return aile ? "Aile grubu bağlantısı geri getirilemedi. Gerekirse Ailem'den yeniden katıl." : "";
+    }
+    yeni.aileDevral = true; // internet yoksa uygulama bir sonraki açılışta yeniden dener
+    return "";
+  }
+}
+const aileUyari = (eski, yeni) => eski?.uid && eski.rol !== "tek" && eski.uid !== yeni?.aile?.uid ? "\n\nBu telefonun aile grubu bağlantısı da kaldırılacak." : "";
+
 // Ayda bir, kapatılabilir yedek hatırlatması (ilaç eklenmişse)
 function yedekZamani() {
   const a = S.ayar, son = Math.max(a.sonYedek || 0, a.yedekSonra || 0, a.ilkKullanim || Date.now());
@@ -4198,7 +4229,7 @@ $("yedekInp").onchange = function () {
     if (v.uygulama === "ilac-saatim" && v.surum === 2 && v.veri?.profiller) yeni = v.veri;
     else if (v.uygulama === "ilac-saatim" && Array.isArray(v.ilaclar)) { localStorage.setItem("is_ilaclar", JSON.stringify(v.ilaclar)); localStorage.setItem("is_kayit", JSON.stringify(v.kayit || {})); localStorage.removeItem(ANAHTAR); yeni = yukleVeri(); }
     else throw 0;
-    if (!confirm(`Yedekte ${yeni.profiller.length} kişi ve ${yeni.profiller.reduce((s, p) => s + p.ilaclar.length, 0)} ilaç var. Şimdiki bilgilerin yerine yüklensin mi?`)) return;
+    if (!confirm(`Yedekte ${yeni.profiller.length} kişi ve ${yeni.profiller.reduce((s, p) => s + p.ilaclar.length, 0)} ilaç var. Şimdiki bilgilerin yerine yüklensin mi?${aileUyari(S.aile, yeni)}`)) return;
     const dosyalar = Object.entries(v.belgeDosyalar || {});
     if (dosyalar.length) {
       toast("Belgeler yükleniyor…");
@@ -4207,7 +4238,9 @@ $("yedekInp").onchange = function () {
       catch { toast("Belgelerin bir kısmı yüklenemedi (telefonda yer kalmamış olabilir)"); }
       BURL.clear();
     }
-    S = yeni; kaydet(); sheetKapat(true); ciz(); toast("Yedek yüklendi ✓");
+    const not = await kimlikDevral(S.aile, yeni);
+    S = yeni; kaydet(); sheetKapat(true); ciz(); toast(not || "Yedek yüklendi ✓");
+    adlariYaz(); if (!S.tasindi) { if (S.aile) aileSenk(); pushAbone(true); }
   }).catch(() => toast("Bu dosya bir MediTime yedeği değil"));
 };
 let kurulum = null;
@@ -4278,7 +4311,7 @@ if ("serviceWorker" in navigator) {
 
 ciz();
 if (S.ayar.hosgeldin) setTimeout(() => ui.katil ? ailemAc(ui.katil) : izinEkrani(true), 700);
-if (!S.tasindi) { if (S.aile) aileSenk(); pushAbone(true); }
+if (!S.tasindi) (S.aileDevral ? kimlikDevral(null, S).then(() => kaydet()) : Promise.resolve()).then(() => { if (S.aile) aileSenk(); pushAbone(true); });
 if (location.hash.startsWith("#tasi=")) setTimeout(() => tasiGetir(location.hash.slice(6)), 600);
 setInterval(() => { if (S.aile && !S.tasindi && !document.hidden) aileSenk(); }, 120000);
 if (!S.ayar.hosgeldin) karsilama();

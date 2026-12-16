@@ -11,6 +11,7 @@
 // POST { islem: "aldim", uid, token, gun, anahtarlar } → bildirimdeki "Aldım" düğmesi
 // POST { islem: "yeniKod", uid, token }        → (takip eden) süresi dolan davet kodunun yerine yenisini al (48 saat geçerli)
 // POST { islem: "ayril", uid, token }          → gruptan ayrıl, bu telefonun verilerini sil
+// POST { islem: "devral", uid, token }         → (yedekten/taşımayla gelen telefon) kimliği devral: yeni şifre al, eski telefonun bağlantısı kesilir
 // POST { islem: "tasiKoy", id, veri }         → yeni adrese taşınma: şifreli yedeği 24 saat sakla (sunucu kodu ve içeriği bilmez)
 // POST { islem: "tasiAl", id }                → şifreli yedeği geri ver
 // GET  ?islem=anahtar                          → bildirim için genel anahtar
@@ -151,9 +152,17 @@ async function pushGonder(uid, u, yuk) {
   if (!u?.push) return false;
   try {
     await webpush.sendNotification(u.push, JSON.stringify({ ...yuk, dil: u.dil === "en" ? "en" : "tr" }), { TTL: 3600, urgency: "high" });
+    if (u.push403) { delete u.push403; await yaz("uye:" + uid, u); }
     return true;
   } catch (e) {
-    if (e.statusCode === 404 || e.statusCode === 410) { delete u.push; await yaz("uye:" + uid, u); }
+    // 404/410: abonelik artık yok. 403: abonelik başka bir bildirim anahtarıyla yapılmış (art arda 3 kez olursa geçersiz say).
+    // Silinen aboneliği telefon, uygulama bir sonraki açılışında kendiliğinden yeniden kaydeder.
+    if (e.statusCode === 404 || e.statusCode === 410) { delete u.push; delete u.push403; await yaz("uye:" + uid, u); }
+    else if (e.statusCode === 403) {
+      u.push403 = (u.push403 || 0) + 1;
+      if (u.push403 >= 3) { delete u.push; delete u.push403; }
+      await yaz("uye:" + uid, u);
+    }
     else console.error("Bildirim gönderilemedi:", e.statusCode || e.message);
     return false;
   }
@@ -368,7 +377,8 @@ export default async function handler(req, res) {
       const gun = temiz(b.gun, 10);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(gun)) return res.status(400).json({ hata: "Gün okunamadı." });
       u.uzak = u.uzak || {};
-      for (const k of Object.keys(u.uzak)) if (k < gun.slice(0, 8)) delete u.uzak[k];
+      const sinirGun = gunKaydir(gun, -8);   // son 8 günü tut (ay başında dünkü kayıtlar silinmesin)
+      for (const k of Object.keys(u.uzak)) if (k < sinirGun) delete u.uzak[k];
       u.uzak[gun] = u.uzak[gun] || {};
       for (const k of (Array.isArray(b.anahtarlar) ? b.anahtarlar : []).slice(0, 10)) u.uzak[gun][temiz(k, 40)] = { d: "ok", t: Date.now() };
       u.sonAldim = Date.now();
@@ -386,6 +396,15 @@ export default async function handler(req, res) {
       await kodVer(u.aid, aile);
       await yaz("aile:" + u.aid, aile);
       return res.status(200).json({ kod: aile.kod, kodBitis: aile.kodBitis });
+    }
+
+    if (islem === "devral") {
+      // Yedekten ya da taşıma koduyla gelen telefon bu kimliği devralır. Şifre yenilenir: eski telefonun elindeki
+      // şifre geçersiz olur, bir sonraki bağlantısında gruptan çıkarılır ve aynı kişiye iki telefondan bildirim gitmez.
+      u.token = crypto.randomBytes(18).toString("base64url");
+      delete u.push; delete u.push403;   // yeni telefon kendi aboneliğini kaydedecek
+      await yaz("uye:" + uid, u);
+      return res.status(200).json({ token: u.token, rol: u.rol });
     }
 
     if (islem === "ayril") {
