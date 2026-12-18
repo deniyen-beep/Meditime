@@ -1161,7 +1161,7 @@ Düzenle	Edit
 Belgeyi sil	Delete document
 Paylaş ile doktoruna WhatsApp ya da e-postayla gönderebilirsin.	Use Share to send it to your doctor by WhatsApp or email.
 Dosya bu telefonda yok	The file isn't on this phone
-Bu belgenin bilgileri yedekten geldi ama dosyası yedekte değildi.	This document's details came from a backup, but the file itself wasn't in it.
+Bu belgenin bilgileri geldi ama dosyası gelmedi. Dosyayı getirmek için eski telefonda alınan belgeli yedeği yükle.	This document's details arrived, but the file didn't. To get the file, restore the backup with documents taken on your old phone.
 PDF'yi aç	Open PDF
 Bu belge silinsin mi? Geri alınamaz.	Delete this document? This can't be undone.
 Belge silindi	Document deleted
@@ -1172,3 +1172,10 @@ Belgeli yedek daha büyük bir dosyadır. iCloud Drive'a kaydedersen telefon de�
 Belgeler hazırlanıyor…	Preparing documents…
 Belgeler yükleniyor…	Restoring documents…
 Belgelerin bir kısmı yüklenemedi (telefonda yer kalmamış olabilir)	Some documents couldn't be restored (phone storage may be full)
+Gelen bilgilerde {} ilaç var. Bu telefondaki şimdiki bilgilerin yerine geçsin mi? Bu telefonun aile grubu bağlantısı da kaldırılacak.	The incoming data has {} medicines. Replace the data on this phone? This phone's family group connection will also be removed.
+Yedekte {} kişi ve {} ilaç var. Şimdiki bilgilerin yerine yüklensin mi? Bu telefonun aile grubu bağlantısı da kaldırılacak.	The backup has {} people and {} medicines. Replace your current data? This phone's family group connection will also be removed.
+Aile grubu bağlantısı geri getirilemedi. Gerekirse Ailem'den yeniden katıl.	The family group connection couldn't be restored. If needed, rejoin from My Family.
+{} ilaç geldi ✓ Belgelerin için belgeli yedeği yükle	{} medicines arrived ✓ Restore the backup with documents to get your documents
+Sağlık Hafızam belgeleri kodla taşınmaz	Health Records documents don't move with the code
+{} belgenin fotoğrafı ve PDF'si bu kodla gitmez. Onları taşımak için belgeli yedek al ve yeni telefonda Ayarlar → Yedek → Yükle ile aç.	The photos and PDFs of {} documents don't move with this code. To move them, take a backup with documents and open it on the new phone via Settings → Backup → Load.
+Belgeli yedek al	Back up with documents
