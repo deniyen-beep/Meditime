@@ -148,6 +148,15 @@ function aksamMesaji(u, z, en) {
   return { sorun: true, baslik: `${ad} bugün ${bugunR.kacan.length} dozu almadı`, govde };
 }
 
+// Telefondan gelen bir ilacın sadece hatırlatma için gereken alanları (ad yok; ad sadece şifreli "gizli" içinde)
+const ilacTemiz = m => ({
+  id: temiz(m?.id, 16), plan: temiz(m?.plan, 10),
+  gizli: typeof m?.gizli === "string" && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(m.gizli) && m.gizli.length < 2400 ? m.gizli : undefined,
+  gunler: (Array.isArray(m?.gunler) ? m.gunler : []).map(Number).filter(n => n >= 0 && n <= 6), aralik: Number(m?.aralik) || 2,
+  saatler: (Array.isArray(m?.saatler) ? m.saatler : []).filter(s => /^\d{2}:\d{2}$/.test(s)).slice(0, 12),
+  baslangic: temiz(m?.baslangic, 10), bitis: temiz(m?.bitis, 10), durdu: temiz(m?.durdu, 10)
+});
+
 async function pushGonder(uid, u, yuk) {
   if (!u?.push) return false;
   try {
@@ -194,17 +203,19 @@ async function tara(site) {
       const z = yerelZaman(u.ozet.tz), once = (u.ozet.once || []).filter(n => n > 0 && n <= 240).sort((a, b) => a - b);
       // Gece yarısını geçen dozlar için yarının ilk dozlarına da "önceden" hatırlatma
       const yarin = { gun: new Date(Date.parse(z.gun + "T12:00:00Z") + 864e5).toISOString().slice(0, 10), hg: (z.hg + 1) % 7 };
-      for (const d of bugunkuDozlar(u.ozet, yarin)) {
+      // Ana profil + bu telefondaki diğer profiller. Aile uyarıları ve akşam özeti sadece ana profil için.
+      const profiller = [{ pid: u.ozet.pid, ilaclar: u.ozet.ilaclar, ana: true }, ...(u.ozet.ek || [])];
+      for (const pr of profiller) for (const d of bugunkuDozlar(pr, yarin)) {
         const fark = dkS(d.saat) + 1440 - z.dk, kim = `${yarin.gun}:${uid}:${d.key}`, o = once.find(n => fark > 0 && fark <= n);
         if (o == null || !(await birKez(`h:${kim}:o${o}`, 86400))) continue;
         for (const n of once.filter(n => n > o)) await birKez(`h:${kim}:o${n}`, 86400);
         if (await pushGonder(uid, u, { tip: "once", dk: fark, saat: d.saat, uid, ilac: d.m.id, baslik: M(u, `${fark} dk sonra ilaç zamanı`, `Medicine time in ${fark} min`), govde: M(u, `Saat ${d.saat}`, `At ${d.saat}`), tag: `once-${yarin.gun}-${d.saat}` })) gonderilen++;
       }
-      for (const d of bugunkuDozlar(u.ozet, z)) {
+      for (const pr of profiller) for (const d of bugunkuDozlar(pr, z)) {
         if (alindiMi(u, z.gun, d.key)) continue;
         const fark = dkS(d.saat) - z.dk, kim = `${z.gun}:${uid}:${d.key}`;
         const govde = M(u, `Saat ${d.saat} · ayrıntılar için dokun`, `At ${d.saat} · tap for details`), bilgi = { saat: d.saat, uid, ilac: d.m.id };
-        const veri = { dozlar: [[u.ozet.pid, d.key]], gun: z.gun, uzak: { uid, token: u.token } };
+        const veri = { dozlar: [[pr.pid, d.key]], gun: z.gun, uzak: { uid, token: u.token } };
         // 1) İlaçtan önce (en yakın süre için bir kez)
         const o = once.find(n => fark > 0 && fark <= n);
         if (o != null && await birKez(`h:${kim}:o${o}`, 86400)) {
@@ -220,7 +231,7 @@ async function tara(site) {
         }
         // 3) Gecikince takip eden kişiye haber
         const gec = u.gecikme || 30;
-        if (-fark >= gec && -fark < gec + 240) for (const [tid, t] of Object.entries(uyeler)) {
+        if (pr.ana && -fark >= gec && -fark < gec + 240) for (const [tid, t] of Object.entries(uyeler)) {
           if (tid === uid || t.rol !== "takipci" || !t.push) continue;
           if (!(await birKez(`t:${tid}:${kim}`, 86400))) continue;
           if (await pushGonder(tid, t, { ...bilgi, tip: "aile", uyeAd: u.ad, dk: -fark, baslik: M(t, `${u.ad} ilacını almadı`, `${u.ad} hasn't taken a dose`), govde: M(t, `Saat ${d.saat} dozu ${-fark} dakikadır bekliyor. Bir arayıp sormak ister misin?`, `The ${d.saat} dose has been waiting ${-fark} minutes. Want to give them a call?`), tag: `aile-${kim}`, israr: true })) gonderilen++;
@@ -339,19 +350,15 @@ export default async function handler(req, res) {
         u.ozet = {
           pid: temiz(o.pid, 20), tz: Math.max(-720, Math.min(840, Number.isFinite(Number(o.tz)) ? Number(o.tz) : 180)),
           once: (Array.isArray(o.once) ? o.once : []).map(Number).filter(n => n > 0 && n <= 240).slice(0, 4),
-          ilaclar: o.ilaclar.slice(0, 40).map(m => ({
-            id: temiz(m.id, 16), plan: temiz(m.plan, 10),
-            gizli: typeof m.gizli === "string" && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(m.gizli) && m.gizli.length < 2400 ? m.gizli : undefined,
-            gunler: (Array.isArray(m.gunler) ? m.gunler : []).map(Number).filter(n => n >= 0 && n <= 6), aralik: Number(m.aralik) || 2,
-            saatler: (Array.isArray(m.saatler) ? m.saatler : []).filter(s => /^\d{2}:\d{2}$/.test(s)).slice(0, 12),
-            baslangic: temiz(m.baslangic, 10), bitis: temiz(m.bitis, 10), durdu: temiz(m.durdu, 10)
-          })),
+          ilaclar: o.ilaclar.slice(0, 40).map(ilacTemiz),
+          // Bu telefondaki diğer profiller (annem, çocuğum…): sadece bu telefona hatırlatma için; aileyle paylaşılmaz
+          ek: (Array.isArray(o.ek) ? o.ek : []).slice(0, 8).map(e => ({ pid: temiz(e?.pid, 20), ilaclar: (Array.isArray(e?.ilaclar) ? e.ilaclar : []).slice(0, 40).map(m => ({ ...ilacTemiz(m), gizli: undefined })) })).filter(e => e.pid && e.ilaclar.length),
           kayit: {}
         };
         for (const [gun, gv] of Object.entries(o.kayit || {}).slice(-8)) {
           if (!/^\d{4}-\d{2}-\d{2}$/.test(gun)) continue;
           u.ozet.kayit[gun] = {};
-          for (const [k, v] of Object.entries(gv || {}).slice(0, 80)) if (v && (v.d === "ok" || v.d === "skip")) u.ozet.kayit[gun][temiz(k, 40)] = { d: v.d, t: Number(v.t) || 0 };
+          for (const [k, v] of Object.entries(gv || {}).slice(0, 300)) if (v && (v.d === "ok" || v.d === "skip")) u.ozet.kayit[gun][temiz(k, 40)] = { d: v.d, t: Number(v.t) || 0 };
         }
         if (!u.ilk) u.ilk = Date.now();
         if (o.gecikme) u.gecikme = Math.max(10, Math.min(180, Number(o.gecikme) || 30));

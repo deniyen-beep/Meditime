@@ -29,6 +29,7 @@ Proje sahibi bir lise öğrencisi; uygulama gerçek hastalar ve aileleri için. 
   - `ilac.js`, `_gemini.js`: kutudan ilaç tanıma. `eczane.js`: eczaneler. `takvim.js`: takvim dosyası.
 - Tarama tetikleyicileri: cron-job.org (ana) ve `.github/workflows/meditime-bildirim.yml` (yedek). İkisi de `CRON_SECRET` ile yetki alır (`Authorization: Bearer ...` ya da `?anahtar=...`; adresteki `anahtar` header'dan önce gelir). İzleme: UptimeRobot → `/api/aile?islem=durum` (son tarama 15 dakikadan eskiyse 503).
 - Kimlik: her telefonun sunucuda bir `uid` + `token`'ı var (`S.aile`, rol `tek` / `takip` / `takipci`). Yedekten ya da taşıma koduyla gelen telefon `kimlikDevral()` ile kimliği devralır (sunucuda `islem: "devral"` şifreyi yeniler, eski telefonun bağlantısı kesilir).
+- Kapalıyken bildirim bütün profiller için çalışır: `aileOzet()` ana profili `ilaclar` olarak, diğerlerini `ek` olarak (ad olmadan, sadece saatler) gönderir. Aile takipçisi sadece ana profili görür.
 - Sağlık Hafızam dosyaları IndexedDB'de (`meditime-belgeler`), bilgileri `p.belgeler` içinde. Taşıma kodu dosyaları taşımaz, belgeli yedek taşır.
 
 ## Yerelde çalıştırma ve test
@@ -36,6 +37,7 @@ Proje sahibi bir lise öğrencisi; uygulama gerçek hastalar ve aileleri için. 
 ```bash
 DEPO_BELLEK=1 PORT=3300 node yerel-sunucu.js &      # http://localhost:3300
 node araclar/test/aile-tasi.cjs                     # taşıma / yedek / aile kimlik devri testi (iki telefon gibi)
+node araclar/test/coklu-profil.mjs                  # sunucu: kapalıyken bütün profillere hatırlatma (sunucu açmaya gerek yok)
 ```
 
 - Playwright ve Chromium ortamda hazır (`require('playwright')`); yeniden kurma.
