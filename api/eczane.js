@@ -1,6 +1,6 @@
 // MediTime — eczane servisi
 // GET ?islem=yakin&lat=..&lon=..   → yakındaki eczaneler (OpenStreetMap: Nominatim, yedek Overpass) ve bölge adı
-// GET ?islem=ara&il=..&ilce=..     → il/ilçe adından konum bulur, sonra yakındaki eczaneler
+// GET ?islem=ara&il=..&ilce=..&mahalle=.. → mahalle (yoksa ilçe) adından konum bulur, sonra yakındaki eczaneler
 // GET ?islem=nobetci&il=..&ilce=.. → bugünün nöbetçi eczaneleri (COLLECTAPI_KEY tanımlıysa)
 // Konum hiçbir yerde saklanmaz; sadece bu aramayı yapmak için kullanılır.
 import { sinirKontrol } from "./_limit.js";
@@ -43,12 +43,22 @@ async function bolge(lat, lon) {
   } catch { return { il: "", ilce: "", mahalle: "" }; }
 }
 
-// İl / ilçe adından koordinat
-async function bul(il, ilce) {
-  const q = encodeURIComponent([ilce, il, "Türkiye"].filter(Boolean).join(", "));
-  const j = await nominatim(`search?format=jsonv2&limit=1&countrycodes=tr&accept-language=tr&q=${q}`);
-  if (!Array.isArray(j) || !j.length) return null;
-  return { lat: +(+j[0].lat).toFixed(4), lon: +(+j[0].lon).toFixed(4) };
+// İl / ilçe / mahalle adından koordinat. Mahalle verilirse önce onu arar (ilçenin ortası 15 km uzakta olabilir);
+// bulunamazsa ilçeye döner. Bulunan yer seçilen ilçenin içinde değilse (aynı adlı başka mahalle) kabul edilmez.
+async function bul(il, ilce, mahalle) {
+  const ara = async parcalar => {
+    const q = encodeURIComponent([...parcalar, il, "Türkiye"].filter(Boolean).join(", "));
+    const j = await nominatim(`search?format=jsonv2&limit=1&countrycodes=tr&accept-language=tr&q=${q}`);
+    return Array.isArray(j) && j.length ? j[0] : null;
+  };
+  const kucuk = t => String(t || "").toLocaleLowerCase("tr");
+  if (mahalle) {
+    const m = await ara([mahalle, ilce]);
+    if (m && (!ilce || kucuk(m.display_name).includes(kucuk(ilce))) && (!il || kucuk(m.display_name).includes(kucuk(il))))
+      return { lat: +(+m.lat).toFixed(4), lon: +(+m.lon).toFixed(4), mahalle: true };
+  }
+  const j = await ara([ilce]);
+  return j ? { lat: +(+j.lat).toFixed(4), lon: +(+j.lon).toFixed(4), mahalle: false } : null;
 }
 
 const GUNLER = { Mo: "Pzt", Tu: "Sal", We: "Çar", Th: "Per", Fr: "Cum", Sa: "Cmt", Su: "Paz", PH: "Resmî tatil" };
@@ -140,12 +150,12 @@ export default async function handler(req, res) {
     if (q.islem === "yakin" || q.islem === "ara") {
       let lat = sayi(q.lat, 35, 43), lon = sayi(q.lon, 25, 45.5);
       if (q.islem === "ara") {
-        const k = await bul(temiz(q.il, 40), temiz(q.ilce, 40));
+        const k = await bul(temiz(q.il, 40), temiz(q.ilce, 40), temiz(q.mahalle, 50));
         if (!k) return res.status(404).json({ hata: "Bu il ve ilçeyi bulamadım. Yazımı kontrol et." });
-        ({ lat, lon } = k);
+        ({ lat, lon } = k); q.mahalleBulundu = k.mahalle;
       }
       if (lat == null || lon == null) return res.status(400).json({ hata: "Konum Türkiye sınırları içinde değil gibi görünüyor." });
-      const konum = q.islem === "ara" ? { il: temiz(q.il, 40), ilce: temiz(q.ilce, 40), mahalle: "" } : await bolge(lat, lon);
+      const konum = q.islem === "ara" ? { il: temiz(q.il, 40), ilce: temiz(q.ilce, 40), mahalle: q.mahalleBulundu ? temiz(q.mahalle, 50) : "", mahalleYok: !!q.mahalle && !q.mahalleBulundu } : await bolge(lat, lon);
       const liste = await eczaneler(lat, lon);
       res.setHeader("Cache-Control", "public, s-maxage=3600, max-age=600");
       return res.status(200).json({ merkez: { lat, lon }, konum, eczaneler: liste });
