@@ -1179,3 +1179,14 @@ Aile grubu bağlantısı geri getirilemedi. Gerekirse Ailem'den yeniden katıl.	
 Sağlık Hafızam belgeleri kodla taşınmaz	Health Records documents don't move with the code
 {} belgenin fotoğrafı ve PDF'si bu kodla gitmez. Onları taşımak için belgeli yedek al ve yeni telefonda Ayarlar → Yedek → Yükle ile aç.	The photos and PDFs of {} documents don't move with this code. To move them, take a backup with documents and open it on the new phone via Settings → Backup → Load.
 Belgeli yedek al	Back up with documents
+Hatırlatmalar için ana ekrana ekle	Add to Home Screen for reminders
+Önce ilaçlarını taşıma koduyla aktar	First move your medicines with a transfer code
+iPhone, Safari'deki bilgileri ana ekrandaki MediTime'a geçirmez. Önce taşıma kodu al, sonra ekle.	iPhone doesn't pass Safari's data to the Home Screen MediTime. Get a transfer code first, then add it.
+Ana ekrana taşı	Move to Home Screen
+iPhone, Safari'deki MediTime ile ana ekrandaki MediTime'ın bilgilerini ayrı tutar. İlaçların kaybolmasın diye önce bir taşıma kodu al.	iPhone keeps the data of MediTime in Safari and MediTime on the Home Screen separate. Get a transfer code first so your medicines aren't lost.
+Taşıma kodu al	Get transfer code
+Aşağıdaki düğmeye bas ve 10 haneli kodu not et ya da kopyala.	Tap the button below and note down or copy the 10-character code.
+Safari'nin altındaki Paylaş düğmesi → “Ana Ekrana Ekle” → “Ekle”.	Safari's Share button at the bottom → “Add to Home Screen” → “Add”.
+Ana ekrandan aç	Open from the Home Screen
+MediTime simgesine dokun, “Eski MediTime'dan geliyorum” de ve kodu yaz. İlaçların ve kayıtların gelir.	Tap the MediTime icon, choose “I'm coming from the old MediTime” and enter the code. Your medicines and records will arrive.
+Sağlık Hafızam belgelerin varsa onları belgeli yedekle taşı.	If you have Health Records documents, move them with a backup that includes documents.

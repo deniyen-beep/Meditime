@@ -1875,6 +1875,9 @@ function bugunCiz() {
   if (ESKI_ADRES && YENI_ADRES) h += `<div class="a2-not">` + (S.tasindi
     ? `<div class="notice n-em" onclick="tasiKodGoster('${esc(S.tasiKod || "")}')"><div class="ni">${ic("check", 20, 2)}</div><div class="nt"><b>Bilgilerin yeni MediTime'a hazır</b><span>Yeni MediTime'ı kullan; bu uygulama artık bildirim göndermez. Kodu tekrar görmek için dokun.</span></div></div>`
     : `<div class="notice n-em" onclick="tasiBaslat()"><div class="ni">${ic("share", 20, 2)}</div><div class="nt"><b>MediTime yeni adresine taşındı</b><span>Bilgilerini tek dokunuşla yeni MediTime'a aktar. İlaçların, kayıtların ve ailen gelir.</span></div><button class="pill-btn">Taşı</button></div>`) + `</div>`;
+  // iPhone'da Safari ile ana ekrandaki uygulama bilgileri ayrı tutar: Safari'de ilaç girenler ana ekrana geçince boş liste görmesin
+  if (iPhoneMu() && !anaEkrandaMi() && !S.tasindi && S.profiller.some(x => x.ilaclar.length))
+    h += `<div class="a2-not"><div class="notice n-warn" onclick="iosTasiRehber()"><div class="ni">${ic("share", 20, 2)}</div><div class="nt"><b>Hatırlatmalar için ana ekrana ekle</b><span>iPhone, Safari'deki bilgileri ana ekrandaki MediTime'a geçirmez. Önce taşıma kodu al, sonra ekle.</span></div><button class="pill-btn" onclick="event.stopPropagation();iosTasiRehber()">Nasıl?</button></div></div>`;
   if (!p.ilaclar.length) {
     const takipci = S.aile?.rol === "takipci";
     return h + `<div class="empty"><div class="art">${hap("kapsul", "#F2C14E", "#FFFFFF", 64)}${hap("tablet", "#F4F1EA", null, 54)}</div><h3>${takipci ? "Kendi ilaçların" : "İlk ilacını ekleyelim"}</h3>
@@ -3174,6 +3177,17 @@ function izinEkrani(otomatik) {
     <div class="iz-btn"><button onclick="izinSonra()">Sonra</button><button onclick="${n === "default" ? "izinIste()" : "izinRehber()"}">${n === "default" ? "İzin Ver" : "Nasıl yapılır?"}</button></div></div>`;
   document.body.appendChild(d);
 }
+// iPhone + Safari: ilaçları ana ekrandaki uygulamaya taşıma rehberi
+function iosTasiRehber() {
+  const adim = (no, b, s) => `<div style="display:flex;gap:.8rem;align-items:flex-start;margin:.75rem 0"><span style="flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--em-soft);color:var(--blue);font-weight:900;display:grid;place-items:center">${no}</span><span style="display:flex;flex-direction:column;gap:.15rem"><b>${b}</b><span style="color:var(--ink2)">${s}</span></span></div>`;
+  sheetAc(`<div class="sh-head"><h3>Ana ekrana taşı</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div>
+    <p style="color:var(--ink2);margin:0 0 .9rem">iPhone, Safari'deki MediTime ile ana ekrandaki MediTime'ın bilgilerini ayrı tutar. İlaçların kaybolmasın diye önce bir taşıma kodu al.</p>
+    ${adim(1, "Taşıma kodu al", "Aşağıdaki düğmeye bas ve 10 haneli kodu not et ya da kopyala.")}
+    ${adim(2, "Ana ekrana ekle", "Safari'nin altındaki Paylaş düğmesi → “Ana Ekrana Ekle” → “Ekle”.")}
+    ${adim(3, "Ana ekrandan aç", "MediTime simgesine dokun, “Eski MediTime'dan geliyorum” de ve kodu yaz. İlaçların ve kayıtların gelir.")}
+    <button class="btn gold" style="margin-top:.6rem" onclick="sheetKapat(true);tasiBaslat()">${ic("share", 18)} Taşıma kodu al</button>
+    <p class="hint">Sağlık Hafızam belgelerin varsa onları belgeli yedekle taşı.</p>`, true);
+}
 function izinSonra() { S.ayar.izinSonra = Date.now(); kaydet(); $("izinBg")?.remove(); }
 async function izinIste() {
   try { await Notification.requestPermission(); } catch {}
@@ -3308,15 +3322,23 @@ async function coz(key, s) {
   return JSON.parse(new TextDecoder().decode(await ksub.decrypt({ name: "AES-GCM", iv: b64Bayt(iv) }, key, b64Bayt(ct))));
 }
 const gizliBilgi = m => ({ ad: m.ad, guc: m.guc, miktar: miktarYaz(m), form: m.form, renk1: m.renk1, renk2: m.renk2, nasil: m.nasil });
+const planBilgi = m => ({ id: m.id, plan: m.plan, gunler: m.gunler, aralik: m.aralik, saatler: m.saatler, baslangic: m.baslangic, bitis: m.bitis, durdu: m.durdu });
 async function aileOzet() {
   const p = S.profiller[0], kayit = {};
-  for (let i = 0; i < 8; i++) { const g = gunEkle(bugun(), -i); if (p.kayit[g]) kayit[g] = Object.fromEntries(Object.entries(p.kayit[g]).filter(([k]) => !k.includes("@~"))); }
+  // "Aldım" kayıtları bütün profillerden (ilaç kimlikleri profiller arasında benzersiz); sunucu alınan dozu tekrar hatırlatmasın
+  for (let i = 0; i < 8; i++) {
+    const g = gunEkle(bugun(), -i), gk = {};
+    for (const x of S.profiller) for (const [k, v] of Object.entries(x.kayit[g] || {})) if (!k.includes("@~")) gk[k] = v;
+    if (Object.keys(gk).length) kayit[g] = gk;
+  }
+  // Bu telefondaki diğer profiller: sadece saatler gider (ad yok), uygulama kapalıyken onlara da hatırlatma gelsin. Aileyle paylaşılmaz.
+  const ek = S.profiller.slice(1).map(x => ({ pid: x.id, ilaclar: x.ilaclar.filter(m => m.plan !== "gerekirse").map(planBilgi) })).filter(x => x.ilaclar.length);
   // Sadece takip edilen kişi, ilaç adlarını takip eden kişinin açık anahtarıyla şifreleyip gönderir
   const key = S.aile.rol === "takip" && S.aile.ozel && S.aile.hedef ? await ortakAnahtar(S.aile.ozel, S.aile.hedef) : null;
   const ilaclar = [];
   for (const m of p.ilaclar.filter(m => m.plan !== "gerekirse"))
-    ilaclar.push({ id: m.id, plan: m.plan, gunler: m.gunler, aralik: m.aralik, saatler: m.saatler, baslangic: m.baslangic, bitis: m.bitis, durdu: m.durdu, gizli: key ? await sifrele(key, gizliBilgi(m)) : undefined });
-  return { pid: p.id, ad: gorunenAd(p) === "Ben" ? (S.ayar.isim || "Ben") : gorunenAd(p), tz: -new Date().getTimezoneOffset() + saatKayma(), once: onceListe(), ilaclar, kayit };
+    ilaclar.push({ ...planBilgi(m), gizli: key ? await sifrele(key, gizliBilgi(m)) : undefined });
+  return { pid: p.id, ad: gorunenAd(p) === "Ben" ? (S.ayar.isim || "Ben") : gorunenAd(p), tz: -new Date().getTimezoneOffset() + saatKayma(), once: onceListe(), ilaclar, ek, kayit };
 }
 // Takip eden kişinin telefonunda: üyelerin şifreli ilaç bilgilerini çöz ve listeye ekle
 async function aileCoz(uyeler) {
@@ -3337,7 +3359,8 @@ async function adlariYaz(uyeler) {
   try {
     const c = await caches.open("meditime-adlar");
     if (!S.aile) { await c.delete("/_adlar.json"); return; }
-    const benim = Object.fromEntries(S.profiller[0].ilaclar.map(m => [m.id, [m.ad, m.guc].filter(Boolean).join(" ")]));
+    // Diğer profillerin ilaçlarında kişinin adı da görünsün: "Beloc 50 mg (Annem)"
+    const benim = Object.fromEntries(S.profiller.flatMap((p, i) => p.ilaclar.map(m => [m.id, [m.ad, m.guc].filter(Boolean).join(" ") + (i ? ` (${gorunenAd(p)})` : "")])));
     const harita = { [S.aile.uid]: benim };
     for (const x of uyeler || []) if (x.adlar) harita[x.id] = x.adlar;
     await c.put("/_adlar.json", new Response(JSON.stringify(harita), { headers: { "Content-Type": "application/json" } }));
@@ -3351,8 +3374,11 @@ async function aileSenk() {
   try {
     const j = await aileApi({ islem: "senk", uid: S.aile.uid, token: S.aile.token, ozet: await aileOzet(), dil: window.DIL, aksam: S.aile.rol === "takipci" ? (S.aile.aksam || "her") : undefined });
     // Bildirimdeki "Aldım" ile sunucuya düşen kayıtları uygulamaya işle
-    const pid = S.profiller[0].id;
-    for (const [gun, gv] of Object.entries(j.uzak || {})) for (const key of Object.keys(gv)) if (!(S.profiller[0].kayit[gun] || {})[key]) al(pid, key, gun, true);
+    // Kayıt, ilacın ait olduğu profile işlenir
+    for (const [gun, gv] of Object.entries(j.uzak || {})) for (const key of Object.keys(gv)) {
+      const p = S.profiller.find(x => x.ilaclar.some(m => m.id === key.split("@")[0])) || S.profiller[0];
+      if (!(p.kayit[gun] || {})[key]) al(p.id, key, gun, true);
+    }
     if (j.uyeler) j.uyeler = await aileCoz(j.uyeler);
     if (j.takipciAcik && !S.aile.hedef) S.aile.hedef = j.takipciAcik;
     S.aileSon = { ...j, t: Date.now() }; if ("kodBitis" in j) { S.aile.kod = j.kod || null; S.aile.kodBitis = j.kodBitis; } else S.aile.kod = j.kod || S.aile.kod;
