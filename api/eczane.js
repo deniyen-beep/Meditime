@@ -72,7 +72,7 @@ async function nominatimEczane(lat, lon) {
     const l = (Array.isArray(j) ? j : []).filter(x => x.type === "pharmacy" || /eczane/i.test(x.name || "")).map(x => {
       const a = x.address || {}, t = x.extratags || {};
       const adres = [a.road ? `${a.road}${a.house_number ? " No: " + a.house_number : ""}` : "", a.suburb || a.quarter || "", a.town || a.county || a.city_district || ""].filter(Boolean).join(", ");
-      return { ad: temiz(x.name || "Eczane", 60), lat: +x.lat, lon: +x.lon, adres: temiz(adres, 120), tel: temiz(t.phone || t["contact:phone"] || "", 30), saat: saatYaz(t.opening_hours) };
+      return { ad: temiz(x.name || "Eczane", 60), lat: +x.lat, lon: +x.lon, adres: temiz(adres, 120), tel: temiz(t.phone || t["contact:phone"] || "", 30), saat: saatYaz(t.opening_hours), oh: temiz(t.opening_hours, 200) };
     });
     if (l.length >= 5 || d > 0.05) return l;
   }
@@ -101,7 +101,7 @@ async function overpassEczane(lat, lon) {
     const t = e.tags || {};
     const elat = e.lat ?? e.center?.lat, elon = e.lon ?? e.center?.lon;
     const adres = [t["addr:street"] ? `${t["addr:street"]}${t["addr:housenumber"] ? " No: " + t["addr:housenumber"] : ""}` : "", t["addr:district"] || t["addr:suburb"] || "", t["addr:city"] || ""].filter(Boolean).join(", ");
-    return { ad: temiz(t.name || t["name:tr"] || "Eczane", 60), lat: elat, lon: elon, adres: temiz(adres, 120), tel: temiz(t.phone || t["contact:phone"] || "", 30), saat: saatYaz(t.opening_hours) };
+    return { ad: temiz(t.name || t["name:tr"] || "Eczane", 60), lat: elat, lon: elon, adres: temiz(adres, 120), tel: temiz(t.phone || t["contact:phone"] || "", 30), saat: saatYaz(t.opening_hours), oh: temiz(t.opening_hours, 200) };
   }).filter(e => e.lat && e.lon);
 }
 

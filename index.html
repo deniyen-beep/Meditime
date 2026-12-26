@@ -531,6 +531,11 @@ select.inp{-webkit-appearance:none;appearance:none;background:transparent}
 .ezfav.on{color:var(--gold-deep);border-color:var(--gold-deep)}
 .ezfav.on svg path{fill:currentColor}
 .ezfavk{outline:2px solid var(--gold-soft)}
+.ezb .ezsaat{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;margin-top:.35rem;color:var(--ink)}
+.ezb .ezsaat span{display:inline;margin:0;color:inherit;font-size:inherit}
+.ezb .ezsaat i{width:.55rem;height:.55rem;border-radius:50%;display:inline-block;margin-right:.15rem}
+.ezb .ezsaat i.ac{background:#2E9B5F}.ezb .ezsaat i.kp{background:#C2564B}
+.ezb .ezgun span{display:inline;margin:0;font-size:inherit}
 .ezb .tag{display:inline-block;vertical-align:middle;margin:0 0 0 .3rem;font-size:.72rem}
 .ezfavk .caps svg path{fill:currentColor}
 .menu .wide{grid-column:span 2;flex-direction:row;align-items:center}
@@ -3639,7 +3644,9 @@ const EDEVLET = "https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulam
 const EZ = { sonuc: null, nobetci: null, seg: null, zaman: 0 };
 function eczaneAc() {
   sheetAc(`<div class="sh-head"><h3>Eczaneler</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div><div id="ezIc"></div>`, true);
-  if (EZ.sonuc && Date.now() - EZ.zaman < 20 * 60000) ezCiz(); else ezIzin();
+  // Bir kez konumla arayan kişiye açıklama ekranı tekrar gösterilmez; her açışta bulunduğu yerin konumu yeniden alınır
+  if (S.ayar.ezGps) ezKonum();
+  else if (EZ.sonuc && Date.now() - EZ.zaman < 20 * 60000) ezCiz(); else ezIzin();
 }
 function ezIzin(mesaj) {
   $("ezIc").innerHTML = `${mesaj ? `<div class="notice n-warn" style="border-top:0"><div class="ni">${ic("info", 18)}</div><div class="nt"><b>${esc(mesaj)}</b></div></div>` : ""}
@@ -3659,9 +3666,11 @@ function ezKonum() {
   if (!navigator.geolocation) return ezIzin("Bu telefon konum paylaşmayı desteklemiyor. İl ve ilçe seçerek arayabilirsin.");
   ezYukleniyor("Konumun bulunuyor…");
   navigator.geolocation.getCurrentPosition(
-    p => ezAra({ lat: p.coords.latitude.toFixed(3), lon: p.coords.longitude.toFixed(3) }),
-    e => ezIzin(e.code === 1 ? "Konum izni verilmedi. Telefonun ayarlarından izin verebilir ya da il ve ilçe seçebilirsin." : "Konumun bulunamadı. Tekrar deneyebilir ya da il ve ilçe seçebilirsin."),
-    { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+    p => { S.ayar.ezGps = true; kaydet(); EZ.sapma = p.coords.accuracy || 0; ezAra({ lat: p.coords.latitude.toFixed(4), lon: p.coords.longitude.toFixed(4) }); },
+    e => { if (e.code === 1) { delete S.ayar.ezGps; kaydet(); }
+      ezIzin(e.code === 1 ? "Konum izni verilmedi. Telefonun ayarlarından izin verebilir ya da il ve ilçe seçebilirsin." : "Konumun bulunamadı. Tekrar deneyebilir ya da il ve ilçe seçebilirsin."); },
+    // Tam konum: yaklaşık konum iPhone'da kilometrelerce sapabiliyor
+    { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
 }
 function ezElle() {
   const k = S.ayar.ezYer || EZ.sonuc?.konum || {};
@@ -3677,6 +3686,7 @@ function ezElle() {
 async function ezAra(k) {
   ezYukleniyor("Eczaneler aranıyor…");
   try {
+    if (!k.lat) EZ.sapma = 0;
     const q = k.lat ? `islem=yakin&lat=${k.lat}&lon=${k.lon}` : `islem=ara&il=${encodeURIComponent(k.il)}&ilce=${encodeURIComponent(k.ilce || "")}&mahalle=${encodeURIComponent(k.mahalle || "")}`;
     const r = await fetch("/api/eczane?" + q), j = await r.json();
     if (!r.ok) throw new Error(j.hata || "Eczaneler alınamadı");
@@ -3704,6 +3714,64 @@ function ezMesafeYaz(m) {
   const yurume = Math.max(1, Math.round(m / 80));
   return (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${sayiYaz(Math.round(m / 100) / 10)} km`) + (m < 2500 ? ` · ${yurume} dk yürüme` : "");
 }
+// OpenStreetMap çalışma saatlerini (ör. "Mo-Fr 08:30-19:00; Sa 09:00-17:00") haftalık tabloya çevirir; anlaşılmazsa null
+const OH_GUN = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], OH_KISA = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"], OH_UZUN = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+function ohCoz(oh) {
+  oh = String(oh || "").trim(); if (!oh) return null;
+  if (oh === "24/7") return Array.from({ length: 7 }, () => [[0, 1440]]);
+  const h = Array.from({ length: 7 }, () => []), dk = t => { const [a, b] = t.split(":").map(Number); return a * 60 + b; };
+  for (let kural of oh.split(";").map(x => x.trim()).filter(Boolean)) {
+    if (/^PH\b/.test(kural)) continue;
+    kural = kural.replace(/,\s*PH\b/g, "");
+    const m = kural.match(/^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))?(?:\s*,\s*(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*)?\s*(.*)$/);
+    if (!m) return null;
+    const gunler = [];
+    if (!m[1]) gunler.push(0, 1, 2, 3, 4, 5, 6);
+    else for (const par of m[1].split(",")) {
+      const [a, b] = par.split("-").map(x => OH_GUN.indexOf(x.trim()));
+      for (let i = a; ; i = (i + 1) % 7) { gunler.push(i); if (b < 0 || b === undefined || i === b) break; }
+    }
+    const zaman = m[2].trim();
+    let araliklar = [];
+    if (!/^(off|closed)$/i.test(zaman)) {
+      for (const z of zaman.split(",")) { const r = z.trim().match(/^(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$/); if (!r) return null; araliklar.push([dk(r[1]), dk(r[2]) <= dk(r[1]) ? dk(r[2]) + 1440 : dk(r[2])]); }
+    }
+    for (const g of gunler) h[g] = araliklar;
+  }
+  return h;
+}
+const ohSaat = m => { m %= 1440; return String(Math.floor(m / 60)).padStart(2, "0") + "." + String(m % 60).padStart(2, "0"); };
+// Şu an açık mı, ne zaman kapanır / açılır
+function ohDurum(h, simdi = new Date()) {
+  const g = (simdi.getDay() + 6) % 7, m = simdi.getHours() * 60 + simdi.getMinutes();
+  const dun = h[(g + 6) % 7].find(([a, b]) => b > 1440 && m < b - 1440);
+  if (dun) return { acik: true, kapanis: dun[1] - 1440 };
+  const bugun = h[g].find(([a, b]) => m >= a && m < b);
+  if (bugun) return bugun[1] >= 1440 && bugun[0] === 0 && h.every(x => x.length && x[0][0] === 0 && x[0][1] >= 1440) ? { acik: true, hep: true } : { acik: true, kapanis: bugun[1] };
+  for (let i = 0; i < 7; i++) {
+    const gg = (g + i) % 7, ar = h[gg].filter(([a]) => i > 0 || a > m).sort((x, y) => x[0] - y[0])[0];
+    if (ar) return { acik: false, acilis: ar[0], gun: i, gunNo: gg };
+  }
+  return null;
+}
+// "Pzt–Cum 08.30–19.00 · Cmt 09.00–17.00 · Paz kapalı"
+function ohOzet(h) {
+  const yaz = ar => ar.length ? ar.map(([a, b]) => b - a >= 1440 ? "24 saat" : `${ohSaat(a)}–${ohSaat(b)}`).join(", ") : "kapalı";
+  const grup = [];
+  for (let i = 0; i < 7; i++) { const y = yaz(h[i]); if (grup.length && grup.at(-1).y === y) grup.at(-1).son = i; else grup.push({ bas: i, son: i, y }); }
+  return grup.map(x => `<span>${OH_KISA[x.bas]}</span>${x.son > x.bas ? `–<span>${OH_KISA[x.son]}</span>` : ""} <span>${x.y}</span>`).join(" · ");
+}
+function ezSaatHtml(e, nob) {
+  if (nob) return `<span class="ezsaat"><i class="ac"></i><b>Açık</b> · <span>Nöbet sabah 08.30'a kadar sürer</span></span>`;
+  const h = ohCoz(e.oh);
+  if (!h) return e.saat ? `<span>Çalışma saatleri: ${esc(e.saat)}</span>` : `<span class="ezsaat" style="color:var(--ink2)"><span>Saat bilgisi yok · eczaneler genelde Pzt–Cmt 08.30–19.00 açık</span></span>`;
+  const d = ohDurum(h);
+  let durum = "";
+  if (d?.hep) durum = `<i class="ac"></i><b>7/24 açık</b>`;
+  else if (d?.acik) durum = `<i class="ac"></i><b>Açık</b> · <span>Kapanış ${ohSaat(d.kapanis)}</span>`;
+  else if (d) durum = `<i class="kp"></i><b>Kapalı</b> · <span>Açılış</span> <span>${d.gun === 0 ? "bugün" : d.gun === 1 ? "yarın" : OH_UZUN[d.gunNo]}</span> ${ohSaat(d.acilis)}`;
+  return `<span class="ezsaat">${durum}</span>${d?.hep ? "" : `<span class="ezgun">${ohOzet(h)}</span>`}`;
+}
 function normalSaat() { const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return d.getDay() !== 0 && m >= 510 && m < 1140; }
 // Favori eczane: ad + adres ile tanınır (iki kaynakta kimlik yok)
 const ezAnahtar = e => (String(e.ad || "") + "|" + String(e.adres || "").slice(0, 25)).toLocaleLowerCase("tr");
@@ -3713,7 +3781,11 @@ function ezFavDegis(i, kaynak) {
   const e = (EZ.liste || {})[kaynak]?.[i]; if (!e) return;
   if (ezFavMi(e)) { delete S.ayar.ezFav; toast("Favorilerden çıkarıldı"); }
   else { S.ayar.ezFav = { ad: e.ad, adres: e.adres || "", tel: e.tel || "", lat: e.lat ?? null, lon: e.lon ?? null }; toast(`${e.ad} favori eczanen oldu`); }
+  // Kart üste eklense de basılan eczane ekranda aynı yerde kalsın
+  const sh = $("ezIc")?.closest(".sheet"), eskiB = document.querySelector(`[data-ez="${kaynak}${i}"]`), once = eskiB?.getBoundingClientRect().top;
   kaydet(); ezCiz();
+  const yeniB = document.querySelector(`[data-ez="${kaynak}${i}"]`);
+  if (sh && yeniB && once != null) sh.scrollTop += yeniB.getBoundingClientRect().top - once;
 }
 function ezSatir(e, merkez, nob, i, kaynak) {
   const m = ezMesafe(merkez, e);
@@ -3723,8 +3795,8 @@ function ezSatir(e, merkez, nob, i, kaynak) {
   // Yakınsa (2,5 km altı) yol tarifi yürüme modunda açılır
   const mod = m != null && m < 2500 ? "&travelmode=walking" : "";
   return `<div class="ez"><div class="ezb"><b>${esc(e.ad)}${nob ? ` <span class="tag t-now">Nöbetçi</span>` : ""}</b>
-      <span>${[ezMesafeYaz(m), esc(e.adres)].filter(Boolean).join(" · ") || "Adres bilgisi yok"}</span>${e.saat ? `<span>Çalışma saatleri: ${esc(e.saat)}</span>` : ""}</div>
-    <div class="eza">${tel ? `<a class="btn sm line" href="tel:${tel}">${ic("phone", 15)} Ara</a>` : ""}<a class="btn sm gold" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${hedef}${mod}">${ic("map", 15)} Yol tarifi</a>${kaynak ? `<button class="btn sm line ezfav${fav ? " on" : ""}" onclick="ezFavDegis(${i},'${kaynak}')" aria-label="${fav ? "Favorilerden çıkar" : "Favori eczanem yap"}" aria-pressed="${fav}">${ic("star", 15)}</button>` : ""}</div></div>`;
+      <span>${[ezMesafeYaz(m), esc(e.adres)].filter(Boolean).join(" · ") || "Adres bilgisi yok"}</span>${ezSaatHtml(e, nob)}</div>
+    <div class="eza">${tel ? `<a class="btn sm line" href="tel:${tel}">${ic("phone", 15)} Ara</a>` : ""}<a class="btn sm gold" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${hedef}${mod}">${ic("map", 15)} Yol tarifi</a>${kaynak ? `<button class="btn sm line ezfav${fav ? " on" : ""}" data-ez="${kaynak}${i}" onclick="ezFavDegis(${i},'${kaynak}')" aria-label="${fav ? "Favorilerden çıkar" : "Favori eczanem yap"}" aria-pressed="${fav}">${ic("star", 15)}</button>` : ""}</div></div>`;
 }
 // Favori eczane kartı: arama sonucunun en üstünde; bugün nöbetçiyse belirtilir
 function ezFavKart(c) {
@@ -3743,6 +3815,7 @@ function ezCiz() {
   let h = `<div class="ezhead"><div><span class="caps">Arama bölgesi</span><b>${esc(bolgeAdi)}</b></div><button class="pill-btn" onclick="ezIzin()">Değiştir</button></div>
     <div class="notice ${acik ? "n-em" : "n-warn"}" style="border-top:0"><div class="ni">${ic("clock", 18)}</div><div class="nt"><b>${acik ? "Şu an çoğu eczane açık" : "Şu an normal eczaneler kapalı olabilir"}</b>
       <span>${acik ? "Eczaneler genellikle hafta içi ve cumartesi 08.30–19.00 arası açıktır. Bu saatler dışında ve pazar günü nöbetçi eczanelere bak." : "Bu saatte açık olanlar nöbetçi eczanelerdir. Nöbet her sabah 08.30 civarında değişir."}</span></div></div>
+    ${EZ.sapma > 1500 ? `<div class="notice n-warn" style="border-top:0"><div class="ni">${ic("info", 18)}</div><div class="nt"><b>Konumun tam bulunamadı</b><span>Telefon konumunu yaklaşık ${sayiYaz(Math.round(EZ.sapma / 100) / 10)} km sapmayla verdi. iPhone'da Ayarlar → Gizlilik ve Güvenlik → Konum Servisleri bölümünde “Tam Konum”u aç ya da il, ilçe ve mahalle seç.</span></div></div>` : ""}
     ${k.mahalleYok ? `<p class="hint" style="margin:.2rem 0 .6rem">Bu mahalleyi haritada bulamadım; ilçenin ortasına göre sıraladım. Yazımı kontrol edebilir ya da konumunu kullanabilirsin.</p>` : ""}
     ${ezFavKart(c)}
     <div class="seg"><button class="${EZ.seg === "nobetci" ? "on" : ""}" onclick="EZ.seg='nobetci';ezCiz()">Nöbetçi eczaneler</button><button class="${EZ.seg === "yakin" ? "on" : ""}" onclick="EZ.seg='yakin';ezCiz()">Yakınımdakiler</button></div>`;
