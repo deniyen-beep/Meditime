@@ -1190,3 +1190,17 @@ Safari'nin altındaki Paylaş düğmesi → “Ana Ekrana Ekle” → “Ekle”
 Ana ekrandan aç	Open from the Home Screen
 MediTime simgesine dokun, “Eski MediTime'dan geliyorum” de ve kodu yaz. İlaçların ve kayıtların gelir.	Tap the MediTime icon, choose “I'm coming from the old MediTime” and enter the code. Your medicines and records will arrive.
 Sağlık Hafızam belgelerin varsa onları belgeli yedekle taşı.	If you have Health Records documents, move them with a backup that includes documents.
+Mahalle	Neighbourhood
+İsteğe bağlı. Yazarsan sana en yakın eczaneler çıkar. Örneğin Göktürk	Optional. Enter it to see the pharmacies closest to you. For example Göktürk
+Mahallenin adı	Neighbourhood name
+Bu mahalleyi haritada bulamadım; ilçenin ortasına göre sıraladım. Yazımı kontrol edebilir ya da konumunu kullanabilirsin.	I couldn't find this neighbourhood on the map, so I sorted by the district centre. Check the spelling or use your location.
+{} yakınından uzağa sıralandı	Sorted from nearest to {}
+5 km içinde nöbetçi eczane yok. En yakınları:	No on-duty pharmacy within 5 km. The closest ones:
+Daha uzaktakiler	Further away
+Favori eczanem	My pharmacy
+Bugün nöbetçi	On duty today
+Kaldır	Remove
+Favorilerden çıkarıldı	Removed from favourites
+{} favori eczanen oldu	{} is now your pharmacy
+Favorilerden çıkar	Remove from favourites
+Favori eczanem yap	Make it my pharmacy

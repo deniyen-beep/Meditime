@@ -527,6 +527,12 @@ select.inp{-webkit-appearance:none;appearance:none;background:transparent}
 .ezb span{display:block;color:var(--ink2);font-size:.88rem;margin-top:.15rem}
 .eza{display:flex;gap:.5rem;margin-top:.65rem}
 .eza .btn{text-decoration:none}
+.ezfav{flex:0 0 auto;padding-left:.7rem;padding-right:.7rem}
+.ezfav.on{color:var(--gold-deep);border-color:var(--gold-deep)}
+.ezfav.on svg path{fill:currentColor}
+.ezfavk{outline:2px solid var(--gold-soft)}
+.ezb .tag{display:inline-block;vertical-align:middle;margin:0 0 0 .3rem;font-size:.72rem}
+.ezfavk .caps svg path{fill:currentColor}
 .menu .wide{grid-column:span 2;flex-direction:row;align-items:center}
 .onb .hl{display:flex;gap:.9rem;align-items:flex-start;padding:.8rem 0;border-top:1px solid #EFEBE3}
 .onb .hl .hi{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid #E6E1D6;display:grid;place-items:center;color:#1B2550;flex:0 0 auto}
@@ -1249,6 +1255,7 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 // ---------- Simgeler ----------
 const P = d => `<path d="${d}"/>`, C = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
 const IK = {
+  star: P("M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"),
   qr: P("M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18.5h2v1.5h-2zM18.5 14H20v2h-1.5z"),
   home: P("M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"),
   pill: P("m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"),
@@ -3657,20 +3664,24 @@ function ezKonum() {
     { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
 }
 function ezElle() {
-  const k = EZ.sonuc?.konum || {};
+  const k = S.ayar.ezYer || EZ.sonuc?.konum || {};
   $("ezIc").innerHTML = `<div class="fg" style="padding-top:0"><label>İl</label>
       <select class="inp" id="ezIl">${ILLER.map(i => `<option ${i === (k.il || "İstanbul") ? "selected" : ""}>${i}</option>`).join("")}</select></div>
     <div class="fg"><label>İlçe</label><span class="ac">Örneğin Kadıköy, Çankaya, Karşıyaka</span>
       <input class="inp" id="ezIlce" maxlength="40" placeholder="İlçenin adı" value="${esc(k.ilce || "")}" autocomplete="address-level2"></div>
-    <button class="btn gold" style="margin-top:1rem" onclick="ezAra({il:$('ezIl').value, ilce:$('ezIlce').value.trim()})">Eczaneleri göster</button>
+    <div class="fg"><label>Mahalle</label><span class="ac">İsteğe bağlı. Yazarsan sana en yakın eczaneler çıkar. Örneğin Göktürk</span>
+      <input class="inp" id="ezMah" maxlength="50" placeholder="Mahallenin adı" value="${esc(k.mahalle || "")}"></div>
+    <button class="btn gold" style="margin-top:1rem" onclick="ezAra({il:$('ezIl').value, ilce:$('ezIlce').value.trim(), mahalle:$('ezMah').value.trim()})">Eczaneleri göster</button>
     <button class="btn line" style="margin-top:.6rem" onclick="ezKonum()">Bunun yerine konumumu kullan</button>`;
 }
 async function ezAra(k) {
   ezYukleniyor("Eczaneler aranıyor…");
   try {
-    const q = k.lat ? `islem=yakin&lat=${k.lat}&lon=${k.lon}` : `islem=ara&il=${encodeURIComponent(k.il)}&ilce=${encodeURIComponent(k.ilce || "")}`;
+    const q = k.lat ? `islem=yakin&lat=${k.lat}&lon=${k.lon}` : `islem=ara&il=${encodeURIComponent(k.il)}&ilce=${encodeURIComponent(k.ilce || "")}&mahalle=${encodeURIComponent(k.mahalle || "")}`;
     const r = await fetch("/api/eczane?" + q), j = await r.json();
     if (!r.ok) throw new Error(j.hata || "Eczaneler alınamadı");
+    // Elle seçilen yer bu telefonda hatırlanır (sunucuya kaydedilmez)
+    if (!k.lat) { S.ayar.ezYer = { il: k.il, ilce: k.ilce || "", mahalle: k.mahalle || "" }; kaydet(); }
     EZ.sonuc = j; EZ.zaman = Date.now(); EZ.nobetci = null; EZ.seg = null;
     ezCiz();
     if (j.konum?.il) {
@@ -3694,13 +3705,36 @@ function ezMesafeYaz(m) {
   return (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${sayiYaz(Math.round(m / 100) / 10)} km`) + (m < 2500 ? ` · ${yurume} dk yürüme` : "");
 }
 function normalSaat() { const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return d.getDay() !== 0 && m >= 510 && m < 1140; }
-function ezSatir(e, merkez, nob) {
+// Favori eczane: ad + adres ile tanınır (iki kaynakta kimlik yok)
+const ezAnahtar = e => (String(e.ad || "") + "|" + String(e.adres || "").slice(0, 25)).toLocaleLowerCase("tr");
+const ezAdNorm = t => String(t || "").toLocaleLowerCase("tr").replace(/eczanesi|eczane|ecz\.?/g, "").replace(/[^a-zçğıöşü0-9]/g, "");
+const ezFavMi = e => !!S.ayar.ezFav && ezAnahtar(S.ayar.ezFav) === ezAnahtar(e);
+function ezFavDegis(i, kaynak) {
+  const e = (EZ.liste || {})[kaynak]?.[i]; if (!e) return;
+  if (ezFavMi(e)) { delete S.ayar.ezFav; toast("Favorilerden çıkarıldı"); }
+  else { S.ayar.ezFav = { ad: e.ad, adres: e.adres || "", tel: e.tel || "", lat: e.lat ?? null, lon: e.lon ?? null }; toast(`${e.ad} favori eczanen oldu`); }
+  kaydet(); ezCiz();
+}
+function ezSatir(e, merkez, nob, i, kaynak) {
   const m = ezMesafe(merkez, e);
   const hedef = e.lat != null ? `${e.lat},${e.lon}` : encodeURIComponent(`${e.ad} ${e.adres}`);
   const tel = String(e.tel || "").replace(/[^\d+]/g, "");
+  const fav = ezFavMi(e);
+  // Yakınsa (2,5 km altı) yol tarifi yürüme modunda açılır
+  const mod = m != null && m < 2500 ? "&travelmode=walking" : "";
   return `<div class="ez"><div class="ezb"><b>${esc(e.ad)}${nob ? ` <span class="tag t-now">Nöbetçi</span>` : ""}</b>
       <span>${[ezMesafeYaz(m), esc(e.adres)].filter(Boolean).join(" · ") || "Adres bilgisi yok"}</span>${e.saat ? `<span>Çalışma saatleri: ${esc(e.saat)}</span>` : ""}</div>
-    <div class="eza">${tel ? `<a class="btn sm line" href="tel:${tel}">${ic("phone", 15)} Ara</a>` : ""}<a class="btn sm gold" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${hedef}">${ic("map", 15)} Yol tarifi</a></div></div>`;
+    <div class="eza">${tel ? `<a class="btn sm line" href="tel:${tel}">${ic("phone", 15)} Ara</a>` : ""}<a class="btn sm gold" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${hedef}${mod}">${ic("map", 15)} Yol tarifi</a>${kaynak ? `<button class="btn sm line ezfav${fav ? " on" : ""}" onclick="ezFavDegis(${i},'${kaynak}')" aria-label="${fav ? "Favorilerden çıkar" : "Favori eczanem yap"}" aria-pressed="${fav}">${ic("star", 15)}</button>` : ""}</div></div>`;
+}
+// Favori eczane kartı: arama sonucunun en üstünde; bugün nöbetçiyse belirtilir
+function ezFavKart(c) {
+  const f = S.ayar.ezFav; if (!f) return "";
+  const nob = (EZ.nobetci?.eczaneler || []).some(x => ezAdNorm(x.ad) && ezAdNorm(x.ad) === ezAdNorm(f.ad));
+  const tel = String(f.tel || "").replace(/[^\d+]/g, ""), m = ezMesafe(c, f);
+  const hedef = f.lat != null ? `${f.lat},${f.lon}` : encodeURIComponent(`${f.ad} ${f.adres}`);
+  return `<div class="ez ezfavk"><div class="ezb"><div class="caps" style="color:var(--gold-deep);display:flex;align-items:center;gap:.35rem;margin-bottom:.2rem">${ic("star", 14)}<span style="display:inline;color:inherit;margin:0;font-size:inherit">Favori eczanem</span></div><b>${esc(f.ad)}${nob ? ` <span class="tag t-now">Bugün nöbetçi</span>` : ""}</b>
+      <span>${[ezMesafeYaz(m), esc(f.adres)].filter(Boolean).join(" · ") || "Adres bilgisi yok"}</span></div>
+    <div class="eza">${tel ? `<a class="btn sm line" href="tel:${tel}">${ic("phone", 15)} Ara</a>` : ""}<a class="btn sm gold" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${hedef}${m != null && m < 2500 ? "&travelmode=walking" : ""}">${ic("map", 15)} Yol tarifi</a><button class="btn sm line" onclick="delete S.ayar.ezFav;kaydet();ezCiz();toast('Favorilerden çıkarıldı')">Kaldır</button></div></div>`;
 }
 function ezCiz() {
   const s = EZ.sonuc, k = s.konum || {}, c = s.merkez, acik = normalSaat();
@@ -3709,17 +3743,25 @@ function ezCiz() {
   let h = `<div class="ezhead"><div><span class="caps">Arama bölgesi</span><b>${esc(bolgeAdi)}</b></div><button class="pill-btn" onclick="ezIzin()">Değiştir</button></div>
     <div class="notice ${acik ? "n-em" : "n-warn"}" style="border-top:0"><div class="ni">${ic("clock", 18)}</div><div class="nt"><b>${acik ? "Şu an çoğu eczane açık" : "Şu an normal eczaneler kapalı olabilir"}</b>
       <span>${acik ? "Eczaneler genellikle hafta içi ve cumartesi 08.30–19.00 arası açıktır. Bu saatler dışında ve pazar günü nöbetçi eczanelere bak." : "Bu saatte açık olanlar nöbetçi eczanelerdir. Nöbet her sabah 08.30 civarında değişir."}</span></div></div>
+    ${k.mahalleYok ? `<p class="hint" style="margin:.2rem 0 .6rem">Bu mahalleyi haritada bulamadım; ilçenin ortasına göre sıraladım. Yazımı kontrol edebilir ya da konumunu kullanabilirsin.</p>` : ""}
+    ${ezFavKart(c)}
     <div class="seg"><button class="${EZ.seg === "nobetci" ? "on" : ""}" onclick="EZ.seg='nobetci';ezCiz()">Nöbetçi eczaneler</button><button class="${EZ.seg === "yakin" ? "on" : ""}" onclick="EZ.seg='yakin';ezCiz()">Yakınımdakiler</button></div>`;
   if (EZ.seg === "yakin") {
     const l = (s.eczaneler || []).map(e => ({ ...e, m: ezMesafe(c, e) })).sort((a, b) => a.m - b.m).slice(0, 25);
-    h += l.length ? l.map(e => ezSatir(e, c)).join("") : `<div class="empty"><h3>Yakında eczane bulunamadı</h3><p>Harita kayıtlarında bu bölgede eczane görünmüyor.</p></div>`;
+    EZ.liste = { ...(EZ.liste || {}), y: l };
+    h += l.length ? l.map((e, i) => ezSatir(e, c, false, i, "y")).join("") : `<div class="empty"><h3>Yakında eczane bulunamadı</h3><p>Harita kayıtlarında bu bölgede eczane görünmüyor.</p></div>`;
     h += `<a class="btn line" style="margin-top:1rem" target="_blank" rel="noopener" href="https://www.google.com/maps/search/eczane/@${c.lat},${c.lon},15z">Haritada bütün eczaneleri gör</a>
       <p class="hint" style="text-align:center">Eczane bilgileri OpenStreetMap haritasından gelir; eksik veya eski olabilir. Gitmeden önce aramanı öneririz.</p>`;
   } else if (!EZ.nobetci) {
     h += `<div class="shimmer"></div><div class="shimmer" style="width:70%"></div>`;
   } else if (EZ.nobetci.eczaneler && EZ.nobetci.eczaneler.length) {
     const l = EZ.nobetci.eczaneler.map(e => ({ ...e, m: ezMesafe(c, e) })).sort((a, b) => (a.m ?? 1e9) - (b.m ?? 1e9));
-    h += `<p class="hint" style="margin:0 0 .4rem">${esc(k.il)}${k.ilce ? ", " + esc(k.ilce) : ""} için bugünün nöbetçi eczaneleri</p>` + l.map(e => ezSatir(e, c, true)).join("");
+    EZ.liste = { ...(EZ.liste || {}), n: l };
+    // 5 km'den uzaktakiler ayrı başlık altında: yürüyerek gidilecek olanlar üstte kalsın
+    const yakinN = l.filter(e => e.m == null || e.m <= 5000).length;
+    h += `<p class="hint" style="margin:0 0 .4rem">${esc(k.il)}${k.ilce ? ", " + esc(k.ilce) : ""} için bugünün nöbetçi eczaneleri${k.mahalle ? `<br><span>${esc(k.mahalle)} yakınından uzağa sıralandı</span>` : ""}</p>`
+      + (yakinN ? "" : `<p class="hint" style="margin:0 0 .4rem">5 km içinde nöbetçi eczane yok. En yakınları:</p>`)
+      + l.map((e, i) => (i === yakinN && yakinN ? `<div class="caps" style="margin:1rem 0 .4rem">Daha uzaktakiler</div>` : "") + ezSatir(e, c, true, i, "n")).join("");
   } else {
     h += `<div class="ezinfo" style="text-align:left;padding:1rem 0 0"><h4>Bugünün nöbetçi eczaneleri</h4>
       <p>Nöbetçi eczane listesini resmî kaynaktan, e-Devlet'teki Türkiye İlaç ve Tıbbi Cihaz Kurumu sayfasından görebilirsin. İlini seçmen yeterli.</p></div>
