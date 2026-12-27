@@ -1204,3 +1204,14 @@ Favorilerden çıkarıldı	Removed from favourites
 {} favori eczanen oldu	{} is now your pharmacy
 Favorilerden çıkar	Remove from favourites
 Favori eczanem yap	Make it my pharmacy
+Konumun tam bulunamadı	Your location isn't precise
+Telefon konumunu yaklaşık {} km sapmayla verdi. iPhone'da Ayarlar → Gizlilik ve Güvenlik → Konum Servisleri bölümünde “Tam Konum”u aç ya da il, ilçe ve mahalle seç.	Your phone gave your location with about {} km of error. On iPhone, turn on “Precise Location” in Settings → Privacy & Security → Location Services, or choose province, district and neighbourhood.
+Nöbet sabah 08.30'a kadar sürer	On duty until 08:30 in the morning
+Saat bilgisi yok · eczaneler genelde Pzt–Cmt 08.30–19.00 açık	No hours listed · pharmacies are usually open Mon–Sat 08:30–19:00
+7/24 açık	Open 24/7
+Kapanış {}	Closes {}
+Açılış	Opens
+bugün	today
+yarın	tomorrow
+kapalı	closed
+24 saat	24 hours
