@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>MediTime · İlaçlarını Unutma</title>
 <meta name="description" content="İlaçlarını, ölçümlerini ve doktor randevularını tek yerde takip et. Saati gelince hatırlatsın.">
 <meta name="theme-color" content="#F6F4EF">
@@ -1085,7 +1085,7 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 .ana2>*:not(.ana2-bg){position:relative;z-index:1}
 /* ===== Ana ekran v3 (sade, lacivert, kart düzeni) ===== */
 .ana3{--a3n:#16255A;--a3m:#4B5578;--a3k:#FBFAF7;--a3c:#E7EBF4;--a3s:0 10px 26px -18px rgba(22,37,90,.45)}
-.a3-bg{position:absolute;top:calc(-1 * env(safe-area-inset-top));left:-1rem;right:-1rem;height:calc(30rem + env(safe-area-inset-top));
+.a3-bg{position:absolute;top:calc(-1 * env(safe-area-inset-top));left:calc(50% - 50vw);right:calc(50% - 50vw);height:calc(30rem + env(safe-area-inset-top));
   background:radial-gradient(120% 70% at 100% 0%,#D9E3F6 0%,rgba(217,227,246,0) 60%),linear-gradient(180deg,#EDF2FB 0%,#F6F5F1 85%);pointer-events:none}
 .a3-bg::after{content:"";position:absolute;right:-12%;top:-8%;width:70%;height:85%;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(2px)}
 .ana3>*:not(.a3-bg){position:relative;z-index:1}
@@ -1156,8 +1156,8 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 .a3-tik{border-width:2px;border-color:#C9CCD4}
 .a3-kisa{gap:.65rem;margin-top:1.4rem}
 .a3-kisa button{font-weight:500;font-size:.9rem;min-height:5.8rem;border-radius:24px}
-.a3-kart{position:relative;display:block;width:calc(100% + 4px);margin:1.3rem -2px 0;aspect-ratio:1079/246;border-radius:9% / 40%;overflow:hidden;text-align:left;color:var(--a3n);
-  background:url(/img/a3-bardak.webp) center/100% 100% no-repeat}
+.a3-kart{position:relative;display:block;width:100%;margin:1.3rem 0 0;aspect-ratio:1079/246;border-radius:9% / 40%;overflow:hidden;text-align:left;color:var(--a3n);
+  background:url(/img/a3-kart.webp) center/100% 100% no-repeat}
 .a3-kt{position:absolute;left:4.7%;top:32%;font-size:min(1.08rem,3.95vw);line-height:1.4}
 .a3-kart .a3-ok{display:none}
 :root[data-tema="koyu"] .a3-zil{background:rgba(40,48,84,.85)}
@@ -1266,6 +1266,9 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 .tabbar{grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px 24px 0 0;box-shadow:0 -8px 26px -14px rgba(30,45,110,.3);padding:.55rem max(.4rem,calc(50% - 290px)) calc(.5rem + env(safe-area-inset-bottom))}
 .tabbar .tb{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;font-size:.72rem;font-weight:500;color:#5D6584;gap:.28rem;padding:.3rem 0}
 .tabbar .tb .i{stroke-width:1.8}
+/* Sayfa ekrandan taşmasın, yana kaymasın, parmakla büyümesin */
+.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))!important}.tabbar .tb{min-width:0}
+html,body{overflow-x:clip;max-width:100%;touch-action:pan-x pan-y}
 .tabbar .tb.on{color:#2F64E0;font-weight:600}
 .tabbar .tb.on .i{fill:#2F64E0;fill-opacity:.18;stroke-width:2.1}
 :root[data-tema="koyu"] .tabbar{background:rgba(22,26,52,.96)}
@@ -1658,6 +1661,9 @@ function yukleVeri() {
   } catch {}
   return s;
 }
+// iPhone Safari "user-scalable=no"yu dikkate almaz: iki parmakla büyütmeyi burada engelle
+for (const t of ["gesturestart", "gesturechange"]) document.addEventListener(t, e => e.preventDefault(), { passive: false });
+document.addEventListener("touchmove", e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
 let S = yukleVeri();
 if (S.ayar?.kolay) delete S.ayar.kolay; // Kolay görünüm kaldırıldı
 if (!S.ayar.dil) S.ayar.dil = window.DIL || "tr";  // seçilen dil kayıtla birlikte saklansın
