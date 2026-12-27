@@ -22,7 +22,7 @@ if (DIL === "en") document.write('<script src="/dil/en.js"><\/script>');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 /* ============ MediTime · "Atelier" — beyaz, editoryal, lüks ============ */
 :root{
@@ -1083,6 +1083,112 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 .ana2-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,248,253,.72) 0%,rgba(246,248,253,.35) 34%,rgba(246,248,253,0) 56%)}
 .ana2.koyu .ana2-bg::after{background:linear-gradient(90deg,rgba(14,18,48,.5) 0%,rgba(14,18,48,.2) 40%,rgba(14,18,48,0) 62%)}
 .ana2>*:not(.ana2-bg){position:relative;z-index:1}
+/* ===== Ana ekran v3 (sade, lacivert, kart düzeni) ===== */
+.ana3{--a3n:#16255A;--a3m:#4B5578;--a3k:#FBFAF7;--a3c:#E7EBF4;--a3s:0 10px 26px -18px rgba(22,37,90,.45)}
+.a3-bg{position:absolute;top:calc(-1 * env(safe-area-inset-top));left:-1rem;right:-1rem;height:calc(30rem + env(safe-area-inset-top));
+  background:radial-gradient(120% 70% at 100% 0%,#D9E3F6 0%,rgba(217,227,246,0) 60%),linear-gradient(180deg,#EDF2FB 0%,#F6F5F1 85%);pointer-events:none}
+.a3-bg::after{content:"";position:absolute;right:-12%;top:-8%;width:70%;height:85%;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(2px)}
+.ana3>*:not(.a3-bg){position:relative;z-index:1}
+.ana3>.a3-bg{position:absolute;z-index:0}
+.ana3 .a2-logo{color:var(--a3n)}
+.a3-selam{margin-top:1.9rem}
+.a3-selam h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(2.1rem,9.4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;color:var(--a3n);overflow-wrap:anywhere}
+.a3-selam p{display:flex;align-items:center;gap:.45rem;margin-top:.55rem;font-size:1.08rem;font-weight:500;color:#2B3766}
+.a3-plan{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;margin-top:1.6rem;padding:1rem 1.1rem;border-radius:26px;background:rgba(222,230,245,.78);border:1px solid rgba(255,255,255,.8);box-shadow:var(--a3s);color:var(--a3n)}
+.a3-pi{display:grid;place-items:center;padding-right:1rem;border-right:2px solid rgba(22,37,90,.25);color:var(--a3n)}
+.a3-pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.2rem}
+.a3-pt b{font-size:1.12rem;font-weight:700}.a3-pt span{font-size:.98rem;font-weight:600;color:#2B3766}
+.a3-hal{position:relative;width:4.6rem;height:4.6rem;flex:0 0 auto;display:grid;place-items:center}
+.a3-hal svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.a3-hal circle{fill:none;stroke-width:5;stroke-linecap:round}.a3-hal .h0{stroke:rgba(22,37,90,.12)}.a3-hal .h1{stroke:#20408F;transition:stroke-dashoffset .6s}
+.a3-hal b{font-size:1.2rem;font-weight:800;color:var(--a3n)}
+.a3-bas{display:flex;align-items:center;justify-content:space-between;margin:1.8rem 0 .7rem}
+.a3-bas h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;color:var(--a3n)}
+.a3-bas button{display:flex;align-items:center;gap:.2rem;font-size:.95rem;font-weight:600;color:#2B3766;padding:.4rem 0}
+.a3-liste{display:flex;flex-direction:column;gap:.55rem}
+.a3-doz{display:flex;align-items:center;gap:.65rem;padding:.75rem .7rem .75rem .75rem;border-radius:22px;background:var(--a3k);border:1px solid #EEF0F5;box-shadow:var(--a3s);cursor:pointer}
+.a3-doz.sira{border:2px solid #9DB2E6;background:#fff}
+.a3-doz.gec{border:2px solid #F0B4AE;background:#FFF9F8}
+.a3-doz.bitti{opacity:.62}
+.a3-hap{width:3rem;height:3rem;border-radius:50%;background:#E6ECF7;display:grid;place-items:center;flex:0 0 auto}
+.a3-db{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
+.a3-db b{font-size:1.12rem;font-weight:700;color:var(--a3n);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a3-db>span{font-size:.9rem;font-weight:600;color:var(--a3m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a3-db .a3-et{font-size:.8rem;font-weight:700;color:#20408F;white-space:normal}
+.a3-db .a3-et.gec{color:#C0392B}.a3-db .a3-et.sim{color:#1F8A5B}
+.a3-saat{display:flex;align-items:center;gap:.25rem;padding:.4rem .6rem;border-radius:999px;background:#E3E9F5;color:var(--a3n);font-weight:700;font-size:.95rem;flex:0 0 auto}
+.a3-doz.gec .a3-saat{background:#FBE3E0;color:#B23A2E}
+.a3-tik{width:2.75rem;height:2.75rem;margin:-.2rem -.15rem -.2rem 0;border-radius:50%;border:2.5px solid #BFC6D6;background:#fff;display:grid;place-items:center;flex:0 0 auto;color:#fff}
+.a3-tik.on{background:var(--a3n);border-color:var(--a3n)}
+.a3-tik:active{transform:scale(.92)}
+.a3-bos{padding:1rem;border-radius:20px;background:var(--a3k);color:var(--a3m);font-weight:600;text-align:center}
+.a3-kisa{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-top:1.3rem}
+.a3-kisa button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;min-height:5.6rem;padding:.7rem .3rem;border-radius:22px;background:var(--a3k);border:1px solid #EEF0F5;box-shadow:var(--a3s);font-size:.84rem;font-weight:700;color:var(--a3n);line-height:1.2;text-align:center}
+.a3-kisa button>span{color:var(--a3n)}
+.a3-akil{display:flex;align-items:center;gap:.85rem;width:100%;text-align:left;margin-top:1.1rem;padding:1rem 1rem 1rem 1.1rem;border-radius:24px;background:linear-gradient(110deg,#E4E9F3,#F1EFEA);border:1px solid #EEF0F5;box-shadow:var(--a3s);color:var(--a3n)}
+.a3-akil.uy{background:linear-gradient(110deg,#FBEAE6,#F8F1EC)}
+.a3-ai{width:2.8rem;height:2.8rem;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;flex:0 0 auto}
+.a3-at{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}.a3-at b{font-size:1.04rem;font-weight:700}.a3-at span{font-size:.92rem;font-weight:600;color:var(--a3m)}
+.a3-ok{width:2.3rem;height:2.3rem;border-radius:50%;background:var(--a3n);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+/* tasarıma birebir: Optima benzeri yazı, simge daireleri, bardaklı kart */
+.ana3{font-family:Optima,"Marcellus","Segoe UI",Candara,sans-serif;font-weight:500}
+.ana3 h1,.ana3 h2,.ana3 b{font-weight:500}
+.a3-ust{display:flex;align-items:center;gap:.6rem;padding-top:calc(1.3rem + env(safe-area-inset-top))}
+.a3-logo{flex:1;display:flex;align-items:center;gap:.7rem;color:var(--a3n)}
+.a3-logo span{font-size:2rem;letter-spacing:-.01em}
+.a3-zil{position:relative;width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);box-shadow:0 6px 18px -10px rgba(22,37,90,.35);color:var(--a3n)}
+.a3-zil .nok{position:absolute;top:.55rem;right:.6rem;width:.62rem;height:.62rem;border-radius:50%;background:#E5484D;box-shadow:0 0 0 2px #fff}
+.a3-kisi{font-size:1.15rem;font-weight:700}
+.a3-selam{margin-top:2rem}
+.a3-selam h1{font-family:Optima,"Marcellus",Georgia,serif;font-weight:600;font-size:clamp(2.6rem,12vw,3.2rem);letter-spacing:-.015em}
+.a3-selam p{font-size:1.2rem;gap:.7rem;color:var(--a3n)}
+.a3-plan{border-radius:28px;padding:1.1rem 1.2rem}
+.a3-pt b{font-size:1.15rem}.a3-pt span{font-size:1rem;font-weight:500;color:var(--a3n)}
+.a3-hal b{font-weight:500;font-size:1.35rem}
+.a3-hal{width:5rem;height:5rem}
+.a3-bas h2{font-weight:600;font-size:1.5rem}
+.a3-bas button{font-size:1rem;font-weight:500;color:var(--a3n)}
+.a3-doz{border-radius:22px;padding:.75rem .7rem;gap:.6rem;box-shadow:0 8px 22px -18px rgba(22,37,90,.5)}
+.a3-hap{width:3.3rem;height:3.3rem;background:#E3E9F4}
+.a3-db b{font-weight:500;font-size:1.2rem;white-space:normal;line-height:1.15}
+.a3-db>span{font-weight:500;font-size:.94rem;white-space:normal}
+.a3-saat{font-weight:500;font-size:.98rem;padding:.45rem .7rem;background:#E1E7F2;gap:.3rem}
+.a3-tik{border-width:2px;border-color:#C9CCD4}
+.a3-kisa{gap:.65rem;margin-top:1.4rem}
+.a3-kisa button{font-weight:500;font-size:.9rem;min-height:5.8rem;border-radius:24px}
+.a3-kart{position:relative;display:flex;align-items:center;width:100%;min-height:7.4rem;margin-top:1.4rem;padding:1rem 1.2rem 1rem 1.6rem;border-radius:30px;overflow:hidden;text-align:left;color:var(--a3n);
+  background:linear-gradient(90deg,#E7E8EE 0%,#E7E8EE 46%,rgba(231,232,238,.6) 60%,rgba(231,232,238,0) 78%),url(/img/a3-bardak.webp) right center/auto 112% no-repeat,#E7E8EE;box-shadow:0 10px 26px -18px rgba(22,37,90,.5)}
+.a3-kt{flex:1;font-size:1.12rem;line-height:1.35;position:relative}
+.a3-kart .a3-ok{position:absolute;right:1.1rem;bottom:1.1rem;width:2.7rem;height:2.7rem}
+:root[data-tema="koyu"] .a3-zil{background:rgba(40,48,84,.85)}
+:root[data-tema="koyu"] .a3-zil .nok{box-shadow:0 0 0 2px #1C2238}
+:root[data-tema="koyu"] .a3-hap svg path[fill="#16255A"]{fill:#E9EDFA}
+:root[data-tema="koyu"] .a3-hap svg [fill="#24418F"]{fill:#9DB4F5}:root[data-tema="koyu"] .a3-hap svg [stroke="#24418F"]{stroke:#9DB4F5}:root[data-tema="koyu"] .a3-hap svg rect[fill="#fff"]{fill:#1C2238}
+:root[data-tema="koyu"] .a3-kart{background:linear-gradient(90deg,#1E2440 0%,#1E2440 46%,rgba(30,36,64,.55) 64%,rgba(30,36,64,.25) 80%),url(/img/a3-bardak.webp) right center/auto 100% no-repeat,#1E2440}
+/* gece görünümü */
+:root[data-tema="koyu"] .ana3{--a3n:#E9EDFA;--a3m:#AEB6D2;--a3k:#1C2238;--a3s:0 10px 26px -18px rgba(0,0,0,.7)}
+:root[data-tema="koyu"] .a3-bg{background:radial-gradient(120% 70% at 100% 0%,#24305A 0%,rgba(36,48,90,0) 60%),linear-gradient(180deg,#141A30 0%,#10131F 85%)}
+:root[data-tema="koyu"] .a3-bg::after{background:rgba(255,255,255,.04)}
+:root[data-tema="koyu"] .a3-selam p,:root[data-tema="koyu"] .a3-pt span,:root[data-tema="koyu"] .a3-bas button{color:#C9D0EA}
+:root[data-tema="koyu"] .a3-plan{background:rgba(36,46,82,.85);border-color:rgba(255,255,255,.06)}
+:root[data-tema="koyu"] .a3-pi{border-color:rgba(233,237,250,.25)}
+:root[data-tema="koyu"] .a3-hal .h0{stroke:rgba(233,237,250,.15)}:root[data-tema="koyu"] .a3-hal .h1{stroke:#8FA8F0}
+:root[data-tema="koyu"] .a3-doz,:root[data-tema="koyu"] .a3-kisa button{border-color:rgba(255,255,255,.06)}
+:root[data-tema="koyu"] .a3-doz.sira{background:#212A48;border-color:#5470C4}
+:root[data-tema="koyu"] .a3-doz.gec{background:#2A1E24;border-color:#9E4A42}
+:root[data-tema="koyu"] .a3-hap{background:#283252}
+:root[data-tema="koyu"] .a3-saat{background:#283252}
+:root[data-tema="koyu"] .a3-doz.gec .a3-saat{background:#4A2522;color:#FFC9C2}
+:root[data-tema="koyu"] .a3-tik{background:transparent;border-color:#5A6385}
+:root[data-tema="koyu"] .a3-tik.on{background:#8FA8F0;border-color:#8FA8F0;color:#10131F}
+:root[data-tema="koyu"] .a3-db .a3-et{color:#9DB4F5}
+:root[data-tema="koyu"] .a3-db .a3-et.gec{color:#FF9C90}:root[data-tema="koyu"] .a3-db .a3-et.sim{color:#7FD6A8}
+:root[data-tema="koyu"] .a3-akil{border-color:rgba(255,255,255,.06)}
+:root[data-tema="koyu"] .a3-akil{background:linear-gradient(110deg,#212A48,#1C2238)}
+:root[data-tema="koyu"] .a3-akil.uy{background:linear-gradient(110deg,#3A2428,#24202C)}
+:root[data-tema="koyu"] .a3-ai{background:rgba(255,255,255,.08)}
+:root[data-tema="koyu"] .a3-ok{background:#8FA8F0;color:#10131F}
+
 .a2-ust{display:flex;align-items:center;gap:.55rem;padding-top:calc(.9rem + env(safe-area-inset-top))}
 .a2-logo{display:flex;align-items:center;gap:.55rem;flex:1;min-width:0;font-size:1.6rem;font-weight:700;letter-spacing:-.02em;color:#1A2A63}
 .a2-logo img{width:2.5rem;height:2.5rem;border-radius:.75rem;box-shadow:0 4px 12px -4px rgba(20,30,80,.35)}
@@ -1887,8 +1993,14 @@ function bugunCiz() {
   const ul = uyarilar(p);
   if (ui.anaGor === "uyari" && ul.length) return altBas("Dikkat edilecekler", `${ul.length} konu`) + ul.map(u => u.html).join("");
   ui.anaGor = null;
-  const bds = dozlar(p.id, t, false), v = vakitAdi();
-  let h = `<div class="ana2 ${v === "aksam" || v === "gece" ? "koyu" : ""}"><div class="ana2-bg" style="background-image:url(/img/mz-${v}.webp)"></div>` + anaUst(p, ul);
+  const bds = dozlar(p.id, t, false);
+  const ad = gorunenAd(p) !== "Ben" ? gorunenAd(p) : "";
+  const logo = `<svg viewBox="0 0 48 44" width="46" height="42" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 40C9 30 3 22 3 14.5 3 8.4 7.9 3.5 14 3.5c4.2 0 7.6 2.3 10 5.8 2.4-3.5 5.8-5.8 10-5.8 6.1 0 11 4.9 11 11C45 22 39 30 24 40z"/><path d="M8 21h9l3-6 5 12 3-6h12" stroke="#3E7BDB" stroke-width="2.6"/></svg>`;
+  let h = `<div class="ana2 ana3"><div class="a3-bg"></div>
+    <div class="a3-ust"><div class="a3-logo">${logo}<span>MediTime</span></div>
+      ${S.profiller.length > 1 ? `<button class="a3-zil a3-kisi" onclick="profilMenu()" aria-label="Kişi değiştir">${esc(basHarf(gorunenAd(p)))}</button>` : ""}
+      <button class="a3-zil" onclick="zilAc()" aria-label="Bildirimler">${ic("bell", 26, 1.9)}${ul.length ? `<span class="nok"></span>` : ""}</button></div>
+    <div class="a3-selam"><h1>${selam()}</h1><p>Sağlıklı bir gün dileriz. ${ic("heart", 24, 1.9)}</p></div>`;
   if (ESKI_ADRES && YENI_ADRES) h += `<div class="a2-not">` + (S.tasindi
     ? `<div class="notice n-em" onclick="tasiKodGoster('${esc(S.tasiKod || "")}')"><div class="ni">${ic("check", 20, 2)}</div><div class="nt"><b>Bilgilerin yeni MediTime'a hazır</b><span>Yeni MediTime'ı kullan; bu uygulama artık bildirim göndermez. Kodu tekrar görmek için dokun.</span></div></div>`
     : `<div class="notice n-em" onclick="tasiBaslat()"><div class="ni">${ic("share", 20, 2)}</div><div class="nt"><b>MediTime yeni adresine taşındı</b><span>Bilgilerini tek dokunuşla yeni MediTime'a aktar. İlaçların, kayıtların ve ailen gelir.</span></div><button class="pill-btn">Taşı</button></div>`) + `</div>`;
@@ -1901,8 +2013,52 @@ function bugunCiz() {
       <p>${takipci ? "Senin de kullandığın bir ilaç varsa ekle; saati gelince sana haber verelim." : "İlacının adını ve saatini gir; saati gelince sana haber verelim."}</p>
       <div class="btns"><button class="btn" onclick="ilacFormu()">İlaç ekle</button><button class="btn soft" onclick="ilacFormu(null,'karekod')">Karekodu okut</button></div></div>` + aileKart() + `</div>`;
   }
-  h += siraKart(bds) + ozetKutular(p, bds) + karekodSerit() + aileKart();
+  h += planKart(bds) + hatirlatmalar(bds) + kisayollar() + altKart(ul) + (S.aile?.rol === "takipci" ? aileKart() : "");
   return h + `</div>`;
+}
+// Bugünkü Planın: tamamlanan / toplam ve halka
+function planKart(bds) {
+  const top = bds.length, ok = bds.filter(d => ["ok", "skip"].includes(durum(d))).length, y = top ? Math.round(ok / top * 100) : 0;
+  const r = 26, c = 2 * Math.PI * r;
+  return `<button class="a3-plan" onclick="anaGor('gun')"><span class="a3-pi">${ic("cal", 30, 1.8)}</span><span class="a3-pt"><b>Bugünkü Planın</b><span>${ok} / ${top} tamamlandı</span></span>
+    <span class="a3-hal"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" class="h0"/><circle cx="32" cy="32" r="${r}" class="h1" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - y / 100)}"/></svg><b>%${y}</b></span></button>`;
+}
+// Hatırlatmalarım: bugünün dozları; sıradaki vurgulu, geciken kırmızı, alınan soluk
+function hatirlatmalar(bds) {
+  // Tasarımdaki simgeler: akşam/gece dozu ay, sıvı ilaç damla, diğerleri kapsül
+  const simge = d => { const sa = +d.saat.slice(0, 2); return sa >= 19 || sa < 5 ? "ay" : ["damla", "surup", "sirup"].includes(d.m.form) ? "damla" : "kapsul"; };
+  const SV = { kapsul: `<svg viewBox="0 0 32 32" width="34" height="34"><g transform="rotate(-45 16 16)"><rect x="4" y="10" width="24" height="12" rx="6" fill="#fff" stroke="#24418F" stroke-width="2.2"/><path d="M16 10h6a6 6 0 0 1 0 12h-6z" fill="#24418F"/></g></svg>`,
+    damla: `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="#24418F" stroke-width="2.2" stroke-linejoin="round"><path d="M16 4c5 6.2 8.5 10.6 8.5 15a8.5 8.5 0 0 1-17 0C7.5 14.6 11 10.2 16 4z"/><path d="M12 20.5a4 4 0 0 0 3 3.5" stroke-linecap="round"/></svg>`,
+    ay: `<svg viewBox="0 0 32 32" width="34" height="34"><path d="M20.5 4.5A12 12 0 1 0 27.5 21 9.5 9.5 0 0 1 20.5 4.5z" fill="#16255A"/></svg>` };
+  const satir = d => {
+    const du = durum(d), m = d.m, al = du === "ok", at = du === "skip", arg = `'${d.pid}','${d.key}','${d.gun}'`;
+    return `<div class="a3-doz" onclick="dozAc(${arg})">
+      <span class="a3-hap">${SV[simge(d)]}</span>
+      <span class="a3-db"><b>${esc(m.ad)}</b><span>${[m.guc ? esc(m.guc) : "", miktarYaz(m)].filter(Boolean).join(" • ")}</span></span>
+      <span class="a3-saat">${ic("clock", 19, 2)}${d.saat}</span>
+      <button class="a3-tik ${al ? "on" : ""}" aria-label="${al ? "Alındı işaretini kaldır" : "Aldım"}" onclick="event.stopPropagation();${al ? `tikGeri(${arg})` : at ? `dozAc(${arg})` : `alDokun(${arg})`}">${al ? ic("check", 20, 3) : ""}</button></div>`;
+  };
+  const goster = bds.length > 5 ? [...bds.filter(d => !["ok", "skip"].includes(durum(d))), ...bds.filter(d => ["ok", "skip"].includes(durum(d)))].slice(0, 5) : bds;
+  return `<div class="a3-bas"><h2>Hatırlatmalarım</h2><button onclick="anaGor('gun')">Tümünü Gör ${ic("chevR", 20, 2.2)}</button></div>
+    <div class="a3-liste">${goster.map(satir).join("") || `<div class="a3-bos">Bugün planlı ilacın yok</div>`}</div>`;
+}
+function tikGeri(pid, key, gun) {
+  if (!confirm("“Aldım” işaretini kaldırayım mı?")) return;
+  geriAl(pid, key, gun); ciz(); toast("İşaret kaldırıldı");
+}
+function kisayollar() {
+  const k = (svg, ad, f) => `<button onclick="${f}"><span>${svg}</span>${ad}</button>`;
+  const st = 'viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+  return `<div class="a3-kisa">
+    ${k(`<svg ${st}><rect x="5" y="7" width="22" height="20" rx="3.5"/><path d="M5 13h22M11 4v5M21 4v5"/></svg>`, "Takvim", "anaGor('gun')")}
+    ${k(`<svg ${st}><circle cx="16" cy="10" r="3.6"/><circle cx="7.5" cy="12" r="2.8"/><circle cx="24.5" cy="12" r="2.8"/><path d="M9.5 25c0-4 2.9-7 6.5-7s6.5 3 6.5 7M2.8 23.5c.3-3 2.2-5.2 4.8-5.2 1.3 0 2.4.5 3.2 1.3M29.2 23.5c-.3-3-2.2-5.2-4.8-5.2-1.3 0-2.4.5-3.2 1.3"/></svg>`, "Aile Takibi", "ailemAc()")}
+    ${k(`<svg ${st}><path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h6l3 3h10A2.5 2.5 0 0 1 28 12.5v11a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 4 23.5z"/><path d="M4 14h24"/></svg>`, "Kütüphane", "belgeSirali(prof()).length?belgeTumu():belgeEkle()")}
+    ${k(`<svg ${st}><rect x="5" y="17" width="5" height="9" rx="2.5"/><rect x="13.5" y="11" width="5" height="15" rx="2.5"/><rect x="22" y="5" width="5" height="21" rx="2.5"/></svg>`, "Raporlar", "ui.tab='rapor';ciz();scrollTo(0,0)")}
+  </div>`;
+}
+// Tasarımdaki bardaklı kart; ok düğmesi varsa uyarıları, yoksa Sağlık sayfasını açar
+function altKart(ul) {
+  return `<button class="a3-kart" onclick="${ul.length ? "zilAc()" : "ui.tab='saglik';ciz();scrollTo(0,0)"}"><span class="a3-kt">Daha sağlıklı bir yaşam için<br>MediTime her zaman yanınızda.</span><span class="a3-ok">${ic("chevR", 20, 2.6)}</span></button>`;
 }
 // Günün bütün dozları ve haftalık kutu (ana ekrandan "Tüm dozlar" ile açılır)
 function gunDetayCiz() {
