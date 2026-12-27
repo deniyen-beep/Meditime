@@ -1083,6 +1083,77 @@ html.kolay .alarm .acts .btn.line{min-height:3.6rem;font-size:1.15rem}
 .ana2-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,248,253,.72) 0%,rgba(246,248,253,.35) 34%,rgba(246,248,253,0) 56%)}
 .ana2.koyu .ana2-bg::after{background:linear-gradient(90deg,rgba(14,18,48,.5) 0%,rgba(14,18,48,.2) 40%,rgba(14,18,48,0) 62%)}
 .ana2>*:not(.ana2-bg){position:relative;z-index:1}
+/* ===== Ana ekran v3 (sade, lacivert, kart düzeni) ===== */
+.ana3{--a3n:#16255A;--a3m:#4B5578;--a3k:#FBFAF7;--a3c:#E7EBF4;--a3s:0 10px 26px -18px rgba(22,37,90,.45)}
+.a3-bg{position:absolute;top:calc(-1 * env(safe-area-inset-top));left:-1rem;right:-1rem;height:calc(30rem + env(safe-area-inset-top));
+  background:radial-gradient(120% 70% at 100% 0%,#D9E3F6 0%,rgba(217,227,246,0) 60%),linear-gradient(180deg,#EDF2FB 0%,#F6F5F1 85%);pointer-events:none}
+.a3-bg::after{content:"";position:absolute;right:-12%;top:-8%;width:70%;height:85%;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(2px)}
+.ana3>*:not(.a3-bg){position:relative;z-index:1}
+.ana3>.a3-bg{position:absolute;z-index:0}
+.ana3 .a2-logo{color:var(--a3n)}
+.a3-selam{margin-top:1.9rem}
+.a3-selam h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(2.1rem,9.4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;color:var(--a3n);overflow-wrap:anywhere}
+.a3-selam p{display:flex;align-items:center;gap:.45rem;margin-top:.55rem;font-size:1.08rem;font-weight:500;color:#2B3766}
+.a3-plan{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;margin-top:1.6rem;padding:1rem 1.1rem;border-radius:26px;background:rgba(222,230,245,.78);border:1px solid rgba(255,255,255,.8);box-shadow:var(--a3s);color:var(--a3n)}
+.a3-pi{display:grid;place-items:center;padding-right:1rem;border-right:2px solid rgba(22,37,90,.25);color:var(--a3n)}
+.a3-pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.2rem}
+.a3-pt b{font-size:1.12rem;font-weight:700}.a3-pt span{font-size:.98rem;font-weight:600;color:#2B3766}
+.a3-hal{position:relative;width:4.6rem;height:4.6rem;flex:0 0 auto;display:grid;place-items:center}
+.a3-hal svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.a3-hal circle{fill:none;stroke-width:5;stroke-linecap:round}.a3-hal .h0{stroke:rgba(22,37,90,.12)}.a3-hal .h1{stroke:#20408F;transition:stroke-dashoffset .6s}
+.a3-hal b{font-size:1.2rem;font-weight:800;color:var(--a3n)}
+.a3-bas{display:flex;align-items:center;justify-content:space-between;margin:1.8rem 0 .7rem}
+.a3-bas h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;color:var(--a3n)}
+.a3-bas button{display:flex;align-items:center;gap:.2rem;font-size:.95rem;font-weight:600;color:#2B3766;padding:.4rem 0}
+.a3-liste{display:flex;flex-direction:column;gap:.55rem}
+.a3-doz{display:flex;align-items:center;gap:.65rem;padding:.75rem .7rem .75rem .75rem;border-radius:22px;background:var(--a3k);border:1px solid #EEF0F5;box-shadow:var(--a3s);cursor:pointer}
+.a3-doz.sira{border:2px solid #9DB2E6;background:#fff}
+.a3-doz.gec{border:2px solid #F0B4AE;background:#FFF9F8}
+.a3-doz.bitti{opacity:.62}
+.a3-hap{width:3rem;height:3rem;border-radius:50%;background:#E6ECF7;display:grid;place-items:center;flex:0 0 auto}
+.a3-db{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
+.a3-db b{font-size:1.12rem;font-weight:700;color:var(--a3n);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a3-db>span{font-size:.9rem;font-weight:600;color:var(--a3m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a3-db .a3-et{font-size:.8rem;font-weight:700;color:#20408F;white-space:normal}
+.a3-db .a3-et.gec{color:#C0392B}.a3-db .a3-et.sim{color:#1F8A5B}
+.a3-saat{display:flex;align-items:center;gap:.25rem;padding:.4rem .6rem;border-radius:999px;background:#E3E9F5;color:var(--a3n);font-weight:700;font-size:.95rem;flex:0 0 auto}
+.a3-doz.gec .a3-saat{background:#FBE3E0;color:#B23A2E}
+.a3-tik{width:2.75rem;height:2.75rem;margin:-.2rem -.15rem -.2rem 0;border-radius:50%;border:2.5px solid #BFC6D6;background:#fff;display:grid;place-items:center;flex:0 0 auto;color:#fff}
+.a3-tik.on{background:var(--a3n);border-color:var(--a3n)}
+.a3-tik:active{transform:scale(.92)}
+.a3-bos{padding:1rem;border-radius:20px;background:var(--a3k);color:var(--a3m);font-weight:600;text-align:center}
+.a3-kisa{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-top:1.3rem}
+.a3-kisa button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;min-height:5.6rem;padding:.7rem .3rem;border-radius:22px;background:var(--a3k);border:1px solid #EEF0F5;box-shadow:var(--a3s);font-size:.84rem;font-weight:700;color:var(--a3n);line-height:1.2;text-align:center}
+.a3-kisa button>span{color:var(--a3n)}
+.a3-akil{display:flex;align-items:center;gap:.85rem;width:100%;text-align:left;margin-top:1.1rem;padding:1rem 1rem 1rem 1.1rem;border-radius:24px;background:linear-gradient(110deg,#E4E9F3,#F1EFEA);border:1px solid #EEF0F5;box-shadow:var(--a3s);color:var(--a3n)}
+.a3-akil.uy{background:linear-gradient(110deg,#FBEAE6,#F8F1EC)}
+.a3-ai{width:2.8rem;height:2.8rem;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;flex:0 0 auto}
+.a3-at{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}.a3-at b{font-size:1.04rem;font-weight:700}.a3-at span{font-size:.92rem;font-weight:600;color:var(--a3m)}
+.a3-ok{width:2.3rem;height:2.3rem;border-radius:50%;background:var(--a3n);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+/* gece görünümü */
+:root[data-tema="koyu"] .ana3{--a3n:#E9EDFA;--a3m:#AEB6D2;--a3k:#1C2238;--a3s:0 10px 26px -18px rgba(0,0,0,.7)}
+:root[data-tema="koyu"] .a3-bg{background:radial-gradient(120% 70% at 100% 0%,#24305A 0%,rgba(36,48,90,0) 60%),linear-gradient(180deg,#141A30 0%,#10131F 85%)}
+:root[data-tema="koyu"] .a3-bg::after{background:rgba(255,255,255,.04)}
+:root[data-tema="koyu"] .a3-selam p,:root[data-tema="koyu"] .a3-pt span,:root[data-tema="koyu"] .a3-bas button{color:#C9D0EA}
+:root[data-tema="koyu"] .a3-plan{background:rgba(36,46,82,.85);border-color:rgba(255,255,255,.06)}
+:root[data-tema="koyu"] .a3-pi{border-color:rgba(233,237,250,.25)}
+:root[data-tema="koyu"] .a3-hal .h0{stroke:rgba(233,237,250,.15)}:root[data-tema="koyu"] .a3-hal .h1{stroke:#8FA8F0}
+:root[data-tema="koyu"] .a3-doz,:root[data-tema="koyu"] .a3-kisa button{border-color:rgba(255,255,255,.06)}
+:root[data-tema="koyu"] .a3-doz.sira{background:#212A48;border-color:#5470C4}
+:root[data-tema="koyu"] .a3-doz.gec{background:#2A1E24;border-color:#9E4A42}
+:root[data-tema="koyu"] .a3-hap{background:#283252}
+:root[data-tema="koyu"] .a3-saat{background:#283252}
+:root[data-tema="koyu"] .a3-doz.gec .a3-saat{background:#4A2522;color:#FFC9C2}
+:root[data-tema="koyu"] .a3-tik{background:transparent;border-color:#5A6385}
+:root[data-tema="koyu"] .a3-tik.on{background:#8FA8F0;border-color:#8FA8F0;color:#10131F}
+:root[data-tema="koyu"] .a3-db .a3-et{color:#9DB4F5}
+:root[data-tema="koyu"] .a3-db .a3-et.gec{color:#FF9C90}:root[data-tema="koyu"] .a3-db .a3-et.sim{color:#7FD6A8}
+:root[data-tema="koyu"] .a3-akil{border-color:rgba(255,255,255,.06)}
+:root[data-tema="koyu"] .a3-akil{background:linear-gradient(110deg,#212A48,#1C2238)}
+:root[data-tema="koyu"] .a3-akil.uy{background:linear-gradient(110deg,#3A2428,#24202C)}
+:root[data-tema="koyu"] .a3-ai{background:rgba(255,255,255,.08)}
+:root[data-tema="koyu"] .a3-ok{background:#8FA8F0;color:#10131F}
+
 .a2-ust{display:flex;align-items:center;gap:.55rem;padding-top:calc(.9rem + env(safe-area-inset-top))}
 .a2-logo{display:flex;align-items:center;gap:.55rem;flex:1;min-width:0;font-size:1.6rem;font-weight:700;letter-spacing:-.02em;color:#1A2A63}
 .a2-logo img{width:2.5rem;height:2.5rem;border-radius:.75rem;box-shadow:0 4px 12px -4px rgba(20,30,80,.35)}
@@ -1887,8 +1958,10 @@ function bugunCiz() {
   const ul = uyarilar(p);
   if (ui.anaGor === "uyari" && ul.length) return altBas("Dikkat edilecekler", `${ul.length} konu`) + ul.map(u => u.html).join("");
   ui.anaGor = null;
-  const bds = dozlar(p.id, t, false), v = vakitAdi();
-  let h = `<div class="ana2 ${v === "aksam" || v === "gece" ? "koyu" : ""}"><div class="ana2-bg" style="background-image:url(/img/mz-${v}.webp)"></div>` + anaUst(p, ul);
+  const bds = dozlar(p.id, t, false);
+  const ad = gorunenAd(p) !== "Ben" ? gorunenAd(p) : "";
+  let h = `<div class="ana2 ana3"><div class="a3-bg"></div>` + ustSatir(p, ul)
+    + `<div class="a3-selam"><h1>${selam()}${ad ? `, <span data-cevirme>${esc(ad)}</span>` : ""}</h1><p>Sağlıklı bir gün dileriz. ${ic("heart", 18, 2)}</p></div>`;
   if (ESKI_ADRES && YENI_ADRES) h += `<div class="a2-not">` + (S.tasindi
     ? `<div class="notice n-em" onclick="tasiKodGoster('${esc(S.tasiKod || "")}')"><div class="ni">${ic("check", 20, 2)}</div><div class="nt"><b>Bilgilerin yeni MediTime'a hazır</b><span>Yeni MediTime'ı kullan; bu uygulama artık bildirim göndermez. Kodu tekrar görmek için dokun.</span></div></div>`
     : `<div class="notice n-em" onclick="tasiBaslat()"><div class="ni">${ic("share", 20, 2)}</div><div class="nt"><b>MediTime yeni adresine taşındı</b><span>Bilgilerini tek dokunuşla yeni MediTime'a aktar. İlaçların, kayıtların ve ailen gelir.</span></div><button class="pill-btn">Taşı</button></div>`) + `</div>`;
@@ -1901,8 +1974,49 @@ function bugunCiz() {
       <p>${takipci ? "Senin de kullandığın bir ilaç varsa ekle; saati gelince sana haber verelim." : "İlacının adını ve saatini gir; saati gelince sana haber verelim."}</p>
       <div class="btns"><button class="btn" onclick="ilacFormu()">İlaç ekle</button><button class="btn soft" onclick="ilacFormu(null,'karekod')">Karekodu okut</button></div></div>` + aileKart() + `</div>`;
   }
-  h += siraKart(bds) + ozetKutular(p, bds) + karekodSerit() + aileKart();
+  h += planKart(bds) + hatirlatmalar(bds) + kisayollar() + akilliKart(p, ul) + (S.aile?.rol === "takipci" ? aileKart() : "");
   return h + `</div>`;
+}
+// Bugünkü Planın: tamamlanan / toplam ve halka
+function planKart(bds) {
+  const top = bds.length, ok = bds.filter(d => ["ok", "skip"].includes(durum(d))).length, y = top ? Math.round(ok / top * 100) : 0;
+  const r = 26, c = 2 * Math.PI * r;
+  return `<button class="a3-plan" onclick="anaGor('gun')"><span class="a3-pi">${ic("cal", 30, 1.8)}</span><span class="a3-pt"><b>Bugünkü Planın</b><span>${ok} / ${top} tamamlandı</span></span>
+    <span class="a3-hal"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" class="h0"/><circle cx="32" cy="32" r="${r}" class="h1" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - y / 100)}"/></svg><b>%${y}</b></span></button>`;
+}
+// Hatırlatmalarım: bugünün dozları; sıradaki vurgulu, geciken kırmızı, alınan soluk
+function hatirlatmalar(bds) {
+  const sira = bds.find(d => ["now", "late", "wait"].includes(durum(d)));
+  const goster = bds.length > 6 ? bds.filter(d => d === sira || !["ok", "skip"].includes(durum(d))).slice(0, 6) : bds;
+  const satir = d => {
+    const du = durum(d), m = d.m, fk = dk(d.saat) - simdiDk(), al = du === "ok", at = du === "skip";
+    const et = du === "late" ? `<span class="a3-et gec">Gecikti</span>` : du === "now" ? `<span class="a3-et sim">Şimdi</span>` : d === sira && fk > 0 ? `<span class="a3-et">Sırada · ${sureYaz(fk)} sonra</span>` : at ? `<span class="a3-et">Atlandı</span>` : "";
+    const arg = `'${d.pid}','${d.key}','${d.gun}'`;
+    return `<div class="a3-doz ${al || at ? "bitti" : ""} ${d === sira ? "sira" : ""} ${du === "late" ? "gec" : ""}" onclick="dozAc(${arg})">
+      <span class="a3-hap">${hap(m.form, m.renk1, m.renk2, 34)}</span>
+      <span class="a3-db"><b>${esc(m.ad)}</b><span>${[m.guc ? esc(m.guc) : "", miktarYaz(m)].filter(Boolean).join(" • ")}</span>${et}</span>
+      <span class="a3-saat">${ic("clock", 16, 2)}${d.saat}</span>
+      <button class="a3-tik ${al ? "on" : ""}" aria-label="${al ? "Alındı işaretini kaldır" : "Aldım"}" onclick="event.stopPropagation();${al ? `tikGeri(${arg})` : at ? `dozAc(${arg})` : `alDokun(${arg})`}">${al ? ic("check", 20, 3) : ""}</button></div>`;
+  };
+  return `<div class="a3-bas"><h2>Hatırlatmalarım</h2><button onclick="anaGor('gun')">Tümünü Gör ${ic("chevR", 16, 2.4)}</button></div>
+    <div class="a3-liste">${goster.map(satir).join("") || `<div class="a3-bos">Bugün planlı ilacın yok</div>`}</div>`;
+}
+function tikGeri(pid, key, gun) {
+  if (!confirm("“Aldım” işaretini kaldırayım mı?")) return;
+  geriAl(pid, key, gun); ciz(); toast("İşaret kaldırıldı");
+}
+function kisayollar() {
+  const k = (ikon, ad, f) => `<button onclick="${f}"><span>${ic(ikon, 26, 1.9)}</span>${ad}</button>`;
+  return `<div class="a3-kisa">${k("clock", "Nöbetçi Eczane", "eczaneAc(true)")}${k("users", "Aile Takibi", "ailemAc()")}${k("file", "Sağlık Hafızam", "belgeSirali(prof()).length?belgeTumu():belgeEkle()")}${k("activity", "Ölçüm", "olcumFormu()")}</div>`;
+}
+// O an işe yarayan tek kart: önce önemli uyarı (stok, randevu, son kullanma…), akşam/pazar nöbetçi eczane, yoksa yedek/aile
+function akilliKart(p, ul) {
+  const kart = (ikon, b, sp, f, sinif = "") => `<button class="a3-akil ${sinif}" onclick="${f}"><span class="a3-ai">${ic(ikon, 24, 2)}</span><span class="a3-at"><b>${b}</b>${sp ? `<span>${sp}</span>` : ""}</span><span class="a3-ok">${ic("chevR", 18, 2.6)}</span></button>`;
+  const u = ul.find(x => x.ikon !== "bell") || ul[0];
+  if (u) return kart(u.ikon, u.b, u.sp, u.f || "zilAc()", u.uyari ? "uy" : "");
+  if (!normalSaat()) return kart("map", "Eczaneler şu an kapalı olabilir", "En yakın nöbetçi eczaneyi bul", "eczaneAc(true)");
+  if (!S.aile || S.aile.rol === "tek") return kart("users", "Aileni ekle", "İlacını kaçırırsan onlara haber gitsin", "ailemAc()");
+  return "";
 }
 // Günün bütün dozları ve haftalık kutu (ana ekrandan "Tüm dozlar" ile açılır)
 function gunDetayCiz() {

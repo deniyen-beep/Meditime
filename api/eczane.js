@@ -115,6 +115,7 @@ function nobetSuresi() {
   return { kalan: Math.max(300, kalan), gun };
 }
 const nobetBellek = new Map();
+const ILCE_DIGER = { "eyüpsultan": "Eyüp", "eyüp": "Eyüpsultan" };
 
 // Nöbetçi eczaneler: CollectAPI (anahtar Vercel'de COLLECTAPI_KEY olarak tanımlanır)
 async function nobetci(il, ilce) {
@@ -125,7 +126,10 @@ async function nobetci(il, ilce) {
   // Sunucu deposunda da sakla: aynı ilçe için günde en fazla bir sorgu (ücretsiz planda ayda 100 hak var)
   const depoK = "nobet:" + anahtarB;
   if (depoHazir()) try { const d = await oku(depoK); if (d?.eczaneler?.length) { nobetBellek.set(anahtarB, d); return d; } } catch {}
-  const sonuc = await nobetciCek(anahtar, il, ilce);
+  let sonuc = await nobetciCek(anahtar, il, ilce);
+  // Servis bazı ilçeleri eski adıyla tutuyor (ör. Eyüpsultan → Eyüp): boş gelirse diğer adı dene
+  const diger = ILCE_DIGER[String(ilce || "").toLocaleLowerCase("tr")];
+  if (!sonuc.eczaneler.length && !sonuc.servisMesaj && diger) sonuc = await nobetciCek(anahtar, il, diger);
   if (sonuc.eczaneler.length) {
     nobetBellek.set(anahtarB, sonuc); if (nobetBellek.size > 500) nobetBellek.delete(nobetBellek.keys().next().value);
     if (depoHazir()) try { await yaz(depoK, sonuc, nobetSuresi().kalan); } catch {}
