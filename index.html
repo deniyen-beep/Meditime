@@ -531,6 +531,9 @@ select.inp{-webkit-appearance:none;appearance:none;background:transparent}
 .ezfav.on{color:var(--gold-deep);border-color:var(--gold-deep)}
 .ezfav.on svg path{fill:currentColor}
 .ezfavk{outline:2px solid var(--gold-soft)}
+.tk-sec{display:flex;gap:.75rem;align-items:center;padding:.7rem .2rem;border-bottom:1px solid var(--line2);cursor:pointer}
+.tk-sec input{width:1.35rem;height:1.35rem;accent-color:var(--blue);flex:0 0 auto}
+.tk-sec>span{display:flex;flex-direction:column}.tk-sec>span span{color:var(--ink2);font-size:.88rem}
 .ezb .ezsaat{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;margin-top:.35rem;color:var(--ink)}
 .ezb .ezsaat span{display:inline;margin:0;color:inherit;font-size:inherit}
 .ezb .ezsaat i{width:.55rem;height:.55rem;border-radius:50%;display:inline-block;margin-right:.15rem}
@@ -1550,6 +1553,7 @@ function yukleVeri() {
   return s;
 }
 let S = yukleVeri();
+if (S.ayar?.kolay) delete S.ayar.kolay; // Kolay görünüm kaldırıldı
 if (!S.ayar.dil) S.ayar.dil = window.DIL || "tr";  // seçilen dil kayıtla birlikte saklansın
 if (!S.ayar.ilkKullanim) S.ayar.ilkKullanim = Date.now();  // yedek hatırlatması için
 // Tarayıcı yer açmak için bu sitenin verilerini kendiliğinden silmesin
@@ -1688,6 +1692,7 @@ function rozetler(pid) {
   ];
 }
 function rozetKontrol(pid = S.aktif) {
+  return; // Başarılar kaldırıldı (kullanıcı isteği); eski kod ileride geri açmak için duruyor
   const p = prof(pid);
   const yeni = rozetler(pid).filter(r => r.ok && !p.rozet.includes(r.k));
   if (!yeni.length) return;
@@ -1925,15 +1930,15 @@ function gunDetayCiz() {
 }
 function hizliIslemler() {
   const hz = [["İlaç Ekle", "plus", "t-mavi", "ilacFormu()"], ["Karekod Okut", "qr", "t-yesil", "ilacFormu(null,'karekod')"], ["Ölçüm", "activity", "t-pembe", "olcumFormu()"], ["Randevu", "steth", "t-koyu", "randevuFormu()"],
-    ["Eczane", "map", "t-turuncu", "eczaneAc()"], ["Takvime Ekle", "calplus", "t-mor", "takvimeEkle()"], ["Başucu Modu", "moon", "t-kir", "basucuAc()"], ["Ailem", "users", "t-lac", "ailemAc()"]];
+    ["Eczane", "map", "t-turuncu", "eczaneAc()"], ["Nöbetçi Eczane", "clock", "t-pembe", "eczaneAc(true)"], ["Takvime Ekle", "calplus", "t-mor", "takvimeEkle()"], ["Başucu Modu", "moon", "t-kir", "basucuAc()"], ["Ailem", "users", "t-lac", "ailemAc()"]];
   return `<div class="sec"><h3>Hızlı işlemler</h3></div>
     <div class="kay" style="margin:0"><div class="hiz" onscroll="kayNok2(this)">${hz.map(([a, i, c, f]) => `<button onclick="${f}"><span class="ti ${c}">${ic(i, 26, 2.2)}</span>${a}</button>`).join("")}</div>
-    <div class="noktalar"><i class="on"></i><i></i></div></div>`;
+    <div class="noktalar">${Array.from({ length: Math.ceil(hz.length / 4) }, (_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div></div>`;
 
 }
 function kayNok(el) {}
 function kayNok2(el) {
-  const i = el.scrollLeft > el.offsetWidth / 3 ? 1 : 0;
+  const i = Math.round(el.scrollLeft / el.offsetWidth);
   el.parentNode.querySelectorAll(".noktalar i").forEach((n, k) => n.classList.toggle("on", k === i));
 }
 function haftaCiz() { return ""; }
@@ -2966,7 +2971,7 @@ function gunGecmis(g) {
 }
 function raporCiz() {
   const p = prof();
-  let h = ustBolum("Rapor", "İlerlemen ve başarıların");
+  let h = ustBolum("Rapor", "İlerlemen ve uyum oranın");
   if (!p.ilaclar.length) return h + `<div class="empty"><div class="art">${hap("oval", "#F1E3C2", null, 60)}</div><div class="caps">Rapor</div><h3>Henüz veri yok</h3><p>İlaç ekleyip dozlarını işaretledikçe burada ilerlemeni göreceksin.</p><button class="btn gold" onclick="ilacFormu()">İlaç ekle</button></div>`;
   const u7 = uyum(p.id, 7), u30 = uyum(p.id, 30), sr = seri(p.id), es = enIyiSeri(p.id);
   const R = 52, CC = 2 * Math.PI * R, o = u30.oran ?? 0;
@@ -2987,9 +2992,6 @@ function raporCiz() {
       return `<div class="mrow"><div style="width:2.6rem;height:2.6rem;display:grid;place-items:center">${hap(m.form, m.renk1, m.renk2, 36)}</div><div class="mb"><b>${esc(m.ad)}</b><div class="bar"><i style="width:${u.oran == null ? 0 : Math.round(u.oran * 100)}%"></i></div></div><em>${u.oran == null ? "—" : "%" + Math.round(u.oran * 100)}</em></div>`; }).join("");
     h += `</div>`;
   }
-  const rz = rozetler(p.id);
-  h += `<div class="sec"><div class="si">${ic("trophy", 18)}</div><h3>Başarılar</h3><span class="sc">${rz.filter(r => r.ok).length}/${rz.length}</span></div><div class="badges">`;
-  h += rz.map(r => `<div class="badge ${r.ok ? "" : "lock"}"><div class="md">${r.e}</div><b>${r.ad}</b><span>${r.ac}</span></div>`).join("") + `</div>`;
   h += `<div class="sec"><h3>Aileme haber ver</h3></div>
     <div class="card"><p class="muted" style="margin-bottom:.8rem">Bugün hangi ilaçların alındığını WhatsApp'tan tek mesajla gönder.</p>
     ${p.aile?.tel ? `<a class="btn gold" target="_blank" rel="noopener" href="${waLink(p.aile.tel, gunOzetMetni(p.id))}">${esc(yonelme(p.aile.ad))} bugünün özetini gönder</a>` : `<button class="btn line" onclick="aileFormu()">Aile bildirimini ayarla</button>`}</div>
@@ -3642,8 +3644,9 @@ function aileBolumu() {
 const ILLER = ["Adana","Adıyaman","Afyonkarahisar","Ağrı","Aksaray","Amasya","Ankara","Antalya","Ardahan","Artvin","Aydın","Balıkesir","Bartın","Batman","Bayburt","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Düzce","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Iğdır","Isparta","İstanbul","İzmir","Kahramanmaraş","Karabük","Karaman","Kars","Kastamonu","Kayseri","Kırıkkale","Kırklareli","Kırşehir","Kilis","Kocaeli","Konya","Kütahya","Malatya","Manisa","Mardin","Mersin","Muğla","Muş","Nevşehir","Niğde","Ordu","Osmaniye","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Şanlıurfa","Şırnak","Tekirdağ","Tokat","Trabzon","Tunceli","Uşak","Van","Yalova","Yozgat","Zonguldak"];
 const EDEVLET = "https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama";
 const EZ = { sonuc: null, nobetci: null, seg: null, zaman: 0 };
-function eczaneAc() {
-  sheetAc(`<div class="sh-head"><h3>Eczaneler</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div><div id="ezIc"></div>`, true);
+function eczaneAc(sadeceNobet) {
+  EZ.sadece = !!sadeceNobet; EZ.seg = sadeceNobet ? "nobetci" : null;
+  sheetAc(`<div class="sh-head"><h3>${sadeceNobet ? "Nöbetçi eczaneler" : "Eczaneler"}</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div><div id="ezIc"></div>`, true);
   // Bir kez konumla arayan kişiye açıklama ekranı tekrar gösterilmez; her açışta bulunduğu yerin konumu yeniden alınır
   if (S.ayar.ezGps) ezKonum();
   else if (EZ.sonuc && Date.now() - EZ.zaman < 20 * 60000) ezCiz(); else ezIzin();
@@ -3651,7 +3654,7 @@ function eczaneAc() {
 function ezIzin(mesaj) {
   $("ezIc").innerHTML = `${mesaj ? `<div class="notice n-warn" style="border-top:0"><div class="ni">${ic("info", 18)}</div><div class="nt"><b>${esc(mesaj)}</b></div></div>` : ""}
     <div class="ezinfo"><div class="ezpin">${ic("map", 28, 1.3)}</div>
-      <h4>Yakınındaki eczaneleri bulalım</h4>
+      <h4>${EZ.sadece ? "Sana en yakın nöbetçi eczaneyi bulalım" : "Yakınındaki eczaneleri bulalım"}</h4>
       <p>Bunun için konumunu kullanmamız gerekiyor. Telefonun sana izin soracak; “İzin ver” demen yeterli.</p></div>
     <div class="ezq"><b>Konumum ne için kullanılacak?</b><span>Sana en yakın eczaneleri ve bugünün nöbetçi eczanelerini bulmak, onları uzaklığa göre sıralamak için.</span></div>
     <div class="ezq"><b>Konumum kaydediliyor mu?</b><span>Hayır. Konumun sadece bu aramayı yapmak için bir kez kullanılır; hiçbir yerde saklanmaz, kimseyle paylaşılmaz.</span></div>
@@ -3692,7 +3695,7 @@ async function ezAra(k) {
     if (!r.ok) throw new Error(j.hata || "Eczaneler alınamadı");
     // Elle seçilen yer bu telefonda hatırlanır (sunucuya kaydedilmez)
     if (!k.lat) { S.ayar.ezYer = { il: k.il, ilce: k.ilce || "", mahalle: k.mahalle || "" }; kaydet(); }
-    EZ.sonuc = j; EZ.zaman = Date.now(); EZ.nobetci = null; EZ.seg = null;
+    EZ.sonuc = j; EZ.zaman = Date.now(); EZ.nobetci = null; EZ.seg = EZ.sadece ? "nobetci" : null;
     ezCiz();
     if (j.konum?.il) {
       const n = await fetch(`/api/eczane?islem=nobetci&il=${encodeURIComponent(j.konum.il)}&ilce=${encodeURIComponent(j.konum.ilce || "")}`).then(x => x.json()).catch(() => ({ yok: true }));
@@ -3818,7 +3821,7 @@ function ezCiz() {
     ${EZ.sapma > 1500 ? `<div class="notice n-warn" style="border-top:0"><div class="ni">${ic("info", 18)}</div><div class="nt"><b>Konumun tam bulunamadı</b><span>Telefon konumunu yaklaşık ${sayiYaz(Math.round(EZ.sapma / 100) / 10)} km sapmayla verdi. iPhone'da Ayarlar → Gizlilik ve Güvenlik → Konum Servisleri bölümünde “Tam Konum”u aç ya da il, ilçe ve mahalle seç.</span></div></div>` : ""}
     ${k.mahalleYok ? `<p class="hint" style="margin:.2rem 0 .6rem">Bu mahalleyi haritada bulamadım; ilçenin ortasına göre sıraladım. Yazımı kontrol edebilir ya da konumunu kullanabilirsin.</p>` : ""}
     ${ezFavKart(c)}
-    <div class="seg"><button class="${EZ.seg === "nobetci" ? "on" : ""}" onclick="EZ.seg='nobetci';ezCiz()">Nöbetçi eczaneler</button><button class="${EZ.seg === "yakin" ? "on" : ""}" onclick="EZ.seg='yakin';ezCiz()">Yakınımdakiler</button></div>`;
+    ${EZ.sadece ? "" : `<div class="seg"><button class="${EZ.seg === "nobetci" ? "on" : ""}" onclick="EZ.seg='nobetci';ezCiz()">Nöbetçi eczaneler</button><button class="${EZ.seg === "yakin" ? "on" : ""}" onclick="EZ.seg='yakin';ezCiz()">Yakınımdakiler</button></div>`}`;
   if (EZ.seg === "yakin") {
     const l = (s.eczaneler || []).map(e => ({ ...e, m: ezMesafe(c, e) })).sort((a, b) => a.m - b.m).slice(0, 25);
     EZ.liste = { ...(EZ.liste || {}), y: l };
@@ -3853,6 +3856,7 @@ function ekleMenu() {
       <button onclick="sheetKapat();randevuFormu()"><span class="mi" style="background:#2F6FA81f;color:#2F6FA8">${ic("steth")}</span><b>Randevu</b><span>Doktor randevusu</span></button>
       <button class="wide" onclick="basucuAc()"><span class="mi">${ic("moon")}</span><span><b>Başucu modu</b><span>Gece açık bırak, saatinde sakin müzikle hatırlatsın</span></span></button>
       <button class="wide" onclick="sheetKapat();eczaneAc()"><span class="mi">${ic("map")}</span><span><b>Eczane bul</b><span>Yakınındaki ve nöbetçi eczaneler</span></span></button>
+      <button class="wide" onclick="sheetKapat();eczaneAc(true)"><span class="mi">${ic("clock")}</span><span><b>Nöbetçi eczane bul</b><span>Sadece bugünün nöbetçi eczaneleri, en yakını üstte</span></span></button>
     </div>`);
 }
 function profilMenu() {
@@ -3909,14 +3913,13 @@ function ayarlarAc() {
         <p class="hint">Hiçbirini seçmezsen sadece ilaç saatinde hatırlatırım. Uygulama kapalıyken de gelir (bildirim izni ve ana ekrana ekleme gerekli).</p></div>
       ${satir("clock", "Deneme", "Hatırlatma ekranını gör", `<button class="pill-btn" onclick="denemeAlarm()">Dene</button>`)}</div>
     <div class="card"><div class="lbl">Uygulama kapalıyken</div>
-      <p class="muted" style="font-weight:500;font-size:.9rem;margin-bottom:.8rem">Telefonun kendi takvimi, uygulama kapalıyken bile ilaç saatlerini ve randevularını hatırlatır. İlaçlarını değiştirdikten sonra bir kez daha bas, açılan ekranda <b>“Tümünü ekle”</b> de.</p>
+      <p class="muted" style="font-weight:500;font-size:.9rem;margin-bottom:.8rem">Telefonun kendi takvimi, uygulama kapalıyken bile ilaç saatlerini ve randevularını hatırlatır. Hangi ilaçları ve hangi tarihler arasını ekleyeceğini seçebilirsin.</p>
       <button class="btn" onclick="takvimeEkle()">${ic("calplus", 20)} Takvimime ekle</button></div>
     <div class="card"><div class="lbl">Dil · Language</div>
       <div class="seg" style="margin:.2rem 0 .4rem">${[["tr", "Türkçe"], ["en", "English"]].map(([k, a]) => `<button class="${(window.DIL || "tr") === k ? "on" : ""}" onclick="dilSec('${k}')">${a}</button>`).join("")}</div></div>
     <div class="card"><div class="lbl">Görünüm</div>
       <div class="seg" style="margin:.2rem 0 .4rem">${[["acik", "Gündüz"], ["koyu", "Gece"], ["oto", "Otomatik"]].map(([k, a]) => `<button class="${S.ayar.tema === k ? "on" : ""}" onclick="S.ayar.tema='${k}';kaydet();ciz();this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${a}</button>`).join("")}</div>
       <p class="hint" style="margin:0 0 .5rem">Otomatik: akşam 19.00\'dan sabah 06.00\'ya kadar gece görünümü</p>
-      ${satir("contrast", "Kolay görünüm", "Büyükler için: kocaman yazılar, tek ekran, büyük ALDIM düğmesi", `<button class="sw ${S.ayar.kolay ? "on" : ""}" onclick="event.stopPropagation();S.ayar.kolay?kolayKapat():kolayAc()"></button>`)}
       ${satir("text", "Büyük yazı", "Daha kolay okunur", `<button class="sw ${S.ayar.buyuk ? "on" : ""}" onclick="S.ayar.buyuk=!S.ayar.buyuk;kaydet();ciz();this.classList.toggle('on')"></button>`)}</div>
     <div class="card">${satir("share", "Arkadaşına öner", "MediTime'ı tanıtan sayfayı WhatsApp'tan ya da mesajla gönder", ic("chevR", 18), "tanitimPaylas()")}</div>
     <div class="card"><div class="lbl">Yedek</div>
@@ -4225,20 +4228,47 @@ function kontrol() {
 }
 
 // ---------- Takvim, yedek, yükleme ----------
-function takvimeEkle() {
+// Takvime ekle: önce uygulamada ne eklenecek ve hangi tarihler arası seçilir, sonra telefonun Takvim uygulaması açılır
+function takvimListe() {
   const m = [], r = [];
   for (const p of S.profiller) {
-    const on = S.profiller.length > 1 ? p.ad + ": " : "";
-    for (const x of p.ilaclar.filter(x => aktifIlac(x) && x.plan !== "gerekirse"))
-      m.push({ a: on + x.ad + (x.guc ? " " + x.guc : ""), d: miktarYaz(x), n: x.nasil !== NASIL[0] ? x.nasil : "", s: x.saatler, g: x.plan === "gunler" ? x.gunler : null, r: x.plan === "aralik" ? x.aralik : 0, bs: x.baslangic, b: x.bitis || "", i: x.id, rc: x.receteBitis || "" });
-    for (const x of p.randevular.filter(x => new Date(x.t) > Date.now()))
-      r.push({ b: on + [x.doktor, x.bolum].filter(Boolean).join(" · "), y: x.yer, t: x.t, i: x.id });
+    const on = S.profiller.length > 1 ? gorunenAd(p) + ": " : "";
+    for (const x of p.ilaclar.filter(x => aktifIlac(x) && x.plan !== "gerekirse")) m.push({ x, on });
+    for (const x of p.randevular.filter(x => new Date(x.t) > Date.now())) r.push({ x, on });
   }
+  return { m, r };
+}
+function takvimeEkle() {
+  const { m, r } = takvimListe();
   if (!m.length && !r.length) { toast("Önce bir ilaç veya randevu ekle"); return; }
-  for (const p of S.profiller) for (const x of p.ilaclar.filter(x => aktifIlac(x) && x.plan === "gerekirse" && x.receteBitis))
-    m.push({ a: (S.profiller.length > 1 ? p.ad + ": " : "") + x.ad, s: [], i: x.id, rc: x.receteBitis });
+  const kutu = (id, b, sp) => `<label class="tk-sec"><input type="checkbox" checked data-tk="${id}"><span><b>${b}</b>${sp ? `<span>${sp}</span>` : ""}</span></label>`;
+  sheetAc(`<div class="sh-head"><h3>Takvime ekle</h3><button class="closex" onclick="sheetKapat()" aria-label="Kapat">${ic("x", 18)}</button></div>
+    <p style="color:var(--ink2);margin:0 0 .8rem">Telefonunun Takvim uygulaması, MediTime kapalıyken bile ilaç saatinde seni uyarır.</p>
+    ${m.length ? `<div class="lbl">İlaçlar</div>` + m.map(({ x, on }) => kutu("m" + x.id, esc(on + x.ad + (x.guc ? " " + x.guc : "")), esc(x.saatler.join(", ")))).join("") : ""}
+    ${r.length ? `<div class="lbl" style="margin-top:.8rem">Randevular</div>` + kutu("r", r.length === 1 ? esc(r[0].on + ([r[0].x.doktor, r[0].x.bolum].filter(Boolean).join(" · ") || "Doktor randevusu")) : `${r.length} randevu`, r.length === 1 ? randevuZaman(r[0].x) : "") : ""}
+    ${m.length ? `<div class="fg"><label>Başlangıç</label><input class="inp" type="date" id="tkBas" value="${bugun()}" min="${bugun()}"></div>
+    <div class="fg"><label>Bitiş</label><span class="ac">Boş bırakırsan her gün devam eder</span><input class="inp" type="date" id="tkBit" min="${bugun()}"></div>` : ""}
+    <button class="btn gold" style="margin-top:1rem" onclick="takvimGonder()">${ic("calplus", 20)} Takvime ekle</button>
+    <p class="hint">Takvim açılınca “Tümünü Ekle”ye dokun. İlaçların değişirse buraya tekrar gelip yeniden ekle.</p>`, true);
+}
+function takvimGonder() {
+  const { m: ml, r: rl } = takvimListe(), sec = id => document.querySelector(`[data-tk="${id}"]`)?.checked;
+  const bas = $("tkBas")?.value || bugun(), bit = $("tkBit")?.value || "";
+  if (bit && bit < bas) { toast("Bitiş, başlangıçtan önce olamaz"); return; }
+  const m = [], r = [];
+  for (const { x, on } of ml) {
+    if (!sec("m" + x.id)) continue;
+    // "Birkaç günde bir" planında başlangıç, ilacın kendi düzenine denk gelen ilk güne kaydırılır
+    let ts = x.baslangic && x.baslangic > bas ? x.baslangic : bas;
+    if (x.plan === "aralik" && x.baslangic) { const f = gunFark(x.baslangic, ts), a = x.aralik || 2; if (f > 0 && f % a) ts = gunEkle(ts, a - f % a); }
+    const b = [x.bitis, bit].filter(Boolean).sort()[0] || "";
+    if (b && b < ts) continue;
+    m.push({ a: on + x.ad + (x.guc ? " " + x.guc : ""), d: miktarYaz(x), n: x.nasil !== NASIL[0] ? x.nasil : "", s: x.saatler, g: x.plan === "gunler" ? x.gunler : null, r: x.plan === "aralik" ? x.aralik : 0, bs: x.baslangic, ts, b, i: x.id, rc: x.receteBitis || "" });
+  }
+  if (sec("r")) for (const { x, on } of rl) r.push({ b: on + [x.doktor, x.bolum].filter(Boolean).join(" · "), y: x.yer, t: x.t, i: x.id });
+  if (!m.length && !r.length) { toast("En az bir şey seç"); return; }
   const b64 = btoa(unescape(encodeURIComponent(JSON.stringify({ m, r, o: onceListe() })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  S.ayar.takvimVar = true; kaydet();
+  S.ayar.takvimVar = true; kaydet(); sheetKapat(true);
   location.href = "/api/takvim?v=" + b64;
 }
 // ---------- Kodla taşıma (yeni telefona ya da yeni adrese) ----------

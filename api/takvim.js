@@ -50,7 +50,9 @@ export default function handler(req, res) {
     const gunler = Array.isArray(m.g) ? m.g.filter(g => Number.isInteger(g) && g >= 0 && g <= 6) : null;
     const bitis = /^\d{4}-\d{2}-\d{2}$/.test(m.b || "") ? m.b.replace(/-/g, "") : "";
     // "Birkaç günde bir" planında ilk gün başlangıç tarihidir; diğerlerinde bugünden başlar
-    const baslangic = /^\d{4}-\d{2}-\d{2}$/.test(m.bs || "") && parseInt(m.r, 10) >= 2 ? m.bs.replace(/-/g, "") : bugun;
+    // Kullanıcının takvim ekranında seçtiği başlangıç (ts) varsa o kullanılır
+    const baslangic = /^\d{4}-\d{2}-\d{2}$/.test(m.ts || "") ? m.ts.replace(/-/g, "")
+      : /^\d{4}-\d{2}-\d{2}$/.test(m.bs || "") && parseInt(m.r, 10) >= 2 ? m.bs.replace(/-/g, "") : bugun;
     const saatler = (Array.isArray(m.s) ? m.s : []).filter(s => /^\d{2}:\d{2}$/.test(s)).slice(0, 12);
     for (const s of saatler) {
       const [h, dk] = s.split(":");
