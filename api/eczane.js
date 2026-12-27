@@ -4,6 +4,7 @@
 // GET ?islem=nobetci&il=..&ilce=.. → bugünün nöbetçi eczaneleri (COLLECTAPI_KEY tanımlıysa)
 // Konum hiçbir yerde saklanmaz; sadece bu aramayı yapmak için kullanılır.
 import { sinirKontrol } from "./_limit.js";
+import { oku, yaz, depoHazir } from "./_depo.js";
 
 const UA = "MediTime/1.0 (eczane arama)";
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
@@ -121,8 +122,14 @@ async function nobetci(il, ilce) {
   if (!anahtar || !il) return { yok: true };
   const { gun } = nobetSuresi(), anahtarB = `${il}|${ilce}|${gun}`.toLocaleLowerCase("tr");
   if (nobetBellek.has(anahtarB)) return nobetBellek.get(anahtarB);
+  // Sunucu deposunda da sakla: aynı ilçe için günde en fazla bir sorgu (ücretsiz planda ayda 100 hak var)
+  const depoK = "nobet:" + anahtarB;
+  if (depoHazir()) try { const d = await oku(depoK); if (d?.eczaneler?.length) { nobetBellek.set(anahtarB, d); return d; } } catch {}
   const sonuc = await nobetciCek(anahtar, il, ilce);
-  if (sonuc.eczaneler.length) { nobetBellek.set(anahtarB, sonuc); if (nobetBellek.size > 500) nobetBellek.delete(nobetBellek.keys().next().value); }
+  if (sonuc.eczaneler.length) {
+    nobetBellek.set(anahtarB, sonuc); if (nobetBellek.size > 500) nobetBellek.delete(nobetBellek.keys().next().value);
+    if (depoHazir()) try { await yaz(depoK, sonuc, nobetSuresi().kalan); } catch {}
+  }
   return sonuc;
 }
 
@@ -130,10 +137,15 @@ async function nobetciCek(anahtar, il, ilce) {
   const url = `https://api.collectapi.com/health/dutyPharmacy?il=${encodeURIComponent(il)}${ilce ? "&ilce=" + encodeURIComponent(ilce) : ""}`;
   // Telefondan kopyalanan anahtarda boşluk/satır sonu ya da "apikey" öneki olabilir: temizle
   const saf = String(anahtar).replace(/^\s*apikey\s*/i, "").replace(/\s+/g, "");
-  const j = await getJson(url, { headers: { authorization: "apikey " + saf, "content-type": "application/json" } });
+  let j;
+  try { j = await getJson(url, { headers: { authorization: "apikey " + saf, "content-type": "application/json" } }); }
+  catch (e) { console.error("CollectAPI:", e?.message); return { kaynak: "collectapi", eczaneler: [], servisMesaj: temiz(e?.message, 160) }; }
   const liste = Array.isArray(j?.result) ? j.result : Array.isArray(j?.data) ? j.data : [];
+  // Liste boşsa servisin mesajını sakla (ör. kota doldu); anahtar içermez
+  const servisMesaj = liste.length ? undefined : temiz(j?.message || j?.error || (j?.success === false ? "success:false" : ""), 160) || undefined;
+  if (servisMesaj) console.error("CollectAPI:", servisMesaj);
   return {
-    kaynak: "collectapi",
+    kaynak: "collectapi", servisMesaj,
     eczaneler: liste.slice(0, 40).map(x => {
       const [la, lo] = String(x.loc || x.konum || "").split(",").map(Number);
       return { ad: duzelt(temiz(x.name || x.eczaneAdi || x.ad || "Eczane", 60)), adres: duzelt(temiz(x.address || x.adres || "", 140)), tel: temiz(x.phone || x.telefon || "", 30),
